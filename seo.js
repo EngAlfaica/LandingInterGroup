@@ -1,0 +1,52 @@
+/* =========================================================
+   seo.js — dados estruturados (JSON-LD) de cada produto, para o Google
+   Carregar DEPOIS do produtos.js (pode ser o último script).
+   Lê o produtos.js e escreve, no <head>, uma "ficha" por produto.
+   ========================================================= */
+(function () {
+  if (typeof produtosFashion === 'undefined' || typeof produtosTech === 'undefined') return;
+
+  /* "4.200 MT" -> 4200   |   "130.000 MT" -> 130000 */
+  function precoEmNumero(texto) {
+    return Number(String(texto).replace(/[^\d]/g, ''));
+  }
+
+  /* Caminho relativo -> endereço completo (o Google exige endereços completos) */
+  function urlCompleto(caminho) {
+    return new URL(caminho, document.baseURI).href;
+  }
+
+  function ficha(p, loja) {
+    const preco = precoEmNumero(p.preco);
+    if (!preco) return null;
+    const oferta = {
+      '@type': 'Offer',
+      priceCurrency: 'MZN',
+      price: preco,
+      availability: 'https://schema.org/InStock',
+      url: urlCompleto('index.html#' + loja),
+      seller: { '@type': 'Organization', name: loja === 'fashion' ? 'Inter Fashion' : 'Inter Tech' }
+    };
+    return {
+      '@type': 'Product',
+      name: p.nome,
+      image: urlCompleto(p.imagem),
+      brand: { '@type': 'Brand', name: p.marca },
+      category: p.categoria,
+      offers: oferta
+    };
+  }
+
+  const itens = []
+    .concat(produtosFashion.map((p) => ficha(p, 'fashion')))
+    .concat(produtosTech.map((p) => ficha(p, 'tech')))
+    .filter(Boolean);
+
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': itens
+  });
+  document.head.appendChild(script);
+})();

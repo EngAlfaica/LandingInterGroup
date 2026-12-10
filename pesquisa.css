@@ -1,0 +1,48 @@
+/* =========================================================
+   pesquisa.css — campo de pesquisa (Passo 6)
+   Carregar DEPOIS do marcas.css
+   ========================================================= */
+.pesquisa{
+  padding:34px 24px 38px;
+  background:#101114;
+  border-bottom:1px solid var(--group-line);
+  text-align:center;
+}
+.pesquisa-caixa{
+  position:relative; max-width:640px; margin:0 auto;
+}
+.pesquisa-caixa .lupa{
+  position:absolute; left:20px; top:50%; transform:translateY(-50%);
+  font-size:1.05rem; opacity:.6; pointer-events:none;
+}
+#pesquisa-input{
+  width:100%; padding:16px 52px 16px 52px; border-radius:999px;
+  font:500 1rem 'Public Sans',sans-serif; color:#F1EFEA;
+  background:rgba(255,255,255,.05); border:1.5px solid rgba(255,255,255,.14);
+  transition:border-color .25s, box-shadow .25s, background .25s;
+}
+#pesquisa-input::placeholder{ color:rgba(241,239,234,.45); }
+#pesquisa-input:focus{
+  outline:none; border-color:#FF3131; background:rgba(255,255,255,.08);
+  box-shadow:0 0 0 4px rgba(221,2,9,.18), 0 10px 34px rgba(221,2,9,.2);
+}
+#pesquisa-limpar{
+  position:absolute; right:14px; top:50%; transform:translateY(-50%);
+  width:30px; height:30px; border-radius:50%; border:none; cursor:pointer;
+  background:rgba(255,255,255,.12); color:#fff; font-size:.85rem;
+}
+#pesquisa-limpar[hidden]{ display:none; }
+#pesquisa-limpar:hover{ background:#DD0209; }
+
+.pesquisa-estado{
+  min-height:22px; margin:14px 0 0; font-size:.88rem; color:rgba(241,239,234,.7);
+}
+.pesquisa-estado strong{ color:#fff; }
+.pesquisa-sem{
+  display:inline-block; margin-top:12px; padding:12px 22px; border-radius:999px;
+  font-weight:700; font-size:.92rem; background:var(--wa-green,#22C55E); color:#08210F;
+}
+.pesquisa-sem[hidden]{ display:none; }
+
+/* Cartões que não combinam ficam escondidos */
+.oculto-pesquisa{ display:none !important; }

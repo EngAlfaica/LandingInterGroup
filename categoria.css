@@ -1,0 +1,20 @@
+/* =========================================================
+   categorias.css — filtros com muitas categorias (Passo 10)
+   Carregar DEPOIS do faq.css
+   ========================================================= */
+
+/* Filtro escondido por não ter produtos */
+.filtro-btn.sem-produtos{ display:none; }
+
+/* Em ecrãs pequenos: uma só fila que se arrasta com o dedo (em vez de 4 linhas de botões) */
+@media (max-width:760px){
+  .filtros-linha .filtros{
+    flex-wrap:nowrap; overflow-x:auto; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; padding-bottom:4px;
+    /* esbatido à direita: indica que há mais */
+    -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);
+            mask-image:linear-gradient(90deg,#000 88%,transparent);
+  }
+  .filtros-linha .filtros::-webkit-scrollbar{ display:none; }
+  .filtros-linha .filtro-btn{ flex-shrink:0; white-space:nowrap; }
+}

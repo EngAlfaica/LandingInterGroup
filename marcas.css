@@ -1,0 +1,53 @@
+/* =========================================================
+   marcas.css — faixa de marcas a deslizar (Passo 5)
+   Carregar DEPOIS do carrinho-anim.css
+   ========================================================= */
+.marcas{
+  position:relative; overflow:hidden;
+  padding:26px 0 30px;
+  background:linear-gradient(180deg,#0B0B0D,#101114);
+  border-top:1px solid var(--group-line);
+  border-bottom:1px solid var(--group-line);
+}
+.marcas-titulo{
+  margin:0 0 16px; text-align:center;
+  font:600 .74rem 'Space Grotesk',sans-serif; letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(241,239,234,.55);
+}
+/* Esbatido nas pontas: as marcas "nascem" e "desaparecem" */
+.marcas-janela{
+  overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+}
+.marcas-faixa{
+  display:flex; width:max-content;
+  animation:marcas-desliza 32s linear infinite;
+}
+.marcas-janela:hover .marcas-faixa{ animation-play-state:paused; }
+/* A lista está duplicada no HTML => andar -50% dá um loop sem salto */
+@keyframes marcas-desliza{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.marca-item{
+  flex-shrink:0; margin:0 10px;
+  font:700 clamp(1.1rem,2.4vw,1.5rem) 'Space Grotesk',sans-serif; letter-spacing:.04em;
+  color:rgba(241,239,234,.6);
+  padding:12px 30px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03);
+  cursor:pointer;
+  transition:color .25s, border-color .25s, background .25s, transform .25s, box-shadow .25s;
+}
+.marca-item:hover, .marca-item:focus-visible{
+  color:#fff; border-color:rgba(255,49,49,.7); background:rgba(221,2,9,.14);
+  transform:translateY(-3px); box-shadow:0 10px 26px rgba(221,2,9,.28); outline:none;
+}
+.marca-item small{
+  margin-left:8px; font:600 .62rem 'Public Sans',sans-serif; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--brand-red-tech); opacity:.85;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .marcas-faixa{ animation:none; flex-wrap:wrap; justify-content:center; width:auto; row-gap:10px; }
+  .marcas-faixa [aria-hidden="true"]{ display:none; }
+  .marcas-janela{ -webkit-mask-image:none; mask-image:none; }
+}

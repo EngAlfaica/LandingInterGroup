@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Dados de Pagamento — Inter Group</title>
+  <meta name="description" content="Contas para pagamento por M-Pesa, e-Mola ou transferência bancária BIM — Inter Fashion e Inter Tech.">
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="images/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <meta name="theme-color" content="#0B0B0D">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header id="top">
+    <nav class="nav-simples">
+      <a href="index.html" class="brandmark">
+        <img src="images/interlogo.webp" alt="Inter Group">
+      </a>
+      <a href="index.html" class="nav-back">← Voltar à loja</a>
+    </nav>
+  </header>
+
+  <main class="pagamento-page">
+    <div class="pagamento-intro">
+      <span class="eyebrow">Inter Group</span>
+      <h1>Dados para Pagamento</h1>
+      <p class="sub">Escolha o método que preferir. Depois de pagar, envie o comprovativo pelo WhatsApp para confirmarmos a sua encomenda.</p>
+    </div>
+
+    <div class="pagamento-lista">
+
+      <div class="pagamento-card">
+        <span class="pagamento-icon">📱</span>
+        <div class="pagamento-info">
+          <span class="pagamento-metodo">M-Pesa</span>
+          <span class="pagamento-numero" data-copiar="850613638">850613638</span>
+          <span class="pagamento-titular">Keen Anastácio Alfaica</span>
+        </div>
+        <button class="pagamento-copiar" data-alvo="850613638">Copiar</button>
+      </div>
+
+      <div class="pagamento-card">
+        <span class="pagamento-icon">💰</span>
+        <div class="pagamento-info">
+          <span class="pagamento-metodo">e-Mola</span>
+          <span class="pagamento-numero" data-copiar="873613638">873613638</span>
+          <span class="pagamento-titular">Keen Anastácio Alfaica</span>
+        </div>
+        <button class="pagamento-copiar" data-alvo="873613638">Copiar</button>
+      </div>
+
+      <div class="pagamento-card">
+        <span class="pagamento-icon">🏦</span>
+        <div class="pagamento-info">
+          <span class="pagamento-metodo">BIM (Millennium bim)</span>
+          <span class="pagamento-numero" data-copiar="1074332037">1074332037</span>
+          <span class="pagamento-titular">Keen Anastácio Alfaica</span>
+        </div>
+        <button class="pagamento-copiar" data-alvo="1074332037">Copiar</button>
+      </div>
+
+    </div>
+
+    <a class="btn-wa-pagamento" id="wa-comprovativo" href="#" target="_blank" rel="noopener">
+      Enviar comprovativo no WhatsApp →
+    </a>
+  </main>
+
+  <footer id="contacto">
+    <p class="foot-copy" style="grid-column: 1 / -1; border-top: none; padding-top: 0;">© Inter Group — Maputo, Moçambique</p>
+  </footer>
+
+  <script>
+    const NUMERO_WHATSAPP = "258873613638";
+
+    document.querySelectorAll('.pagamento-copiar').forEach(function (botao) {
+      botao.addEventListener('click', function () {
+        const valor = botao.getAttribute('data-alvo');
+
+        navigator.clipboard.writeText(valor).then(function () {
+          const textoOriginal = botao.textContent;
+          botao.textContent = 'Copiado!';
+          botao.classList.add('copiado');
+
+          setTimeout(function () {
+            botao.textContent = textoOriginal;
+            botao.classList.remove('copiado');
+          }, 1800);
+        });
+      });
+    });
+
+    const mensagem = "Olá! Acabei de efectuar o pagamento, segue o comprovativo.";
+    document.getElementById('wa-comprovativo').href =
+      "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+
+    document.querySelector('.nav-simples').addEventListener('click', function (evento) {
+      const elementoClicado = evento.target.closest('a');
+      if (elementoClicado && elementoClicado.getAttribute('href') === 'index.html') {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+
+</body>
+</html>

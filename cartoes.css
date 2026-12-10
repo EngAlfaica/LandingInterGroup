@@ -1,0 +1,249 @@
+/* =========================================================
+   cartoes.css — Cartões futuristas + Visão aumentada
+   Carregar DEPOIS do style.css
+   ========================================================= */
+
+/* ---------- 1. Cartão: vidro escuro com borda de luz ---------- */
+.fcard, .tcard{
+  --rx:0deg; --ry:0deg; --gx:50%; --gy:50%;
+  position:relative;
+  background:linear-gradient(160deg,#17181d 0%,#0e0f12 100%);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px;
+  padding:12px 12px 18px;
+  color:#F1EFEA;
+  overflow:hidden;
+  box-shadow:0 14px 34px rgba(0,0,0,.28);
+  transition:border-color .3s, box-shadow .3s;
+}
+/* Borda de luz vermelha no hover */
+.fcard:hover, .tcard:hover{
+  border-color:rgba(255,49,49,.65);
+  box-shadow:0 18px 44px rgba(0,0,0,.4), 0 0 0 1px rgba(255,49,49,.25), 0 0 34px rgba(221,2,9,.25);
+}
+/* Reflexo de luz que segue o rato */
+.fcard::after, .tcard::after{
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:radial-gradient(260px circle at var(--gx) var(--gy), rgba(255,255,255,.12), transparent 60%);
+  opacity:0; transition:opacity .25s;
+}
+.fcard:hover::after, .tcard:hover::after{ opacity:1; }
+
+/* ---------- 2. Imagem: inclina em 3D, faz zoom suave ---------- */
+.fcard .art, .tcard .art{
+  position:relative; cursor:zoom-in;
+  border-radius:12px; overflow:hidden; background:#0b0b0d;
+  transform:perspective(800px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .15s ease-out;
+  will-change:transform;
+}
+.fcard .art img, .tcard .art img{
+  transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.fcard:hover .art img, .tcard:hover .art img{ transform:scale(1.08); }
+
+/* Etiqueta "Ver de perto" que aparece no hover */
+.ver-perto{
+  position:absolute; left:50%; bottom:12px; transform:translate(-50%,10px);
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 14px; border-radius:999px; white-space:nowrap;
+  font:600 .78rem 'Public Sans',sans-serif; color:#fff;
+  background:rgba(11,11,13,.62); border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  opacity:0; transition:opacity .25s, transform .25s; pointer-events:none;
+}
+.fcard:hover .ver-perto, .tcard:hover .ver-perto{ opacity:1; transform:translate(-50%,0); }
+
+/* ---------- 3. Texto do cartão (claro, sobre fundo escuro) ---------- */
+.fcard h3, .tcard h3{ color:#F1EFEA; padding:0 4px; }
+.fcard .price, .tcard .price{
+  padding:0 4px; font-family:'Space Grotesk',sans-serif; font-weight:700;
+  font-size:1.12rem; color:#FF3131;
+}
+.fcard .wa-mini, .tcard .wa-mini{ padding:0 4px; color:rgba(241,239,234,.75); }
+.fcard .wa-mini:hover, .tcard .wa-mini:hover{ color:#fff; }
+.fcard .add-carrinho, .tcard .add-carrinho{ margin:0 4px; color:#FF3131; }
+.fcard .add-carrinho:hover, .tcard .add-carrinho:hover{ color:#0B0B0D; background:#FF3131; border-color:#FF3131; }
+.fcard .add-carrinho.no-carrinho, .tcard .add-carrinho.no-carrinho{ color:#08210F !important; background:var(--wa-green); border-color:var(--wa-green); }
+
+/* ---------- 4. Visão aumentada (modal) ---------- */
+.qv{
+  position:fixed; inset:0; z-index:100;
+  display:none; align-items:center; justify-content:center; padding:16px;
+  background:rgba(5,5,7,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+.qv.aberto{ display:flex; animation:qv-fundo .25s ease both; }
+.qv-caixa{
+  position:relative; width:min(960px,100%); max-height:94vh; overflow:auto;
+  display:grid; grid-template-columns:1.15fr 1fr; gap:0;
+  background:linear-gradient(160deg,#17181d,#0b0b0d);
+  border:1px solid rgba(255,255,255,.12); border-radius:22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(221,2,9,.18);
+  animation:qv-caixa .35s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes qv-fundo{ from{opacity:0} to{opacity:1} }
+@keyframes qv-caixa{ from{opacity:0;transform:translateY(24px) scale(.97)} to{opacity:1;transform:none} }
+
+/* Zona da imagem com lupa */
+.qv-zoom{
+  position:relative; overflow:hidden; min-height:340px; background:#050507;
+  cursor:zoom-in; touch-action:pan-y;
+}
+.qv-zoom img{
+  width:100%; height:100%; object-fit:contain; display:block;
+  transform-origin:50% 50%; transition:transform .25s ease-out;
+  user-select:none; -webkit-user-drag:none;
+}
+.qv-zoom.zoom{ cursor:zoom-out; touch-action:none; }
+.qv-zoom.zoom img{ transform:scale(2.4); transition:transform .15s ease-out; }
+.qv-dica{
+  position:absolute; left:14px; bottom:14px; padding:6px 12px; border-radius:999px;
+  font:600 .74rem 'Public Sans',sans-serif; color:#fff;
+  background:rgba(11,11,13,.65); border:1px solid rgba(255,255,255,.2);
+  pointer-events:none; transition:opacity .2s;
+}
+.qv-zoom.zoom .qv-dica{ opacity:0; }
+
+/* Informação */
+.qv-info{ padding:34px 28px; display:flex; flex-direction:column; gap:14px; justify-content:center; }
+.qv-loja{
+  align-self:flex-start; font:600 .72rem 'Space Grotesk',sans-serif; letter-spacing:.14em; text-transform:uppercase;
+  color:#FF3131; border:1px solid rgba(255,49,49,.5); padding:5px 12px; border-radius:999px;
+}
+.qv-nome{ font-family:'Space Grotesk',sans-serif; font-size:clamp(1.4rem,3vw,1.9rem); line-height:1.15; margin:0; }
+.qv-preco{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:1.7rem; color:#FF3131; margin:0; }
+.qv-garantias{ list-style:none; margin:4px 0 0; padding:0; display:grid; gap:8px; font-size:.86rem; color:rgba(241,239,234,.75); }
+.qv-acoes{ display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+.qv-btn{
+  font:700 .95rem 'Public Sans',sans-serif; padding:14px 18px; border-radius:999px; cursor:pointer;
+  text-align:center; border:1.5px solid #FF3131; background:transparent; color:#FF3131;
+  transition:transform .2s, background .2s, color .2s;
+}
+.qv-btn:hover{ transform:translateY(-2px); background:#FF3131; color:#0B0B0D; }
+.qv-btn.no-carrinho{ background:var(--wa-green); border-color:var(--wa-green); color:#08210F; }
+.qv-wa{ background:var(--wa-green); border-color:var(--wa-green); color:#08210F; display:block; }
+.qv-wa:hover{ background:#1fb455; color:#08210F; }
+
+/* Botões: fechar, anterior, seguinte */
+.qv-fechar, .qv-nav{
+  position:absolute; z-index:3; width:42px; height:42px; border-radius:50%;
+  display:grid; place-items:center; cursor:pointer; font-size:1.1rem;
+  color:#fff; background:rgba(11,11,13,.7); border:1px solid rgba(255,255,255,.25);
+  transition:background .2s, transform .2s;
+}
+.qv-fechar:hover, .qv-nav:hover{ background:#DD0209; transform:scale(1.08); }
+.qv-fechar{ top:12px; right:12px; }
+.qv-nav.ant{ left:12px; top:calc(50% - 21px); }
+.qv-nav.seg{ left:calc(1.15 / 2.15 * 100% - 54px); top:calc(50% - 21px); }
+
+@media (max-width:760px){
+  .qv-caixa{ grid-template-columns:1fr; }
+  .qv-zoom{ min-height:300px; max-height:46vh; }
+  .qv-info{ padding:22px 20px 26px; }
+  .qv-nav.seg{ left:auto; right:12px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .qv.aberto, .qv-caixa{ animation:none; }
+  .fcard .art, .tcard .art{ transform:none !important; }
+}
+
+/* ---------- 5. Vista 360° ---------- */
+.badge360{
+  position:absolute; top:10px; right:10px; padding:4px 10px; border-radius:999px;
+  font:700 .72rem 'Space Grotesk',sans-serif; letter-spacing:.06em; color:#fff;
+  background:linear-gradient(135deg,#DD0209,#FF3131); box-shadow:0 4px 14px rgba(221,2,9,.5);
+  pointer-events:none;
+}
+.qv-media{ position:relative; display:flex; flex-direction:column; min-height:340px; background:#050507; }
+.qv-media [hidden]{ display:none !important; }
+.qv-tabs{
+  position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:3;
+  display:flex; gap:4px; padding:4px; border-radius:999px;
+  background:rgba(11,11,13,.75); border:1px solid rgba(255,255,255,.2); backdrop-filter:blur(8px);
+}
+.qv-tab{
+  font:700 .8rem 'Public Sans',sans-serif; padding:7px 16px; border-radius:999px;
+  border:none; background:transparent; color:rgba(255,255,255,.7); cursor:pointer;
+}
+.qv-tab.activo{ background:#DD0209; color:#fff; }
+.qv-media .qv-zoom, .qv-360{ flex:1; }
+.qv-360{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  cursor:grab; touch-action:pan-y; user-select:none;
+}
+.qv-360.a-rodar{ cursor:grabbing; }
+.qv-360 img{ width:100%; height:100%; max-height:70vh; object-fit:contain; pointer-events:none; }
+.qv-carregar{ position:absolute; color:#fff; font:600 .85rem 'Public Sans',sans-serif; }
+.qv-dica360{
+  position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+  padding:6px 14px; border-radius:999px; font:600 .76rem 'Public Sans',sans-serif; color:#fff;
+  background:rgba(11,11,13,.65); border:1px solid rgba(255,255,255,.2); pointer-events:none;
+}
+@media (max-width:760px){ .qv-media{ min-height:300px; max-height:50vh; } }
+
+/* ---------- 6. Selos (Novo, Mais vendido, Promoção) e preço riscado ---------- */
+.selo{
+  position:absolute; top:10px; left:10px; padding:5px 11px; border-radius:999px;
+  font:700 .7rem 'Space Grotesk',sans-serif; letter-spacing:.08em; text-transform:uppercase;
+  color:#0B0B0D; background:#F1EFEA; pointer-events:none; box-shadow:0 4px 14px rgba(0,0,0,.35);
+}
+.selo-novo{ background:#22C55E; color:#08210F; }
+.selo-mais-vendido{ background:#FACC15; color:#2a2200; }
+.selo-promocao{ background:#DD0209; color:#fff; }
+.selo-ultimas-unidades{ background:#FB923C; color:#2b1200; }
+.preco-antigo{
+  display:block; padding:0 4px; margin-bottom:-6px;
+  font:500 .86rem 'Public Sans',sans-serif; color:rgba(241,239,234,.5);
+}
+
+/* ---------- 7. Bolinhas de cor ---------- */
+.cores{ padding:2px 4px 0; display:flex; flex-direction:column; gap:8px; }
+.cor-rotulo{ font-size:.8rem; color:rgba(241,239,234,.6); }
+.cor-rotulo strong{ color:#F1EFEA; font-weight:600; }
+/* Uma só fila: se houver muitas cores, arrasta-se com o dedo (em vez de saltar linha) */
+.cor-lista{
+  display:flex; flex-wrap:nowrap; gap:12px; overflow-x:auto; padding:4px 4px 6px 2px;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.cor-lista::-webkit-scrollbar{ display:none; }
+.cor-bolinha{
+  flex-shrink:0; width:26px; height:26px; border-radius:50%; cursor:pointer; padding:0;
+  background:var(--cor,#888); border:2px solid rgba(255,255,255,.28);
+  box-shadow:0 0 0 2px transparent; transition:transform .2s, box-shadow .2s, border-color .2s;
+  position:relative;
+}
+/* Área de toque maior que a bolinha (sem a aumentar visualmente) */
+.cor-bolinha::before{ content:""; position:absolute; inset:-8px; }
+.cor-bolinha:hover{ transform:scale(1.15); }
+.cor-bolinha.activa{ border-color:#0b0b0d; box-shadow:0 0 0 2px #FF3131; }
+.cor-bolinha:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+/* Telemóvel: bolinhas maiores e mais espaçadas (mais fáceis de tocar) */
+@media (max-width:760px){
+  .cor-lista{ gap:16px; }
+  .cor-bolinha{ width:32px; height:32px; }
+}
+
+
+/* ===== Descrição, galeria de fotos e produtos sem preço ===== */
+.fcard .desc, .tcard .desc{
+  margin:0; font-size:.82rem; line-height:1.45; color:rgba(241,239,234,.68);
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.fcard .price.sem-preco, .tcard .price.sem-preco{
+  font-size:.92rem; font-weight:600; letter-spacing:.02em; color:rgba(241,239,234,.75);
+}
+.qv-preco:empty{ display:none; }
+.qv-desc{ margin:0; font-size:.95rem; line-height:1.6; color:rgba(241,239,234,.82); }
+.qv-media .qv-minis[hidden]{ display:none !important; }
+.qv-minis{
+  display:flex; gap:8px; padding:10px 12px; overflow-x:auto; background:#050507;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch;
+}
+.qv-mini{
+  flex:0 0 auto; width:58px; height:58px; padding:0; border-radius:10px; overflow:hidden; cursor:pointer;
+  border:2px solid transparent; background:#111; opacity:.7; transition:opacity .2s, border-color .2s;
+}
+.qv-mini img{ width:100%; height:100%; object-fit:cover; display:block; }
+.qv-mini:hover{ opacity:1; }
+.qv-mini.activa{ border-color:#FF3131; opacity:1; }

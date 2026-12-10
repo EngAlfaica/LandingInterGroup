@@ -1,0 +1,505 @@
+// ---------- Configuração ----------
+const NUMERO_WHATSAPP = "258873613638"; // 258 = código de Moçambique, sem o "+" nem espaços
+
+function linkWhatsApp(mensagem) {
+  return "https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(mensagem);
+}
+
+// ---------- Carrinho: estado, guardado no localStorage ----------
+function lerCarrinho() {
+  const guardado = localStorage.getItem('interCarrinho');
+  return guardado ? JSON.parse(guardado) : [];
+}
+
+function guardarCarrinho(carrinho) {
+  localStorage.setItem('interCarrinho', JSON.stringify(carrinho));
+}
+
+let carrinho = lerCarrinho();
+
+function estaNoCarrinho(nome) {
+  return carrinho.some(function (item) {
+    return item.nome === nome;
+  });
+}
+
+function alternarNoCarrinho(nome, preco, loja) {
+  if (estaNoCarrinho(nome)) {
+    carrinho = carrinho.filter(function (item) {
+      return item.nome !== nome;
+    });
+  } else {
+    carrinho.push({ nome: nome, preco: preco, loja: loja });
+  }
+  guardarCarrinho(carrinho);
+  actualizarInterfaceCarrinho();
+}
+
+function removerDoCarrinho(nome) {
+  carrinho = carrinho.filter(function (item) {
+    return item.nome !== nome;
+  });
+  guardarCarrinho(carrinho);
+  actualizarInterfaceCarrinho();
+}
+
+// ---------- Animações: entrada ao rolar (scroll reveal) ----------
+// Só activamos se o browser suporta IntersectionObserver E a pessoa não pediu
+// "menos animações" no sistema. Se não, o site funciona igual, sem animar.
+// Este bloco tem de vir ANTES de desenhar os cartões, porque a função
+// renderizar() (mais abaixo) já a usa.
+const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const animacoesActivas = ('IntersectionObserver' in window) && !reduzirMovimento;
+
+if (animacoesActivas) {
+  document.documentElement.classList.add('anim');
+}
+
+const observadorReveal = animacoesActivas
+  ? new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add('visivel');
+          observadorReveal.unobserve(entrada.target); // anima só uma vez
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+  : null;
+
+// Marca os elementos que correspondem ao seletor (dentro do contentor) para
+// entrarem a animar. Cada um espera um pouco mais que o anterior (efeito cascata).
+function activarReveal(contentor, seletor) {
+  if (!animacoesActivas) return;
+
+  contentor.querySelectorAll(seletor).forEach(function (elemento, indice) {
+    elemento.classList.add('reveal');
+    elemento.style.setProperty('--delay', (indice % 4) * 90 + 'ms');
+    observadorReveal.observe(elemento);
+  });
+}
+
+// ---------- Animações: barra de progresso de leitura ----------
+const barraProgresso = document.createElement('div');
+barraProgresso.id = 'barra-progresso';
+document.body.appendChild(barraProgresso);
+
+let barraPendente = false;
+
+function actualizarBarraProgresso() {
+  const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
+  const progresso = alturaTotal > 0 ? window.scrollY / alturaTotal : 0;
+  barraProgresso.style.transform = 'scaleX(' + progresso + ')';
+  barraPendente = false;
+}
+
+// requestAnimationFrame junta vários eventos de scroll numa só actualização por
+// imagem desenhada — evita trabalho a mais em telemóveis mais modestos.
+window.addEventListener('scroll', function () {
+  if (!barraPendente) {
+    barraPendente = true;
+    requestAnimationFrame(actualizarBarraProgresso);
+  }
+}, { passive: true });
+
+actualizarBarraProgresso();
+
+// ---------- Cores: cada cor é uma opção própria no carrinho ----------
+// A "chave" junta o nome e a cor: "Air Jordan 1 Low Cinza — Preto".
+// Sem cores, a chave é só o nome (tudo funciona como antes).
+function chaveProduto(nome, cor) {
+  return cor ? nome + ' — ' + cor : nome;
+}
+
+// Preço em texto: se o produto não tiver preço (ou estiver vazio), mostra "Preço a consultar"
+const SEM_PRECO = 'Preço a consultar';
+function textoPreco(produto) {
+  const p = produto.preco === undefined || produto.preco === null ? '' : String(produto.preco).trim();
+  return p ? p : SEM_PRECO;
+}
+
+// Descrição curta do cartão (só se o produto tiver "descricao" no produtos.js)
+function criarDescricao(produto) {
+  return produto.descricao ? `<p class="desc">${produto.descricao}</p>` : '';
+}
+
+// Bolinhas de cor do cartão (só se o produto tiver "cores" no produtos.js)
+function criarBolinhasCor(produto) {
+  if (!produto.cores || produto.cores.length === 0) return '';
+  const bolinhas = produto.cores.map(function (cor, indice) {
+    return `<button type="button" class="cor-bolinha ${indice === 0 ? 'activa' : ''}"
+              data-cor="${cor.nome}" data-imagem="${cor.imagem || ''}"
+              style="--cor:${cor.hex || '#888'}" title="${cor.nome}" aria-label="Cor ${cor.nome}"></button>`;
+  }).join('');
+  return `
+      <div class="cores" data-base="${produto.nome}">
+        <span class="cor-rotulo">Cor: <strong class="cor-nome">${produto.cores[0].nome}</strong></span>
+        <div class="cor-lista">${bolinhas}</div>
+      </div>`;
+}
+
+// ---------- Cartões: Inter Fashion ----------
+function criarCartaoFashion(produto) {
+  const cor0 = produto.cores && produto.cores[0];
+  const chave = chaveProduto(produto.nome, cor0 ? cor0.nome : '');
+  const imagemInicial = cor0 && cor0.imagem ? cor0.imagem : produto.imagem;
+  const jaAdicionado = estaNoCarrinho(chave);
+  return `
+    <article class="fcard">
+      <div class="art">
+        <img src="${imagemInicial}" alt="${produto.nome}" loading="lazy">
+      </div>
+      <h3>${produto.nome}</h3>${criarDescricao(produto)}
+      <p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
+      <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}">
+        Encomendar no WhatsApp →
+      </a>
+      <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"
+              data-nome="${chave}" data-preco="${textoPreco(produto)}" data-loja="Fashion">
+        ${jaAdicionado ? '✓ No carrinho' : '+ Adicionar ao carrinho'}
+      </button>
+    </article>
+  `;
+}
+
+// ---------- Cartões: Inter Tech ----------
+function criarCartaoTech(produto) {
+  const cor0 = produto.cores && produto.cores[0];
+  const chave = chaveProduto(produto.nome, cor0 ? cor0.nome : '');
+  const imagemInicial = cor0 && cor0.imagem ? cor0.imagem : produto.imagem;
+  const jaAdicionado = estaNoCarrinho(chave);
+  return `
+    <article class="tcard">
+      <div class="art">
+        <img src="${imagemInicial}" alt="${produto.nome}" loading="lazy">
+      </div>
+      <h3>${produto.nome}</h3>${criarDescricao(produto)}
+      <p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
+      <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}">
+        Encomendar no WhatsApp →
+      </a>
+      <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"
+              data-nome="${chave}" data-preco="${textoPreco(produto)}" data-loja="Tech">
+        ${jaAdicionado ? '✓ No carrinho' : '+ Adicionar ao carrinho'}
+      </button>
+    </article>
+  `;
+}
+
+// ---------- Ligar os links de WhatsApp — só dentro da grelha indicada ----------
+function ligarLinksWhatsAppProdutos(elementoGrelha) {
+  elementoGrelha.querySelectorAll('[data-wa-item]').forEach(function (link) {
+    const item = link.getAttribute('data-wa-item');
+    const preco = link.getAttribute('data-wa-price');
+    const mensagem = preco === SEM_PRECO
+      ? `Olá! Gostaria de saber o preço de: ${item}.`
+      : `Olá! Quero encomendar: ${item} (${preco}).`;
+    link.href = linkWhatsApp(mensagem);
+  });
+}
+
+// ---------- Ligar os botões "+ Adicionar ao carrinho" — só dentro da grelha indicada ----------
+function ligarBotoesCarrinho(elementoGrelha) {
+  elementoGrelha.querySelectorAll('.add-carrinho').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      const nome = botao.getAttribute('data-nome');
+      const preco = botao.getAttribute('data-preco');
+      const loja = botao.getAttribute('data-loja');
+      alternarNoCarrinho(nome, preco, loja);
+
+      const agoraNoCarrinho = estaNoCarrinho(nome);
+      botao.classList.toggle('no-carrinho', agoraNoCarrinho);
+      botao.textContent = agoraNoCarrinho ? '✓ No carrinho' : '+ Adicionar ao carrinho';
+    });
+  });
+}
+
+// ---------- Ligar as bolinhas de cor — só dentro da grelha indicada ----------
+function ligarCores(elementoGrelha) {
+  elementoGrelha.querySelectorAll('.cores').forEach(function (bloco) {
+    const cartao = bloco.closest('.fcard, .tcard');
+    const base = bloco.getAttribute('data-base');
+    const botaoCarrinho = cartao.querySelector('.add-carrinho');
+    const linkWa = cartao.querySelector('[data-wa-item]');
+    const imagem = cartao.querySelector('.art img');
+
+    bloco.querySelectorAll('.cor-bolinha').forEach(function (bolinha) {
+      bolinha.addEventListener('click', function () {
+        const cor = bolinha.getAttribute('data-cor');
+        const chave = chaveProduto(base, cor);
+
+        bloco.querySelectorAll('.cor-bolinha').forEach(function (b) { b.classList.remove('activa'); });
+        bolinha.classList.add('activa');
+        bloco.querySelector('.cor-nome').textContent = cor;
+
+        // foto da cor (se existir)
+        const novaImagem = bolinha.getAttribute('data-imagem');
+        if (novaImagem) imagem.src = novaImagem;
+
+        // o botão e o link de WhatsApp passam a falar desta cor
+        botaoCarrinho.setAttribute('data-nome', chave);
+        linkWa.setAttribute('data-wa-item', chave);
+        const precoCor = linkWa.getAttribute('data-wa-price');
+        linkWa.href = linkWhatsApp(precoCor === SEM_PRECO
+          ? 'Olá! Gostaria de saber o preço de: ' + chave + '.'
+          : 'Olá! Quero encomendar: ' + chave + ' (' + precoCor + ').');
+
+        // estado do botão: esta cor já está no carrinho?
+        const noCarrinho = estaNoCarrinho(chave);
+        botaoCarrinho.classList.toggle('no-carrinho', noCarrinho);
+        botaoCarrinho.textContent = noCarrinho ? '✓ No carrinho' : '+ Adicionar ao carrinho';
+      });
+    });
+  });
+}
+
+// ---------- Função genérica: filtra uma lista por categoria E/OU marca ----------
+function filtrarProdutos(lista, categoria, marca) {
+  return lista.filter(function (produto) {
+    const passaCategoria = categoria === 'todos' || produto.categoria === categoria;
+    const passaMarca = marca === 'todas' || produto.marca === marca;
+    return passaCategoria && passaMarca;
+  });
+}
+
+// ---------- Extrai a lista de marcas únicas de um array de produtos ----------
+function extrairMarcasUnicas(lista) {
+  const marcas = lista.map(function (produto) {
+    return produto.marca;
+  });
+  return Array.from(new Set(marcas)).sort();
+}
+
+// ---------- Preenche um <select> com as marcas disponíveis ----------
+function preencherDropdownMarcas(elementoSelect, listaProdutos) {
+  const marcas = extrairMarcasUnicas(listaProdutos);
+  marcas.forEach(function (marca) {
+    const opcao = document.createElement('option');
+    opcao.value = marca;
+    opcao.textContent = marca;
+    elementoSelect.appendChild(opcao);
+  });
+}
+
+// ---------- Mensagem mostrada quando nenhum produto corresponde aos filtros ----------
+function criarMensagemVazia() {
+  return `
+    <div class="grelha-vazia">
+      <span class="grelha-vazia-titulo">Sem produtos nesta combinação</span>
+      <span class="grelha-vazia-texto">Experimente outra categoria ou outra marca.</span>
+      <button class="limpar-filtros">Limpar filtros</button>
+    </div>
+  `;
+}
+
+// ---------- Função genérica: liga filtros de categoria + marca a uma grelha ----------
+function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elementoGrelha, funcaoCriarCartao) {
+  const botoesCategoria = document.querySelectorAll(seletorFiltros + ' .filtro-btn');
+  const selectMarca = document.querySelector(seletorMarca);
+
+  preencherDropdownMarcas(selectMarca, listaProdutos);
+
+  function categoriaActiva() {
+    const botaoActivo = document.querySelector(seletorFiltros + ' .filtro-btn.active');
+    return botaoActivo.getAttribute('data-categoria');
+  }
+
+  function limparFiltros() {
+    botoesCategoria.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-categoria') === 'todos');
+    });
+    selectMarca.value = 'todas';
+    renderizar();
+  }
+
+  function renderizar() {
+    const produtosFiltrados = filtrarProdutos(listaProdutos, categoriaActiva(), selectMarca.value);
+
+    if (produtosFiltrados.length === 0) {
+      elementoGrelha.innerHTML = criarMensagemVazia();
+      elementoGrelha.querySelector('.limpar-filtros').addEventListener('click', limparFiltros);
+      activarReveal(elementoGrelha, '.grelha-vazia');
+      return;
+    }
+
+    elementoGrelha.innerHTML = produtosFiltrados.map(funcaoCriarCartao).join('');
+    ligarLinksWhatsAppProdutos(elementoGrelha);
+    ligarBotoesCarrinho(elementoGrelha);
+    ligarCores(elementoGrelha);
+    activarReveal(elementoGrelha, '.fcard, .tcard'); // cartões entram em cascata
+  }
+
+  botoesCategoria.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      botoesCategoria.forEach(function (b) {
+        b.classList.remove('active');
+      });
+      botao.classList.add('active');
+      renderizar();
+    });
+  });
+
+  selectMarca.addEventListener('change', renderizar);
+
+  renderizar(); // estado inicial
+}
+
+// ---------- Configurar as duas secções ----------
+configurarFiltros('#filtros-fashion', '#marca-fashion', produtosFashion, document.getElementById('grelha-fashion'), criarCartaoFashion);
+configurarFiltros('#filtros-tech', '#marca-tech', produtosTech, document.getElementById('grelha-tech'), criarCartaoTech);
+
+// ---------- Animações: elementos fixos da página (hero, sobre nós, títulos) ----------
+activarReveal(document.querySelector('.hero'), '.eyebrow, h1, .sub, .split-cta');
+activarReveal(document.getElementById('sobre'), '.sobre-conteudo, .sobre-visao');
+activarReveal(document.querySelector('.sobre-valores'), '.valor-card');
+activarReveal(document.getElementById('fashion'), 'h2, .filtros-linha');
+activarReveal(document.getElementById('tech'), 'h2, .filtros-linha');
+
+// ---------- Links de WhatsApp do rodapé ----------
+const mensagemFashion = "Olá! Gostaria de saber mais sobre as roupas da Inter Fashion.";
+const mensagemTech = "Olá! Gostaria de saber mais sobre os produtos da Inter Tech.";
+
+document.getElementById('wa-footer-fashion').href = linkWhatsApp(mensagemFashion);
+document.getElementById('wa-footer-tech').href = linkWhatsApp(mensagemTech);
+
+// ---------- Menu mobile (hambúrguer) ----------
+const burger = document.getElementById('burger');
+const navmobile = document.getElementById('navmobile');
+const infoPanel = document.getElementById('info-panel');
+
+burger.addEventListener('click', function () {
+  navmobile.classList.toggle('open');
+  infoPanel.classList.remove('open');
+});
+
+navmobile.querySelectorAll('a').forEach(function (link) {
+  link.addEventListener('click', function () {
+    navmobile.classList.remove('open');
+  });
+});
+
+// ---------- Painel "Informações" (desktop e mobile) ----------
+const botoesInfo = document.querySelectorAll('.info-toggle');
+
+botoesInfo.forEach(function (botao) {
+  botao.addEventListener('click', function () {
+    infoPanel.classList.toggle('open');
+    navmobile.classList.remove('open');
+  });
+});
+
+// ---------- Painel do Carrinho ----------
+const carrinhoFloat = document.getElementById('carrinho-float');
+const carrinhoContador = document.getElementById('carrinho-contador');
+const carrinhoPanel = document.getElementById('carrinho-panel');
+const carrinhoLista = document.getElementById('carrinho-lista');
+const carrinhoVazio = document.getElementById('carrinho-vazio');
+const carrinhoEnviar = document.getElementById('carrinho-enviar');
+const carrinhoLimpar = document.getElementById('carrinho-limpar');
+const carrinhoFechar = document.getElementById('carrinho-fechar');
+
+function criarLinhaCarrinho(item) {
+  return `
+    <div class="carrinho-item">
+      <div>
+        <div class="carrinho-item-nome">${item.nome}</div>
+        <div class="carrinho-item-preco">${item.preco} · ${item.loja}</div>
+      </div>
+      <button class="carrinho-item-remover" data-remover="${item.nome}">Remover</button>
+    </div>
+  `;
+}
+
+function montarMensagemCarrinho() {
+  const linhas = carrinho.map(function (item) {
+    return `- ${item.nome} (${item.preco})`;
+  });
+  return "Olá! Gostaria de encomendar os seguintes produtos:\n\n" +
+    linhas.join('\n') +
+    "\n\nObrigado!";
+}
+
+function actualizarInterfaceCarrinho() {
+  carrinhoContador.textContent = carrinho.length;
+  carrinhoLista.innerHTML = carrinho.map(criarLinhaCarrinho).join('');
+  carrinhoVazio.classList.toggle('visivel', carrinho.length === 0);
+  carrinhoEnviar.href = carrinho.length > 0 ? linkWhatsApp(montarMensagemCarrinho()) : '#';
+
+  document.querySelectorAll('[data-remover]').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      removerDoCarrinho(botao.getAttribute('data-remover'));
+
+      document.querySelectorAll('.add-carrinho').forEach(function (btnProduto) {
+        if (btnProduto.getAttribute('data-nome') === botao.getAttribute('data-remover')) {
+          btnProduto.classList.remove('no-carrinho');
+          btnProduto.textContent = '+ Adicionar ao carrinho';
+        }
+      });
+    });
+  });
+}
+
+carrinhoFloat.addEventListener('click', function () {
+  carrinhoPanel.classList.toggle('open');
+  infoPanel.classList.remove('open');
+});
+
+carrinhoFechar.addEventListener('click', function () {
+  carrinhoPanel.classList.remove('open');
+});
+
+carrinhoLimpar.addEventListener('click', function () {
+  carrinho = [];
+  guardarCarrinho(carrinho);
+  actualizarInterfaceCarrinho();
+
+  document.querySelectorAll('.add-carrinho').forEach(function (botao) {
+    botao.classList.remove('no-carrinho');
+    botao.textContent = '+ Adicionar ao carrinho';
+  });
+});
+
+// ---------- Fecha os painéis (Info / Carrinho) ao clicar fora deles ----------
+document.addEventListener('click', function (evento) {
+  const clicouNoBotaoInfo = evento.target.closest('.info-toggle');
+  const clicouNoPainelInfo = evento.target.closest('#info-panel');
+  const clicouNoBotaoCarrinho = evento.target.closest('#carrinho-float');
+  const clicouNoPainelCarrinho = evento.target.closest('#carrinho-panel');
+
+  if (!clicouNoBotaoInfo && !clicouNoPainelInfo) {
+    infoPanel.classList.remove('open');
+  }
+  if (!clicouNoBotaoCarrinho && !clicouNoPainelCarrinho) {
+    carrinhoPanel.classList.remove('open');
+  }
+});
+
+actualizarInterfaceCarrinho(); // estado inicial, ao carregar a página
+
+// ---------- Botão flutuante: muda consoante a secção visível ----------
+const waFloat = document.getElementById('wa-float');
+const waFloatLabel = document.getElementById('wa-float-label');
+const secaoFashion = document.getElementById('fashion');
+const secaoTech = document.getElementById('tech');
+
+function actualizarBotaoFlutuante(secao) {
+  if (secao === 'tech') {
+    waFloat.href = linkWhatsApp(mensagemTech);
+    waFloatLabel.textContent = 'Falar sobre Tecnologia';
+  } else {
+    waFloat.href = linkWhatsApp(mensagemFashion);
+    waFloatLabel.textContent = 'Falar sobre Moda';
+  }
+}
+
+actualizarBotaoFlutuante('fashion');
+
+const observador = new IntersectionObserver(function (entradas) {
+  entradas.forEach(function (entrada) {
+    if (entrada.isIntersecting) {
+      actualizarBotaoFlutuante(entrada.target.id);
+    }
+  });
+}, { threshold: 0.5 });
+
+observador.observe(secaoFashion);
+observador.observe(secaoTech);

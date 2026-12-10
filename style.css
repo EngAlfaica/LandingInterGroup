@@ -1,0 +1,1652 @@
+/* ---------- 1. Variáveis (tokens de design) ---------- */
+:root {
+  --group-bg: #0B0B0D;
+  --group-text: #F1EFEA;
+  --group-line: rgba(241, 239, 234, 0.14);
+
+  --brand-red: #DD0209;
+  --brand-red-tech: #FF3131;
+
+  --fashion-bg: #F3EFEA;
+  --fashion-bg-soft: #E8E1D8;
+  --fashion-ink: #1C1414;
+  --fashion-ink-soft: #5A4B48;
+  --fashion-accent: var(--brand-red);
+
+  --tech-bg: #0B0B0D;
+  --tech-bg-soft: #1A1B1F;
+  --tech-ink: #F1EFEA;
+  --tech-ink-soft: #9A9CA3;
+  --tech-accent: var(--brand-red-tech);
+
+  --wa-green: #22C55E;
+  --radius-m: 10px;
+}
+
+/* ---------- 2. Reset básico ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--group-bg);
+  color: var(--group-text);
+  font-family: 'Public Sans', system-ui, sans-serif;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---------- 3. Header e menu ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--group-bg);
+  border-bottom: 1px solid var(--group-line);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.brandmark {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.brandmark img {
+  height: 44px;
+  width: auto;
+}
+
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.9rem;
+}
+
+.navlinks a {
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.navlinks a:hover {
+  opacity: 1;
+  color: var(--brand-red-tech);
+}
+
+/* ---------- 3.1 Botão "Informações" (desktop e mobile) ---------- */
+.info-toggle {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  color: inherit;
+  opacity: 0.82;
+  cursor: pointer;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.info-toggle:hover {
+  opacity: 1;
+  color: var(--brand-red-tech);
+}
+
+/* ---------- 3.2 Painel de Informações ---------- */
+.info-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 24px;
+  width: 300px;
+  max-width: calc(100vw - 48px);
+  background: #131417;
+  border: 1px solid var(--group-line);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  z-index: 45;
+}
+
+.info-panel.open {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.info-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.info-icon {
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+.info-item strong {
+  display: block;
+  font-size: 0.86rem;
+  margin-bottom: 2px;
+}
+
+.info-item p {
+  font-size: 0.82rem;
+  opacity: 0.7;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.info-link {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-red-tech);
+}
+
+@media (max-width: 900px) {
+  .navlinks {
+    display: none;
+  }
+
+  #burger {
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .info-panel {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin: 4px 24px 16px;
+    box-shadow: none;
+  }
+}
+
+/* ---------- 3.3 Banner de destaque (fundo premium + cartão de vidro) ---------- */
+.brand-banner {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0F0F11 0%, #000000 100%);
+  border-bottom: 1px solid var(--group-line);
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.brand-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(241, 239, 234, 0.035) 0px,
+    rgba(241, 239, 234, 0.035) 1px,
+    transparent 1px,
+    transparent 64px
+  );
+  z-index: 0;
+}
+
+.brand-banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 640px;
+  height: 640px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    rgba(221, 2, 9, 0.38) 0%,
+    rgba(221, 2, 9, 0.12) 45%,
+    transparent 72%
+  );
+  filter: blur(70px);
+  z-index: 0;
+}
+
+.banner-inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 56px;
+  border: 1px solid rgba(241, 239, 234, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  animation: banner-reveal 0.9s ease forwards;
+}
+
+@keyframes banner-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.banner-logo {
+  max-width: 220px;
+  width: 100%;
+}
+
+.banner-tagline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--group-text);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner-inner {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-banner {
+    padding: 56px 20px;
+  }
+
+  .banner-inner {
+    padding: 28px 32px;
+  }
+
+  .brand-banner::after {
+    width: 420px;
+    height: 420px;
+  }
+}
+
+/* ---------- 4. Responsivo: menu mobile ---------- */
+#burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--group-line);
+  color: var(--group-text);
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.navmobile {
+  display: none;
+}
+
+.navmobile.open {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 24px 16px;
+  border-top: 1px solid var(--group-line);
+}
+
+.navmobile a {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--group-line);
+}
+
+.navmobile .info-toggle {
+  text-align: left;
+  padding: 12px 0;
+}
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 64px 24px 40px;
+  text-align: center;
+}
+
+.hero .eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.55;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  max-width: 14ch;
+  margin: 0 auto 18px;
+}
+
+.hero .sub {
+  max-width: 46ch;
+  margin: 0 auto;
+  opacity: 0.75;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.split-cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 640px;
+  margin: 32px auto 0;
+}
+
+.split-cta a {
+  padding: 18px 20px;
+  border-radius: var(--radius-m);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.to-fashion {
+  background: var(--brand-red);
+  color: #FBF1E7;
+}
+
+.to-tech {
+  background: transparent;
+  color: var(--brand-red-tech);
+  border: 1.5px solid var(--brand-red-tech);
+}
+
+/* ---------- 6. Responsivo: hero em telemóvel ---------- */
+@media (max-width: 560px) {
+  .split-cta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 6.1 Sobre nós — história ---------- */
+#sobre {
+  background: var(--group-bg);
+  border-top: 1px solid var(--group-line);
+  border-bottom: 1px solid var(--group-line);
+  padding: 64px 24px;
+}
+
+.sobre-conteudo {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sobre-conteudo .eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--brand-red-tech);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sobre-conteudo h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin-bottom: 20px;
+}
+
+.sobre-conteudo p {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  opacity: 0.8;
+  margin-bottom: 14px;
+}
+
+.sobre-conteudo p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 6.2 Sobre nós — visão ---------- */
+.sobre-visao {
+  max-width: 640px;
+  margin: 44px auto 0;
+  text-align: center;
+  padding-top: 44px;
+  border-top: 1px solid var(--group-line);
+}
+
+.sobre-visao .eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--brand-red-tech);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sobre-visao h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  margin-bottom: 16px;
+}
+
+.sobre-visao p {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  opacity: 0.8;
+}
+
+/* ---------- 6.3 Sobre nós — grelha de valores ---------- */
+.sobre-valores {
+  max-width: 900px;
+  margin: 44px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.valor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: #131417;
+  border: 1px solid var(--group-line);
+  border-radius: var(--radius-m);
+  padding: 22px 14px;
+}
+
+.valor-icon {
+  font-size: 1.5rem;
+}
+
+.valor-nome {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (max-width: 700px) {
+  .sobre-valores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .sobre-valores {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 7. Secção Inter Fashion ---------- */
+#fashion {
+  background: var(--fashion-bg);
+  color: var(--fashion-ink);
+  padding: 76px 24px;
+}
+
+#fashion h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+  max-width: 1180px;
+  margin: 0 auto 28px;
+}
+
+/* ---------- 7.1 Barra de filtros (base — usada em Fashion e Tech) ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 1180px;
+  margin: 0 auto 32px;
+}
+
+.filtro-btn {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(28, 20, 20, 0.16);
+  background: transparent;
+  color: var(--fashion-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filtro-btn:hover {
+  border-color: var(--fashion-accent);
+}
+
+.filtro-btn.active {
+  background: var(--fashion-accent);
+  border-color: var(--fashion-accent);
+  color: #FBF1E7;
+}
+
+.fgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.fcard {
+  background: var(--fashion-bg-soft);
+  border-radius: var(--radius-m);
+  padding: 14px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fcard .art {
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--fashion-accent);
+}
+
+.fcard .art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fcard h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+}
+
+.fcard .price {
+  font-weight: 600;
+  color: var(--fashion-accent);
+}
+
+.fcard .wa-mini {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--fashion-accent);
+}
+
+/* ---------- 7.2 Botão "+ Adicionar ao carrinho" (dentro dos cartões) ---------- */
+.add-carrinho {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fcard .add-carrinho {
+  color: var(--fashion-accent);
+}
+
+.tcard .add-carrinho {
+  color: var(--tech-accent);
+}
+
+.add-carrinho:hover {
+  background: currentColor;
+}
+
+.fcard .add-carrinho:hover {
+  color: var(--fashion-bg-soft);
+}
+
+.tcard .add-carrinho:hover {
+  color: var(--tech-bg-soft);
+}
+
+.add-carrinho.no-carrinho {
+  background: var(--wa-green);
+  border-color: var(--wa-green);
+  color: #08210F !important;
+}
+
+/* ---------- 8. Responsivo: grelha Fashion ---------- */
+@media (max-width: 980px) {
+  .fgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 9. Secção Inter Tech ---------- */
+#tech {
+  background: var(--tech-bg);
+  color: var(--tech-ink);
+  padding: 76px 24px;
+}
+
+#tech h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.4vw, 2.7rem);
+  max-width: 1180px;
+  margin: 0 auto 28px;
+}
+
+/* ---------- 9.1 Filtros dentro da Tech — mesmo comportamento, tema escuro ---------- */
+#tech .filtro-btn {
+  border-color: rgba(241, 239, 234, 0.18);
+  color: var(--tech-ink);
+}
+
+#tech .filtro-btn:hover {
+  border-color: var(--tech-accent);
+}
+
+#tech .filtro-btn.active {
+  background: var(--tech-accent);
+  border-color: var(--tech-accent);
+  color: #14161C;
+}
+
+#tech .filtros {
+  margin-bottom: 32px;
+}
+
+.tgrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.tcard {
+  background: var(--tech-bg-soft);
+  border-radius: var(--radius-m);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tcard .art {
+  aspect-ratio: 16 / 11;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0F1116;
+}
+
+.tcard .art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tcard h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+}
+
+.tcard .price {
+  font-weight: 600;
+  color: var(--tech-accent);
+}
+
+.tcard .wa-mini {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--tech-accent);
+}
+
+/* ---------- 10. Responsivo: grelha Tech ---------- */
+@media (max-width: 900px) {
+  .tgrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 11. Rodapé ---------- */
+footer {
+  background: var(--group-bg);
+  border-top: 1px solid var(--group-line);
+  padding: 52px 24px 32px;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.foot-col h4 {
+  font-size: 0.82rem;
+  opacity: 0.55;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.foot-col a {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.8;
+}
+
+.foot-copy {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--group-line);
+  font-size: 0.8rem;
+  opacity: 0.5;
+}
+
+@media (max-width: 560px) {
+  footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 12. Botão flutuante do WhatsApp ---------- */
+#wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  background: var(--wa-green);
+  color: #08210F;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 13px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 13. Página de Pagamento (pagamento.html) ---------- */
+.pagamento-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 64px 24px 80px;
+}
+
+.pagamento-intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.pagamento-intro h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  margin: 10px 0 14px;
+}
+
+.pagamento-intro .sub {
+  opacity: 0.7;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 42ch;
+  margin: 0 auto;
+}
+
+.pagamento-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.pagamento-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #131417;
+  border: 1px solid var(--group-line);
+  border-radius: var(--radius-m);
+  padding: 18px 20px;
+}
+
+.pagamento-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.pagamento-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.pagamento-metodo {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.pagamento-numero {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pagamento-titular {
+  font-size: 0.86rem;
+  opacity: 0.75;
+  margin-top: 2px;
+}
+
+.pagamento-copiar {
+  flex-shrink: 0;
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--brand-red-tech);
+  background: transparent;
+  color: var(--brand-red-tech);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.pagamento-copiar:hover {
+  background: var(--brand-red-tech);
+  color: #0B0B0D;
+}
+
+.pagamento-copiar.copiado {
+  background: var(--wa-green);
+  border-color: var(--wa-green);
+  color: #08210F;
+}
+
+.btn-wa-pagamento {
+  display: block;
+  text-align: center;
+  background: var(--wa-green);
+  color: #08210F;
+  font-weight: 700;
+  font-size: 0.98rem;
+  padding: 15px 20px;
+  border-radius: 999px;
+}
+
+/* ---------- 14. Navegação simples (pagamento.html) ---------- */
+.nav-simples {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.nav-back {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+.nav-back:hover {
+  opacity: 1;
+  color: var(--brand-red-tech);
+}
+
+/* ---------- 15. Carrinho flutuante e painel ---------- */
+#carrinho-float {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #131417;
+  color: var(--group-text);
+  border: 1px solid var(--group-line);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+#carrinho-contador {
+  background: var(--brand-red-tech);
+  color: #0B0B0D;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+.carrinho-panel {
+  display: none;
+  position: fixed;
+  left: 18px;
+  bottom: 78px;
+  z-index: 51;
+  width: 320px;
+  max-width: calc(100vw - 36px);
+  max-height: 70vh;
+  background: #131417;
+  border: 1px solid var(--group-line);
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+  flex-direction: column;
+  gap: 14px;
+}
+
+.carrinho-panel.open {
+  display: flex;
+}
+
+.carrinho-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.98rem;
+}
+
+#carrinho-fechar {
+  background: none;
+  border: none;
+  color: var(--group-text);
+  opacity: 0.6;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#carrinho-fechar:hover {
+  opacity: 1;
+}
+
+.carrinho-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: 42vh;
+}
+
+.carrinho-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--group-line);
+}
+
+.carrinho-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.carrinho-item-nome {
+  font-weight: 600;
+}
+
+.carrinho-item-preco {
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+.carrinho-item-remover {
+  background: none;
+  border: none;
+  color: var(--brand-red-tech);
+  font-size: 0.85rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.carrinho-vazio {
+  display: none;
+  font-size: 0.86rem;
+  opacity: 0.6;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.carrinho-vazio.visivel {
+  display: block;
+}
+
+.carrinho-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#carrinho-limpar {
+  background: none;
+  border: none;
+  color: var(--group-text);
+  opacity: 0.55;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+#carrinho-limpar:hover {
+  opacity: 0.85;
+}
+
+#carrinho-enviar {
+  font-size: 0.9rem;
+  padding: 13px 18px;
+}
+
+/* ---------- 16. Filtro de marca (dropdown) ---------- */
+.filtros-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 1180px;
+  margin: 0 auto 32px;
+}
+
+.filtros-linha .filtros {
+  margin: 0;
+  flex: 1;
+}
+
+.marca-select {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(28, 20, 20, 0.16);
+  background: transparent;
+  color: var(--fashion-ink);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#tech .marca-select {
+  border-color: rgba(241, 239, 234, 0.18);
+  color: var(--tech-ink);
+  background: var(--tech-bg);
+}
+
+#tech .marca-select option {
+  background: var(--tech-bg-soft);
+  color: var(--tech-ink);
+}
+
+@media (max-width: 560px) {
+  .filtros-linha {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .marca-select {
+    width: 100%;
+  }
+}
+
+/* ---------- 17. Estado vazio dos filtros ---------- */
+.grelha-vazia {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 56px 20px;
+  border: 1.5px dashed currentColor;
+  border-radius: var(--radius-m);
+  opacity: 0.85;
+}
+
+.grelha-vazia-titulo {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.grelha-vazia-texto {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.75;
+  margin-bottom: 20px;
+}
+
+.limpar-filtros {
+  font-family: 'Public Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: var(--fashion-accent);
+  color: #FBF1E7;
+}
+
+#tech .limpar-filtros {
+  background: var(--tech-accent);
+  color: #14161C;
+}
+
+/* ---------- 18. Animações — passo 1 ---------- */
+
+/* Barra de progresso de leitura, no topo da página */
+#barra-progresso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-red-tech));
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* Entrada ao rolar: só funciona se o JavaScript pôs a classe "anim" no <html>.
+   Sem JavaScript (ou com animações desligadas), tudo aparece normalmente. */
+.anim .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.anim .reveal.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Brilho que atravessa o título do hero, uma vez, ao carregar a página */
+.hero h1 {
+  background: linear-gradient(
+    100deg,
+    #F1EFEA 0%,
+    #F1EFEA 40%,
+    #FF3131 50%,
+    #F1EFEA 60%,
+    #F1EFEA 100%
+  );
+  background-size: 250% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brilho-titulo 2.4s ease-in-out 0.6s 1 both;
+}
+
+@keyframes brilho-titulo {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 {
+    animation: none;
+  }
+}
+
+/* ---------- 19. Hero com fotos reais (Fashion | Tech) ---------- */
+
+.hero.hero2{
+  position:relative;
+  min-height:calc(100svh - 70px);
+  padding:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  isolation:isolate;
+  background:var(--group-bg,#0B0B0D);
+  text-align:center;
+}
+
+/* ---------- 1. Fundo: duas colunas de fotos que deslizam ---------- */
+.hero2 .hero-bg{
+  position:absolute; inset:0; z-index:-2;
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.hero2 .bg-col{
+  position:relative; overflow:hidden;
+}
+.hero2 .bg-track{
+  display:flex; flex-direction:column; gap:12px;
+  padding:0 6px;
+  will-change:transform;
+  animation:sobe 60s linear infinite;
+}
+.hero2 .bg-col.tech .bg-track{ animation-name:desce; animation-duration:70s; }
+.hero2 .bg-track img{
+  width:100%; aspect-ratio:4/5; object-fit:cover;
+  border-radius:14px; display:block;
+  filter:saturate(1.05) contrast(1.05);
+}
+/* cada faixa tem 3 fotos + as mesmas 3 repetidas => loop sem salto em -50% */
+@keyframes sobe { from{transform:translateY(0)}    to{transform:translateY(-50%)} }
+@keyframes desce{ from{transform:translateY(-50%)} to{transform:translateY(0)} }
+
+/* ---------- 2. Véu escuro: garante leitura do texto ---------- */
+.hero2 .hero-veu{
+  position:absolute; inset:0; z-index:-1;
+  background:
+    radial-gradient(ellipse at center, rgba(11,11,13,.55) 0%, rgba(11,11,13,.88) 70%),
+    linear-gradient(180deg, rgba(11,11,13,.55), rgba(11,11,13,.2) 40%, rgba(11,11,13,.95));
+}
+/* luz vermelha que segue o rato (valores vêm do JS) */
+.hero2 .hero-luz{
+  position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(520px circle at var(--mx,50%) var(--my,40%), rgba(221,2,9,.28), transparent 60%);
+  transition:background .15s linear;
+}
+
+/* ---------- 3. Conteúdo ---------- */
+.hero2 .hero-conteudo{
+  width:min(920px,92%);
+  padding:clamp(48px,9vh,110px) 0 clamp(40px,7vh,80px);
+  display:flex; flex-direction:column; align-items:center;
+  gap:clamp(14px,2.4vh,22px);
+}
+.hero2 .hero-logo{
+  width:clamp(150px,24vw,260px); height:auto;
+  filter:drop-shadow(0 8px 30px rgba(221,2,9,.45));
+}
+.hero2 .eyebrow{
+  letter-spacing:.22em; text-transform:uppercase; font-size:.78rem;
+  color:#ffd9da; padding:6px 14px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.06); backdrop-filter:blur(8px);
+}
+.hero2 h1{
+  font-size:clamp(2rem,5.6vw,4rem); line-height:1.08; margin:0;
+  color:#fff; text-shadow:0 4px 30px rgba(0,0,0,.6);
+  /* anula o brilho animado antigo do h1 */
+  background:none; -webkit-text-fill-color:#fff; animation:none;
+}
+.hero2 .sub{
+  max-width:620px; margin:0; font-size:clamp(1rem,1.6vw,1.15rem);
+  color:rgba(255,255,255,.82);
+}
+.hero2 .split-cta{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:14px; margin-top:6px;
+}
+.hero2 .split-cta a{
+  padding:14px 26px; border-radius:999px; font-weight:700; text-decoration:none;
+  backdrop-filter:blur(10px); transition:transform .25s, box-shadow .25s;
+}
+.hero2 .split-cta a:hover{ transform:translateY(-3px) scale(1.03); }
+.hero2 .to-fashion{ background:#DD0209; color:#fff; box-shadow:0 10px 30px rgba(221,2,9,.45); }
+.hero2 .to-tech{ background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.35); }
+.hero2 .to-tech:hover{ box-shadow:0 10px 30px rgba(255,49,49,.35); }
+
+/* ---------- 4. Números (contadores) ---------- */
+.hero2 .hero-stats{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,3vw,28px);
+  margin-top:clamp(10px,3vh,26px); width:100%; max-width:640px;
+}
+.hero2 .stat{
+  padding:14px 8px; border-radius:16px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);
+}
+.hero2 .stat b{ display:block; font-size:clamp(1.4rem,3.4vw,2.1rem); color:#fff; font-family:'Space Grotesk',sans-serif; }
+.hero2 .stat span{ font-size:.78rem; color:rgba(255,255,255,.7); }
+
+/* ---------- 5. Indicador de scroll ---------- */
+.hero2 .hero-scroll{
+  position:absolute; bottom:14px; left:50%; width:22px; height:36px;
+  margin-left:-11px; border:2px solid rgba(255,255,255,.45); border-radius:14px;
+}
+.hero2 .hero-scroll::after{
+  content:""; position:absolute; top:6px; left:50%; width:4px; height:7px;
+  margin-left:-2px; border-radius:2px; background:#fff;
+  animation:rato 1.6s ease-in-out infinite;
+}
+@keyframes rato{ 0%{opacity:0;transform:translateY(0)} 30%{opacity:1} 100%{opacity:0;transform:translateY(12px)} }
+
+/* ---------- 6. Telemóvel: só uma coluna de fotos, mais escura ---------- */
+@media (max-width:760px){
+  .hero2 .hero-bg{ grid-template-columns:1fr 1fr; }
+  .hero2 .bg-track img{ border-radius:10px; }
+  .hero2 .hero-veu{ background:linear-gradient(180deg, rgba(11,11,13,.8), rgba(11,11,13,.7) 50%, rgba(11,11,13,.95)); }
+  .hero2 .hero-scroll{ display:none; }
+}
+
+/* ---------- 7. Acessibilidade: sem movimento ---------- */
+@media (prefers-reduced-motion:reduce){
+  .hero2 .bg-track, .hero2 .hero-scroll::after{ animation:none; }
+  .hero2 .hero-luz{ display:none; }
+}
+
+/* ---------- 8. Anula regras antigas do .hero (secção 5) ---------- */
+.hero.hero2{ max-width:none; margin:0; }
+.hero2 h1{ max-width:20ch; margin:0 auto; }
+.hero2 .eyebrow{ display:inline-block; opacity:1; margin:0; }
+.hero2 .sub{ max-width:58ch; opacity:1; }
+.hero2 .split-cta{ display:flex; max-width:none; margin:6px 0 0; }
+
+/* ---------- 20. Sobre nós — linha do tempo, missão/visão, como funciona ---------- */
+
+/* Linha do tempo: uma linha vertical à esquerda com uma etiqueta em cada etapa */
+.linha-tempo {
+  list-style: none;
+  max-width: 640px;
+  margin: 44px auto 0;
+  padding: 0 0 0 4px;
+  position: relative;
+}
+
+.linha-tempo::before {
+  content: "";
+  position: absolute;
+  left: 41px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--brand-red), rgba(221, 2, 9, 0.1));
+}
+
+.linha-tempo li {
+  display: flex;
+  gap: 22px;
+  align-items: flex-start;
+  position: relative;
+  padding-bottom: 26px;
+}
+
+.linha-tempo li:last-child {
+  padding-bottom: 0;
+}
+
+.lt-marca {
+  flex-shrink: 0;
+  width: 78px;
+  text-align: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 6px 0;
+  border-radius: 999px;
+  background: var(--brand-red);
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.linha-tempo strong {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 2px;
+}
+
+.linha-tempo p {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+/* Missão e Visão: dois cartões lado a lado */
+.mv-grid {
+  max-width: 900px;
+  margin: 52px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mv-card {
+  background: #131417;
+  border: 1px solid var(--group-line);
+  border-top: 3px solid var(--brand-red);
+  border-radius: var(--radius-m);
+  padding: 28px 24px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.mv-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand-red-tech);
+}
+
+.mv-card .eyebrow {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--brand-red-tech);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.mv-card h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}
+
+.mv-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+/* Como funciona: 4 passos */
+.como-funciona {
+  max-width: 900px;
+  margin: 52px auto 0;
+  text-align: center;
+}
+
+.como-funciona .eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--brand-red-tech);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.como-funciona h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  margin-bottom: 24px;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.passo {
+  background: #131417;
+  border: 1px solid var(--group-line);
+  border-radius: var(--radius-m);
+  padding: 22px 14px;
+}
+
+.passo-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: #fff;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.passo strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+}
+
+.passo p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.7;
+}
+
+@media (max-width: 800px) {
+  .mv-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .passos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 460px) {
+  .passos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 21. Valores — cartões profissionais ---------- */
+.sobre-valores {
+  gap: 18px;
+}
+
+.valor-card {
+  position: relative;
+  overflow: hidden;
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+  padding: 26px 22px 28px;
+  background: linear-gradient(160deg, #17181d 0%, #0f1013 100%);
+  border: 1px solid var(--group-line);
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Linha vermelha que cresce por baixo ao passar o rato */
+.valor-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--brand-red), var(--brand-red-tech));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.valor-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 49, 49, 0.45);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(221, 2, 9, 0.15);
+}
+
+.valor-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Quadrado do ícone */
+.valor-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand-red), var(--brand-red-tech));
+  box-shadow: 0 8px 22px rgba(221, 2, 9, 0.35);
+  font-size: 0;
+  transition: transform 0.3s ease;
+}
+
+.valor-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.valor-card:hover .valor-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.valor-nome {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.valor-desc {
+  font-size: 0.86rem;
+  line-height: 1.55;
+  opacity: 0.65;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valor-card,
+  .valor-card::after,
+  .valor-icon {
+    transition: none;
+  }
+}

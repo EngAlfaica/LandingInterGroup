@@ -1,0 +1,70 @@
+/* =========================================================
+   carrinho-anim.css — animações do carrinho (Passo 4)
+   Carregar DEPOIS do cartoes.css
+   ========================================================= */
+
+/* ---------- 1. Foto que voa até ao carrinho ---------- */
+.voar-img{
+  position:fixed; z-index:120; pointer-events:none;
+  object-fit:cover; border-radius:14px;
+  box-shadow:0 12px 36px rgba(221,2,9,.55);
+  will-change:transform, opacity;
+}
+
+/* ---------- 2. Botão do carrinho: "salto" quando entra um item ---------- */
+#carrinho-float.bump{ animation:carrinho-bump .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes carrinho-bump{
+  0%{ transform:scale(1) }
+  40%{ transform:scale(1.18) rotate(-4deg) }
+  100%{ transform:scale(1) }
+}
+#carrinho-contador.bump{ animation:contador-pulso .5s ease-out; }
+@keyframes contador-pulso{
+  0%{ box-shadow:0 0 0 0 rgba(255,49,49,.8) }
+  100%{ box-shadow:0 0 0 14px rgba(255,49,49,0) }
+}
+
+/* ---------- 3. Painel: desliza ao abrir e os itens entram em cascata ---------- */
+.carrinho-panel.open{ animation:painel-sobe .35s cubic-bezier(.2,.8,.2,1) both; transform-origin:bottom left; }
+@keyframes painel-sobe{
+  from{ opacity:0; transform:translateY(18px) scale(.96) }
+  to{ opacity:1; transform:none }
+}
+.carrinho-panel.open .carrinho-item{ animation:item-entra .4s ease both; }
+.carrinho-panel.open .carrinho-item:nth-child(2){ animation-delay:.05s }
+.carrinho-panel.open .carrinho-item:nth-child(3){ animation-delay:.1s }
+.carrinho-panel.open .carrinho-item:nth-child(4){ animation-delay:.15s }
+.carrinho-panel.open .carrinho-item:nth-child(n+5){ animation-delay:.2s }
+@keyframes item-entra{
+  from{ opacity:0; transform:translateX(-14px) }
+  to{ opacity:1; transform:none }
+}
+
+/* ---------- 4. Mensagem "Adicionado" ---------- */
+.toast-carrinho{
+  position:fixed; left:18px; bottom:78px; z-index:130;
+  display:flex; align-items:center; gap:10px;
+  padding:12px 16px; border-radius:14px; max-width:min(320px,calc(100vw - 36px));
+  font:600 .86rem 'Public Sans',sans-serif; color:#F1EFEA;
+  background:rgba(19,20,23,.92); border:1px solid rgba(34,197,94,.55);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  animation:toast-in .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.toast-carrinho .ok{
+  flex-shrink:0; width:22px; height:22px; border-radius:50%;
+  display:grid; place-items:center; background:var(--wa-green,#22C55E); color:#08210F; font-size:.8rem;
+}
+.toast-carrinho.sai{ animation:toast-out .3s ease forwards; }
+@keyframes toast-in{ from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+@keyframes toast-out{ to{opacity:0;transform:translateY(8px)} }
+
+/* Com o painel aberto, a mensagem sobe para não tapar o painel */
+.carrinho-panel.open ~ .toast-carrinho{ bottom:auto; top:16px; }
+
+@media (prefers-reduced-motion:reduce){
+  .voar-img{ display:none; }
+  #carrinho-float.bump, #carrinho-contador.bump,
+  .carrinho-panel.open, .carrinho-panel.open .carrinho-item{ animation:none; }
+  .toast-carrinho{ animation:none; }
+}

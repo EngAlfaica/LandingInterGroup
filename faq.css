@@ -1,0 +1,82 @@
+/* =========================================================
+   faq.css — FAQ + rodapé completo (Passo 7)
+   Carregar DEPOIS do pesquisa.css
+   ========================================================= */
+
+/* ---------- 1. FAQ ---------- */
+#faq{
+  background:var(--group-bg); padding:76px 24px;
+  border-top:1px solid var(--group-line);
+}
+.faq-cabecalho{ max-width:720px; margin:0 auto 32px; text-align:center; }
+.faq-cabecalho .eyebrow{
+  display:block; font-size:.8rem; color:var(--brand-red-tech);
+  letter-spacing:.08em; text-transform:uppercase; margin-bottom:14px;
+}
+.faq-cabecalho h2{
+  font-family:'Fraunces',serif; font-weight:600; font-size:clamp(1.7rem,4vw,2.4rem);
+}
+.faq-lista{ max-width:720px; margin:0 auto; display:grid; gap:12px; }
+
+.faq-item{
+  background:#131417; border:1px solid var(--group-line); border-radius:14px;
+  transition:border-color .25s, background .25s;
+}
+.faq-item[open]{ border-color:rgba(255,49,49,.55); background:#16171b; }
+.faq-item summary{
+  list-style:none; cursor:pointer; padding:18px 56px 18px 20px; position:relative;
+  font:600 1rem 'Space Grotesk',sans-serif; color:#F1EFEA;
+}
+.faq-item summary::-webkit-details-marker{ display:none; }
+/* Sinal + que roda para × quando abre */
+.faq-item summary::after{
+  content:"+"; position:absolute; right:18px; top:50%; transform:translateY(-50%);
+  width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  font-size:1.2rem; line-height:1; color:#fff; background:rgba(255,255,255,.1);
+  transition:transform .3s, background .3s;
+}
+.faq-item[open] summary::after{ transform:translateY(-50%) rotate(45deg); background:#DD0209; }
+.faq-item summary:hover{ color:#fff; }
+.faq-item summary:focus-visible{ outline:2px solid #FF3131; outline-offset:2px; border-radius:14px; }
+.faq-resposta{
+  padding:0 20px 20px; font-size:.95rem; line-height:1.65; color:rgba(241,239,234,.78);
+  animation:faq-abre .3s ease both;
+}
+.faq-resposta a{ color:var(--brand-red-tech); font-weight:600; }
+@keyframes faq-abre{ from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:none} }
+
+.faq-cta{ max-width:720px; margin:28px auto 0; text-align:center; }
+.faq-cta p{ margin:0 0 14px; opacity:.75; font-size:.95rem; }
+.faq-cta a{
+  display:inline-block; padding:14px 26px; border-radius:999px; font-weight:700;
+  background:var(--wa-green,#22C55E); color:#08210F; transition:transform .2s;
+}
+.faq-cta a:hover{ transform:translateY(-2px); }
+
+/* ---------- 2. Rodapé completo (substitui o de 2 colunas) ---------- */
+footer{
+  grid-template-columns:1.5fr 1fr 1fr 1.2fr 1.2fr;
+  gap:32px 28px;
+}
+.foot-marca img{ height:52px; width:auto; margin-bottom:14px; }
+.foot-marca p{ margin:0; font-size:.88rem; line-height:1.6; opacity:.65; max-width:30ch; }
+.foot-col a:hover{ opacity:1; color:var(--brand-red-tech); }
+.foot-pagamentos{
+  grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  padding-top:22px; border-top:1px solid var(--group-line);
+}
+.foot-pagamentos span.rotulo{ font-size:.8rem; opacity:.55; margin-right:6px; }
+.foot-pagamentos .pg{
+  font:600 .76rem 'Space Grotesk',sans-serif; letter-spacing:.04em;
+  padding:6px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.18); opacity:.85;
+}
+.foot-copy{ margin-top:0; }
+.foot-topo{ color:var(--brand-red-tech); font-weight:600; }
+
+@media (max-width:980px){
+  footer{ grid-template-columns:1fr 1fr; }
+  .foot-marca{ grid-column:1 / -1; }
+}
+@media (max-width:560px){
+  footer{ grid-template-columns:1fr; }
+}
