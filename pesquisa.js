@@ -39,13 +39,16 @@
       if (combina) visiveis++;
     });
 
+    const n = (v) => '<strong>' + v + '</strong> produto' + (v === 1 ? '' : 's');
+
+    // Sem pesquisa: mostramos quantos produtos a loja/filtro tem agora
     if (!termos.length) {
-      estado.textContent = '';
+      estado.innerHTML = visiveis ? n(visiveis) : '';
       semResultados.hidden = true;
       return;
     }
     if (visiveis) {
-      estado.innerHTML = '<strong>' + visiveis + '</strong> produto' + (visiveis > 1 ? 's' : '') + ' encontrado' + (visiveis > 1 ? 's' : '');
+      estado.innerHTML = n(visiveis) + ' encontrado' + (visiveis === 1 ? '' : 's');
       semResultados.hidden = true;
     } else {
       estado.textContent = 'Nenhum produto encontrado para "' + input.value.trim() + '".';
@@ -84,11 +87,13 @@
     if (primeiro) primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
+  aplicar(); // contador inicial
+
   botaoLimpar.addEventListener('click', () => { input.value = ''; filtrosRepostos = false; aplicar(); input.focus(); });
 
   // Os filtros recriam os cartões: voltamos a aplicar a pesquisa aos novos
   ['grelha-fashion', 'grelha-tech'].forEach((id) => {
     const g = document.getElementById(id);
-    if (g) new MutationObserver(() => { if (input.value.trim()) aplicar(); }).observe(g, { childList: true });
+    if (g) new MutationObserver(aplicar).observe(g, { childList: true });
   });
 })();

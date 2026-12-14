@@ -99,7 +99,7 @@
 #btn-topo {
   position: fixed;
   left: 16px;
-  bottom: 18px;
+  bottom: 82px; /* por cima do botão do carrinho */
   z-index: 60;
   padding: 11px 16px;
   border-radius: 999px;
@@ -119,3 +119,58 @@
 
 /* migalhas: o <nav> global usa flex, aqui queremos texto corrido */
 .loja-topo .migalhas { display: block; }
+
+/* =========================================================
+   Barra fixa da loja: pesquisa + filtros + contador
+   (fica colada por baixo do cabeçalho enquanto se desce)
+   ========================================================= */
+.loja-pagina #fashion,
+.loja-pagina #tech { padding-top: 0; }
+
+.barra-loja {
+  position: sticky;
+  top: var(--alt-header, 72px);
+  z-index: 30;
+  margin: 0 -24px 28px;
+  padding: 12px 24px 8px;
+  border-bottom: 1px solid var(--group-line);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.35);
+}
+#fashion .barra-loja { background: var(--fashion-bg); border-bottom-color: rgba(28, 20, 20, 0.12); }
+#tech .barra-loja { background: var(--tech-bg); }
+
+.barra-loja .pesquisa-caixa { max-width: 1180px; margin: 0 auto 10px; }
+.barra-loja #pesquisa-input { padding-top: 12px; padding-bottom: 12px; }
+
+/* filtros numa só linha, com deslize para o lado */
+.barra-loja .filtros-linha { flex-wrap: nowrap; margin-bottom: 0; gap: 10px; }
+.barra-loja .filtros-linha .filtros {
+  flex-wrap: nowrap; overflow-x: auto; min-width: 0; padding-bottom: 6px;
+  scrollbar-width: none; margin: 0;
+}
+.barra-loja .filtros-linha .filtros::-webkit-scrollbar { display: none; }
+.barra-loja .filtro-btn { flex-shrink: 0; white-space: nowrap; padding: 7px 16px; }
+.barra-loja .marca-select { max-width: 160px; }
+
+.barra-estado {
+  max-width: 1180px; margin: 0 auto; min-height: 22px;
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.barra-estado .pesquisa-estado { margin: 0; min-height: 0; text-align: left; }
+.barra-estado .pesquisa-sem { margin: 0; padding: 6px 14px; font-size: 0.82rem; }
+
+/* na Fashion (fundo claro) a pesquisa precisa de cores escuras */
+#fashion .barra-loja #pesquisa-input {
+  color: var(--fashion-ink); background: rgba(28, 20, 20, 0.05); border-color: rgba(28, 20, 20, 0.18);
+}
+#fashion .barra-loja #pesquisa-input::placeholder { color: rgba(28, 20, 20, 0.45); }
+#fashion .barra-loja .pesquisa-estado { color: rgba(28, 20, 20, 0.7); }
+#fashion .barra-loja .pesquisa-estado strong { color: var(--fashion-ink); }
+#fashion .barra-loja #pesquisa-limpar { background: rgba(28, 20, 20, 0.12); color: var(--fashion-ink); }
+
+@media (max-width: 560px) {
+  .barra-loja { padding-top: 10px; padding-bottom: 6px; }
+  .barra-loja .filtros-linha { flex-direction: row; align-items: center; }
+  .barra-loja .marca-select { width: auto; max-width: 118px; padding: 7px 10px; font-size: 0.8rem; }
+}

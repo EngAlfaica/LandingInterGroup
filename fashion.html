@@ -111,44 +111,45 @@
       </div>
     </section>
 
-    <!-- Pesquisa: agora junto dos produtos -->
-    <section class="pesquisa" aria-label="Pesquisar produtos">
-      <div class="pesquisa-caixa">
-        <span class="lupa" aria-hidden="true">🔍</span>
-        <input id="pesquisa-input" type="search" autocomplete="off"
-               placeholder="Procurar na Inter Fashion: Jordan, calções, perfume…"
-               aria-label="Procurar produto">
-        <button id="pesquisa-limpar" aria-label="Limpar pesquisa" hidden>✕</button>
-      </div>
-      <p class="pesquisa-estado" id="pesquisa-estado" aria-live="polite"></p>
-      <a class="pesquisa-sem" id="pesquisa-sem" target="_blank" rel="noopener" hidden>Perguntar no WhatsApp →</a>
-    </section>
-
     <section id="fashion">
 
-      <div class="filtros-linha">
-        <div class="filtros" id="filtros-fashion">
-          <button class="filtro-btn active" data-categoria="todos">Todos</button>
-          <button class="filtro-btn" data-categoria="tenis">Ténis</button>
-          <button class="filtro-btn" data-categoria="chinelos">Chinelos</button>
-          <button class="filtro-btn" data-categoria="calcado">Sapatos</button>
-          <button class="filtro-btn" data-categoria="camisetas">Camisetas</button>
-          <button class="filtro-btn" data-categoria="camisas">Camisas</button>
-          <button class="filtro-btn" data-categoria="calcas">Calças</button>
-          <button class="filtro-btn" data-categoria="calcoes">Calções</button>
-          <button class="filtro-btn" data-categoria="vestidos">Vestidos e macacões</button>
-          <button class="filtro-btn" data-categoria="saias">Saias</button>
-          <button class="filtro-btn" data-categoria="casacos">Casacos e conjuntos</button>
-          <button class="filtro-btn" data-categoria="bolsas">Bolsas</button>
-          <button class="filtro-btn" data-categoria="malas">Malas e mochilas</button>
-          <button class="filtro-btn" data-categoria="relogios">Relógios</button>
-          <button class="filtro-btn" data-categoria="perfumes">Perfumes</button>
-          <button class="filtro-btn" data-categoria="acessorios">Acessórios</button>
+      <!-- Barra fixa: pesquisa + filtros + contador (fica colada ao topo ao descer) -->
+      <div class="barra-loja">
+        <div class="pesquisa-caixa">
+          <span class="lupa" aria-hidden="true">🔍</span>
+          <input id="pesquisa-input" type="search" autocomplete="off"
+                 placeholder="Procurar na Inter Fashion: Jordan, calções, perfume…"
+                 aria-label="Procurar produto">
+          <button id="pesquisa-limpar" aria-label="Limpar pesquisa" hidden>✕</button>
         </div>
+        <div class="filtros-linha">
+          <div class="filtros" id="filtros-fashion">
+            <button class="filtro-btn active" data-categoria="todos">Todos</button>
+            <button class="filtro-btn" data-categoria="tenis">Ténis</button>
+            <button class="filtro-btn" data-categoria="chinelos">Chinelos</button>
+            <button class="filtro-btn" data-categoria="calcado">Sapatos</button>
+            <button class="filtro-btn" data-categoria="camisetas">Camisetas</button>
+            <button class="filtro-btn" data-categoria="camisas">Camisas</button>
+            <button class="filtro-btn" data-categoria="calcas">Calças</button>
+            <button class="filtro-btn" data-categoria="calcoes">Calções</button>
+            <button class="filtro-btn" data-categoria="vestidos">Vestidos e macacões</button>
+            <button class="filtro-btn" data-categoria="saias">Saias</button>
+            <button class="filtro-btn" data-categoria="casacos">Casacos e conjuntos</button>
+            <button class="filtro-btn" data-categoria="bolsas">Bolsas</button>
+            <button class="filtro-btn" data-categoria="malas">Malas e mochilas</button>
+            <button class="filtro-btn" data-categoria="relogios">Relógios</button>
+            <button class="filtro-btn" data-categoria="perfumes">Perfumes</button>
+            <button class="filtro-btn" data-categoria="acessorios">Acessórios</button>
+          </div>
 
-        <select class="marca-select" id="marca-fashion" aria-label="Filtrar por marca">
-          <option value="todas">Todas as marcas</option>
-        </select>
+          <select class="marca-select" id="marca-fashion" aria-label="Filtrar por marca">
+            <option value="todas">Todas as marcas</option>
+          </select>
+        </div>
+        <p class="barra-estado">
+          <span class="pesquisa-estado" id="pesquisa-estado" aria-live="polite"></span>
+          <a class="pesquisa-sem" id="pesquisa-sem" target="_blank" rel="noopener" hidden>Perguntar no WhatsApp →</a>
+        </p>
       </div>
 
       <div class="fgrid" id="grelha-fashion">

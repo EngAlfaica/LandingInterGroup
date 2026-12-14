@@ -111,39 +111,40 @@
       </div>
     </section>
 
-    <!-- Pesquisa: agora junto dos produtos -->
-    <section class="pesquisa" aria-label="Pesquisar produtos">
-      <div class="pesquisa-caixa">
-        <span class="lupa" aria-hidden="true">🔍</span>
-        <input id="pesquisa-input" type="search" autocomplete="off"
-               placeholder="Procurar na Inter Tech: iPhone, Samsung, PS5…"
-               aria-label="Procurar produto">
-        <button id="pesquisa-limpar" aria-label="Limpar pesquisa" hidden>✕</button>
-      </div>
-      <p class="pesquisa-estado" id="pesquisa-estado" aria-live="polite"></p>
-      <a class="pesquisa-sem" id="pesquisa-sem" target="_blank" rel="noopener" hidden>Perguntar no WhatsApp →</a>
-    </section>
-
     <section id="tech">
 
-      <div class="filtros-linha">
-        <div class="filtros" id="filtros-tech">
-          <button class="filtro-btn active" data-categoria="todos">Todos</button>
-          <button class="filtro-btn" data-categoria="telemoveis">Telemóveis</button>
-          <button class="filtro-btn" data-categoria="computadores">Computadores</button>
-          <button class="filtro-btn" data-categoria="impressoras">Impressoras</button>
-          <button class="filtro-btn" data-categoria="consolas">Consolas</button>
-          <button class="filtro-btn" data-categoria="jogos">Jogos</button>
-          <button class="filtro-btn" data-categoria="televisao">Televisão</button>
-          <button class="filtro-btn" data-categoria="electrodomesticos">Electrodomésticos</button>
-          <button class="filtro-btn" data-categoria="smartwatch">Smartwatch</button>
-          <button class="filtro-btn" data-categoria="audio">Áudio</button>
-          <button class="filtro-btn" data-categoria="acessorios">Acessórios</button>
+      <!-- Barra fixa: pesquisa + filtros + contador (fica colada ao topo ao descer) -->
+      <div class="barra-loja">
+        <div class="pesquisa-caixa">
+          <span class="lupa" aria-hidden="true">🔍</span>
+          <input id="pesquisa-input" type="search" autocomplete="off"
+                 placeholder="Procurar na Inter Tech: iPhone, Samsung, PS5…"
+                 aria-label="Procurar produto">
+          <button id="pesquisa-limpar" aria-label="Limpar pesquisa" hidden>✕</button>
         </div>
+        <div class="filtros-linha">
+          <div class="filtros" id="filtros-tech">
+            <button class="filtro-btn active" data-categoria="todos">Todos</button>
+            <button class="filtro-btn" data-categoria="telemoveis">Telemóveis</button>
+            <button class="filtro-btn" data-categoria="computadores">Computadores</button>
+            <button class="filtro-btn" data-categoria="impressoras">Impressoras</button>
+            <button class="filtro-btn" data-categoria="consolas">Consolas</button>
+            <button class="filtro-btn" data-categoria="jogos">Jogos</button>
+            <button class="filtro-btn" data-categoria="televisao">Televisão</button>
+            <button class="filtro-btn" data-categoria="electrodomesticos">Electrodomésticos</button>
+            <button class="filtro-btn" data-categoria="smartwatch">Smartwatch</button>
+            <button class="filtro-btn" data-categoria="audio">Áudio</button>
+            <button class="filtro-btn" data-categoria="acessorios">Acessórios</button>
+          </div>
 
-        <select class="marca-select" id="marca-tech" aria-label="Filtrar por marca">
-          <option value="todas">Todas as marcas</option>
-        </select>
+          <select class="marca-select" id="marca-tech" aria-label="Filtrar por marca">
+            <option value="todas">Todas as marcas</option>
+          </select>
+        </div>
+        <p class="barra-estado">
+          <span class="pesquisa-estado" id="pesquisa-estado" aria-live="polite"></span>
+          <a class="pesquisa-sem" id="pesquisa-sem" target="_blank" rel="noopener" hidden>Perguntar no WhatsApp →</a>
+        </p>
       </div>
 
       <div class="tgrid" id="grelha-tech">

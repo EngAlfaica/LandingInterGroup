@@ -23,4 +23,11 @@
   botao.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduzir ? 'auto' : 'smooth' });
   });
+  // Altura do cabeçalho -> CSS (a barra de filtros cola-se logo por baixo dele)
+  const cabecalho = document.querySelector('header');
+  function medirCabecalho() {
+    if (cabecalho) document.documentElement.style.setProperty('--alt-header', cabecalho.offsetHeight + 'px');
+  }
+  medirCabecalho();
+  window.addEventListener('resize', medirCabecalho);
 })();
