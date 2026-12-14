@@ -46,6 +46,65 @@
 const produtosFashion = [
   // ---------- Novos ----------
   {
+    nome: "Perfume Pendora Femme Noir",
+    preco: "",
+    descricao: "Perfume feminino árabe, em frasco vermelho. Fragrância marcante e duradoura.",
+    imagem: "images/Fashion/Perfumes/pendora-femme-noir.webp",
+    categoria: "perfumes",
+    marca: "Árabes"
+  },
+  {
+    nome: "Perfumes Árabes Atlas",
+    preco: "",
+    descricao: "Trio de fragrâncias da linha Atlas, em frascos transparentes com tampas coloridas. Frescos e elegantes.",
+    imagem: "images/Fashion/Perfumes/atlas.webp",
+    categoria: "perfumes",
+    marca: "Árabes",
+    fotos: ["images/Fashion/Perfumes/atlas-2.webp", "images/Fashion/Perfumes/atlas-3.webp"]
+  },
+  {
+    nome: "Perfumes Árabes Coloridos",
+    preco: "",
+    descricao: "Colecção de perfumes árabes em frascos coloridos e divertidos, com fragrâncias doces e frutadas. Pergunte-nos qual está disponível.",
+    imagem: "images/Fashion/Perfumes/coloridos.webp",
+    categoria: "perfumes",
+    marca: "Árabes",
+    fotos: ["images/Fashion/Perfumes/coloridos-2.webp", "images/Fashion/Perfumes/coloridos-3.webp", "images/Fashion/Perfumes/coloridos-4.webp", "images/Fashion/Perfumes/coloridos-5.webp"]
+  },
+  {
+    nome: "Perfumes Árabes Invicto",
+    preco: "",
+    descricao: "Perfumes masculinos em frascos escuros com tampa colorida, com fragrâncias intensas e modernas.",
+    imagem: "images/Fashion/Perfumes/invicto.webp",
+    categoria: "perfumes",
+    marca: "Árabes"
+  },
+  {
+    nome: "Perfumes Árabes Ajwaa e Orientais",
+    preco: "",
+    descricao: "Perfumes árabes de estilo oriental, em frascos elegantes. Notas ricas e duradouras.",
+    imagem: "images/Fashion/Perfumes/ajwaa.webp",
+    categoria: "perfumes",
+    marca: "Árabes",
+    fotos: ["images/Fashion/Perfumes/ajwaa-2.webp"]
+  },
+  {
+    nome: "Perfumes Árabes Proud",
+    preco: "",
+    descricao: "Perfumes árabes em frascos dourados e coloridos, com ótima fixação.",
+    imagem: "images/Fashion/Perfumes/proud.webp",
+    categoria: "perfumes",
+    marca: "Árabes"
+  },
+  {
+    nome: "Perfumes Árabes Qaa'ed",
+    preco: "",
+    descricao: "Dois perfumes árabes de luxo, em frascos decorados em preto e branco com dourado.",
+    imagem: "images/Fashion/Perfumes/qaaed.webp",
+    categoria: "perfumes",
+    marca: "Árabes"
+  },
+  {
     nome: "Conjunto Camiseta + Calça",
     preco: "3.450 MT",
     descricao: "Conjunto de duas peças em tecido macio e confortável: camiseta de manga curta e calça com cordão na cintura. Combina bem entre si ou separadas. Disponível em 12 cores.",
@@ -418,7 +477,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 3",
-    preco: "2.870 MT",
+    preco: "",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-3-1.webp",
     categoria: "vestidos",
@@ -427,7 +486,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 4",
-    preco: "2,870 MT",
+    preco: "",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-4-1.webp",
     categoria: "vestidos",
@@ -436,7 +495,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 5",
-    preco: "2.870 MT",
+    preco: "",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-5-1.webp",
     categoria: "vestidos",
@@ -445,7 +504,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 6",
-    preco: "2.870 MT",
+    preco: "",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-6-1.webp",
     categoria: "vestidos",
@@ -538,7 +597,7 @@ const produtosFashion = [
   },
   {
     nome: "Sapatilhas On Cloud",
-    preco: "4.500 MT",
+    preco: "3.200 MT",
     descricao: "Sapatilhas leves e macias, com amortecimento CloudTec pensado para o conforto ao andar e correr.",
     imagem: "images/Fashion/On/cloud.jpg",
     categoria: "tenis",
@@ -598,6 +657,696 @@ const produtosFashion = [
 const produtosTech = [
   // ---------- Novos ----------
   {
+    nome: "Auriculares Sem Fios (vários modelos)",
+    preco: "",
+    descricao: "Auriculares Bluetooth sem fios de vários modelos e cores, com caixa de carregamento. Pergunte-nos qual está disponível.",
+    imagem: "images/Tech/Acessorios/auriculares-sortidos.webp",
+    categoria: "audio",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Apple EarPods USB-C",
+    preco: "",
+    descricao: "Auriculares com fio da Apple com ligação USB-C, com microfone e controlo de volume. Na caixa original.",
+    imagem: "images/Tech/Acessorios/apple-earpods-usbc.webp",
+    categoria: "audio",
+    marca: "Apple"
+  },
+  {
+    nome: "Auscultadores Sony PlayStation Pulse",
+    preco: "",
+    descricao: "Auscultadores sem fios da Sony para PlayStation, com som imersivo para jogar. Na caixa original.",
+    imagem: "images/Tech/Acessorios/sony-pulse.webp",
+    categoria: "audio",
+    marca: "Sony"
+  },
+  {
+    nome: "Carregador Magnético Apple Watch",
+    preco: "",
+    descricao: "Carregador magnético USB-C para Apple Watch. Basta encostar o relógio ao carregador. Na caixa original.",
+    imagem: "images/Tech/Acessorios/carregador-apple-watch.webp",
+    categoria: "acessorios",
+    marca: "Apple",
+    fotos: ["images/Tech/Acessorios/carregador-apple-watch-2.webp"]
+  },
+  {
+    nome: "Capas de Silicone para iPhone",
+    preco: "",
+    descricao: "Capas macias de silicone para iPhone, que protegem o telemóvel e dão um toque de cor. Disponíveis em várias cores.",
+    imagem: "images/Tech/Acessorios/capas-iphone-cores.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas",
+    fotos: ["images/Tech/Acessorios/capas-iphone-preto.webp"]
+  },
+  {
+    nome: "Suportes de Telemóvel para Carro",
+    preco: "",
+    descricao: "Suportes com ventosa e fixação magnética para telemóvel, para usar no carro ou em qualquer superfície lisa.",
+    imagem: "images/Tech/Acessorios/suportes-carro.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Microfone com Suporte de Braço",
+    preco: "",
+    descricao: "Microfone com braço articulado, ideal para gravar vídeos, podcasts e fazer lives.",
+    imagem: "images/Tech/Acessorios/microfone-braco.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Tripé Selfie Stick Bluetooth",
+    preco: "",
+    descricao: "Tripé com vara de selfie e comando Bluetooth. Ideal para fotos, vídeos e conteúdo para redes sociais.",
+    imagem: "images/Tech/Acessorios/tripe-selfie.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Auriculares Xiaomi Redmi Buds",
+    preco: "",
+    descricao: "Auriculares Bluetooth Xiaomi Redmi Buds em vários modelos e cores. Pergunte-nos quais estão disponíveis.",
+    imagem: "images/Tech/Acessorios/redmi-buds.webp",
+    categoria: "audio",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Carregador Apple USB-C",
+    preco: "",
+    descricao: "Carregador de parede Apple com porta USB-C, para carregar o iPhone e outros dispositivos. Na caixa original.",
+    imagem: "images/Tech/Acessorios/carregador-apple-usbc.webp",
+    categoria: "acessorios",
+    marca: "Apple"
+  },
+  {
+    nome: "Capas de Pele para Telemóvel",
+    preco: "",
+    descricao: "Capas em pele sintética para telemóvel, com acabamento elegante e boa protecção.",
+    imagem: "images/Tech/Acessorios/capas-pele.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas",
+    fotos: ["images/Tech/Acessorios/capas-pele-2.webp"]
+  },
+  {
+    nome: "Capas e Películas de Privacidade Samsung",
+    preco: "",
+    descricao: "Capas e películas de privacidade para telemóveis Samsung. Protegem o aparelho e o ecrã contra olhares curiosos. Peça-nos o seu modelo.",
+    imagem: "images/Tech/Acessorios/capas-privacidade.webp",
+    categoria: "acessorios",
+    marca: "Samsung",
+    fotos: ["images/Tech/Acessorios/capas-privacidade-2.webp", "images/Tech/Acessorios/capas-privacidade-3.webp"]
+  },
+  {
+    nome: "Capas Mode para iPhone",
+    preco: "",
+    descricao: "Capas coloridas para iPhone em tons de rosa e bordô, com acabamento macio ao toque.",
+    imagem: "images/Tech/Acessorios/capas-mode.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Ratos Logitech",
+    preco: "",
+    descricao: "Ratos Logitech para computador: modelos MX Master, MX Vertical, M185 e outros, com e sem fios. Na caixa original.",
+    imagem: "images/Tech/Acessorios/ratos-logitech.webp",
+    categoria: "acessorios",
+    marca: "Logitech"
+  },
+  {
+    nome: "Capas Rotativas para Tablet",
+    preco: "",
+    descricao: "Capas protectoras para tablet com base rotativa, para usar na vertical ou na horizontal.",
+    imagem: "images/Tech/Acessorios/capas-tablet-rotativas.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Capa Transparente i-Crystal",
+    preco: "",
+    descricao: "Capa transparente anti-amarelecimento, que mostra a cor original do telemóvel.",
+    imagem: "images/Tech/Acessorios/capa-icrystal.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Películas de Vidro Temperado",
+    preco: "",
+    descricao: "Películas de vidro temperado para proteger o ecrã, incluindo modelos de privacidade. Peça-nos o seu modelo.",
+    imagem: "images/Tech/Acessorios/peliculas-vidro.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "S Pen Samsung Galaxy S24 Ultra",
+    preco: "",
+    descricao: "Caneta S Pen original para o Galaxy S24 Ultra. Na caixa original.",
+    imagem: "images/Tech/Acessorios/s-pen-s24-ultra.webp",
+    categoria: "acessorios",
+    marca: "Samsung"
+  },
+  {
+    nome: "Capas Anti-Queda para iPhone",
+    preco: "",
+    descricao: "Capas robustas anti-queda para iPhone, em vários modelos. Peça-nos o seu.",
+    imagem: "images/Tech/Acessorios/capas-anti-queda.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Carregador Samsung 45W",
+    preco: "",
+    descricao: "Carregador rápido Samsung de 45W para telemóveis e tablets Samsung. Na caixa original.",
+    imagem: "images/Tech/Acessorios/carregador-samsung-45w.webp",
+    categoria: "acessorios",
+    marca: "Samsung"
+  },
+  {
+    nome: "Capas com Teclado para Tablet",
+    preco: "",
+    descricao: "Capas com teclado para tablets Samsung e iPad. Modelos para Tab A9/A11, A9+, Pro 11, Pro 13, Air e A16. Peça-nos o seu modelo.",
+    imagem: "images/Tech/Acessorios/capas-teclado-tablet.webp",
+    categoria: "acessorios",
+    marca: "Outras marcas",
+    fotos: ["images/Tech/Acessorios/capas-teclado-tablet-29.webp", "images/Tech/Acessorios/capas-teclado-tablet-30.webp", "images/Tech/Acessorios/capas-teclado-tablet-31.webp", "images/Tech/Acessorios/capas-teclado-tablet-32.webp", "images/Tech/Acessorios/capas-teclado-tablet-33.webp"]
+  },
+  {
+    nome: "Fogão SPJ",
+    preco: "",
+    descricao: "Fogão a gás com forno, em acabamento inox e preto. Robusto e fácil de limpar.",
+    imagem: "images/Tech/Eletrodomesticos/fogao-spj.webp",
+    categoria: "electrodomesticos",
+    marca: "SPJ"
+  },
+  {
+    nome: "Micro-ondas Hisense",
+    preco: "",
+    descricao: "Micro-ondas Hisense de vários tamanhos, para aquecer e cozinhar de forma rápida. Na caixa original.",
+    imagem: "images/Tech/Eletrodomesticos/micro-ondas-hisense.webp",
+    categoria: "electrodomesticos",
+    marca: "Hisense"
+  },
+  {
+    nome: "Fogão Smart Preto",
+    preco: "",
+    descricao: "Fogão a gás Smart com forno e acabamento preto. Elegante e prático para a cozinha.",
+    imagem: "images/Tech/Eletrodomesticos/fogao-smart-preto.webp",
+    categoria: "electrodomesticos",
+    marca: "Smart"
+  },
+  {
+    nome: "Fogão Smart Inox",
+    preco: "",
+    descricao: "Fogão a gás Smart com forno e acabamento inox, com garantia.",
+    imagem: "images/Tech/Eletrodomesticos/fogao-smart-inox.webp",
+    categoria: "electrodomesticos",
+    marca: "Smart"
+  },
+  {
+    nome: "Fogão Smart Vidro Preto",
+    preco: "",
+    descricao: "Fogão a gás Smart de queimadores largos, forno amplo e tampa de vidro preto.",
+    imagem: "images/Tech/Eletrodomesticos/fogao-smart-vidro.webp",
+    categoria: "electrodomesticos",
+    marca: "Smart"
+  },
+  {
+    nome: "Grand Theft Auto (PS5)",
+    preco: "",
+    descricao: "Jogo Grand Theft Auto para PlayStation 5. Disponível em disco, selado.",
+    imagem: "images/Tech/Jogos/gta-ps5.webp",
+    categoria: "jogos",
+    marca: "Rockstar",
+    fotos: ["images/Tech/Jogos/gta-ps5-2.webp", "images/Tech/Jogos/gta-ps5-3.webp"]
+  },
+  {
+    nome: "Jogos PS4 (vários títulos)",
+    preco: "",
+    descricao: "Jogos para PlayStation 4: desporto, corrida, aventura e para toda a família. Pergunte-nos pelo título que procura.",
+    imagem: "images/Tech/Jogos/jogos-ps4.webp",
+    categoria: "jogos",
+    marca: "Outras marcas",
+    fotos: ["images/Tech/Jogos/jogos-ps4-2.webp"]
+  },
+  {
+    nome: "Call of Duty Modern Warfare (PS5)",
+    preco: "",
+    descricao: "Jogo de acção Call of Duty Modern Warfare para PlayStation 5. Selado, em disco.",
+    imagem: "images/Tech/Jogos/cod-ps5.webp",
+    categoria: "jogos",
+    marca: "Activision",
+    fotos: ["images/Tech/Jogos/cod-ps5-2.webp"]
+  },
+  {
+    nome: "Comandos DualSense PS5",
+    preco: "",
+    descricao: "Comandos sem fios DualSense para PlayStation 5 em várias cores. Na caixa original.",
+    imagem: "images/Tech/Jogos/comandos-dualsense.webp",
+    categoria: "jogos",
+    marca: "Sony"
+  },
+  {
+    nome: "NBA 2K27 (PS5)",
+    preco: "",
+    descricao: "Jogo de basquetebol NBA 2K27 para PlayStation 5, em disco, selado.",
+    imagem: "images/Tech/Jogos/nba2k27-ps5.webp",
+    categoria: "jogos",
+    marca: "2K"
+  },
+  {
+    nome: "007 First Light (PS5)",
+    preco: "",
+    descricao: "Jogo de acção e espionagem 007 First Light para PlayStation 5, em disco, selado.",
+    imagem: "images/Tech/Jogos/007-first-light-ps5.webp",
+    categoria: "jogos",
+    marca: "IO Interactive"
+  },
+  {
+    nome: "PlayStation 5 Slim",
+    preco: "",
+    descricao: "Consola PlayStation 5 Slim, na caixa original. Contacte-nos para saber a versão disponível e o preço.",
+    imagem: "images/Tech/Consolas/playstation-5-slim.webp",
+    categoria: "consolas",
+    marca: "Sony"
+  },
+  {
+    nome: "Smart TV Sylnix 43\"",
+    preco: "",
+    descricao: "Smart TV de 43 polegadas com acesso a YouTube e outras aplicações. Na caixa original.",
+    imagem: "images/Tech/TVs/smart-tv-43-sylnix.webp",
+    categoria: "televisao",
+    marca: "Sylnix"
+  },
+  {
+    nome: "Android TV Sylnix 50\" 4K",
+    preco: "",
+    descricao: "Android TV de 50 polegadas com resolução 4K Ultra HD e HDR. Na caixa original.",
+    imagem: "images/Tech/TVs/android-tv-50-sylnix.webp",
+    categoria: "televisao",
+    marca: "Sylnix"
+  },
+  {
+    nome: "Sky City LED TV",
+    preco: "",
+    descricao: "Televisão Sky City LED, com imagem nítida e ligações para vários dispositivos. Na caixa original.",
+    imagem: "images/Tech/TVs/sky-city-led.webp",
+    categoria: "televisao",
+    marca: "Sky City",
+    fotos: ["images/Tech/TVs/sky-city-led-2.webp"]
+  },
+  {
+    nome: "Smart TV Sky City 55\"",
+    preco: "",
+    descricao: "Smart LED TV de 55 polegadas com aplicações como Netflix e YouTube. Na caixa original.",
+    imagem: "images/Tech/TVs/sky-city-55.webp",
+    categoria: "televisao",
+    marca: "Sky City"
+  },
+  {
+    nome: "Smart TV Sky City 43\"",
+    preco: "",
+    descricao: "Smart LED TV de 43 polegadas com aplicações como Netflix e YouTube. Na caixa original.",
+    imagem: "images/Tech/TVs/sky-city-43.webp",
+    categoria: "televisao",
+    marca: "Sky City"
+  },
+  {
+    nome: "Redmi Note 12 Pro 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-note-12-pro.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi",
+    fotos: ["images/Tech/Telemoveis/redmi-note-12-pro-2.webp"]
+  },
+  {
+    nome: "Redmi Note 13 Pro 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-note-13-pro.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi",
+    fotos: ["images/Tech/Telemoveis/redmi-note-13-pro-2.webp"]
+  },
+  {
+    nome: "Redmi Note 13 Pro+ 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-note-13-pro-plus.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi Note 14 Pro+ 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-note-14-pro-plus.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi Note 11 Pro",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-note-11-pro.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi Note 15 (Pro+, Pro e normal)",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-note-15.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi A5",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-a5.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi A7",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-a7.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi A7 Pro",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-a7-pro.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi 15",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-15.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Redmi 15C",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/redmi-15c.webp",
+    categoria: "telemoveis",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Samsung Galaxy A05",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a05.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy A06",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a06.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-a06-2.webp"]
+  },
+  {
+    nome: "Samsung Galaxy A15",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a15.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy A17 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a17-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-a17-5g-2.webp"]
+  },
+  {
+    nome: "Samsung Galaxy A20s",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a20s.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy A25 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a25-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy A26 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a26-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-a26-5g-2.webp", "images/Tech/Telemoveis/galaxy-a26-5g-3.webp"]
+  },
+  {
+    nome: "Samsung Galaxy A35 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a35-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy A36 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a36-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy A56 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a56-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-a56-5g-2.webp"]
+  },
+  {
+    nome: "Samsung Galaxy A57 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-a57-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-a57-5g-2.webp"]
+  },
+  {
+    nome: "Samsung Galaxy M17e 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-m17e-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S20+ 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s20-plus-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S20 Ultra 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s20-ultra-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S21 FE 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s21-fe-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S21 Ultra 5G",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s21-ultra-5g.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S22+",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s22-plus.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S22 Ultra",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s22-ultra.webp",
+    categoria: "telemoveis",
+    marca: "Samsung"
+  },
+  {
+    nome: "Samsung Galaxy S23 Ultra",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s23-ultra.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-s23-ultra-2.webp"]
+  },
+  {
+    nome: "Samsung Galaxy S25 Ultra",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/galaxy-s25-ultra.webp",
+    categoria: "telemoveis",
+    marca: "Samsung",
+    fotos: ["images/Tech/Telemoveis/galaxy-s25-ultra-2.webp"]
+  },
+  {
+    nome: "iPhone 11 (várias cores)",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-11-cores.webp",
+    categoria: "telemoveis",
+    marca: "Apple",
+    fotos: ["images/Tech/Telemoveis/iphone-11-cores-2.webp"]
+  },
+  {
+    nome: "iPhone XR (várias cores)",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-xr-cores.webp",
+    categoria: "telemoveis",
+    marca: "Apple"
+  },
+  {
+    nome: "iPhone 12 (várias cores)",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-12-cores.webp",
+    categoria: "telemoveis",
+    marca: "Apple"
+  },
+  {
+    nome: "iPhone 12 Pro",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-12-pro.webp",
+    categoria: "telemoveis",
+    marca: "Apple",
+    fotos: ["images/Tech/Telemoveis/iphone-12-pro-2.webp"]
+  },
+  {
+    nome: "iPhone 13 (várias cores)",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-13-cores.webp",
+    categoria: "telemoveis",
+    marca: "Apple",
+    fotos: ["images/Tech/Telemoveis/iphone-13-verde.webp"]
+  },
+  {
+    nome: "iPhone 13 Pro",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-13-pro.webp",
+    categoria: "telemoveis",
+    marca: "Apple",
+    fotos: ["images/Tech/Telemoveis/iphone-13-pro-verde.webp"]
+  },
+  {
+    nome: "iPhone 14",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-14.webp",
+    categoria: "telemoveis",
+    marca: "Apple"
+  },
+  {
+    nome: "iPhone 14 Pro",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-14-pro.webp",
+    categoria: "telemoveis",
+    marca: "Apple",
+    fotos: ["images/Tech/Telemoveis/iphone-14-cores.webp"]
+  },
+  {
+    nome: "iPhone 15 Pro",
+    preco: "",
+    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    imagem: "images/Tech/Telemoveis/iphone-15-pro.webp",
+    categoria: "telemoveis",
+    marca: "Apple"
+  },
+  {
+    nome: "Coluna Bluetooth Boombox",
+    preco: "",
+    descricao: "Coluna Bluetooth portátil potente, com graves fortes e resistência a salpicos. Na caixa original.",
+    imagem: "images/Tech/Audio/coluna-boombox.webp",
+    categoria: "audio",
+    marca: "Outras marcas",
+    fotos: ["images/Tech/Audio/coluna-boombox-2.webp"]
+  },
+  {
+    nome: "Coluna Boombox RGB",
+    preco: "",
+    descricao: "Coluna Bluetooth portátil com luzes RGB e som potente, ideal para festas. Na caixa original.",
+    imagem: "images/Tech/Audio/coluna-boombox-rgb.webp",
+    categoria: "audio",
+    marca: "Outras marcas",
+    fotos: ["images/Tech/Audio/coluna-boombox-rgb-2.webp"]
+  },
+  {
+    nome: "Coluna PartyBox Club",
+    preco: "",
+    descricao: "Coluna de festa com luzes e som potente, pronta para animar qualquer evento. Na caixa original.",
+    imagem: "images/Tech/Audio/partybox-club.webp",
+    categoria: "audio",
+    marca: "JBL",
+    fotos: ["images/Tech/Audio/partybox-club-2.webp"]
+  },
+  {
+    nome: "Coluna Portátil M113 II",
+    preco: "",
+    descricao: "Coluna Bluetooth de estilo retro, com mais de 40 horas de reprodução. Na caixa original.",
+    imagem: "images/Tech/Audio/coluna-m113.webp",
+    categoria: "audio",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Coluna Portátil M18 II",
+    preco: "",
+    descricao: "Coluna Bluetooth de estilo retro, com mais de 40 horas de reprodução. Na caixa original.",
+    imagem: "images/Tech/Audio/coluna-m18.webp",
+    categoria: "audio",
+    marca: "Outras marcas"
+  },
+  {
     nome: "iPhone Duo",
     preco: "",
     descricao: "Telemóvel dobrável com ecrã que abre para um formato maior. Disponível connosco — contacte-nos para saber o preço e as cores em stock.",
@@ -607,7 +1356,7 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy Z Fold 5",
-    preco: "",
+    preco: "59.500 MT",
     descricao: "Telemóvel dobrável da Samsung: ecrã grande que se abre como um tablet e se fecha para caber no bolso. Caixa original.",
     imagem: "images/Tech/Samsung/galaxy-z-fold5.webp",
     categoria: "telemoveis",
@@ -615,7 +1364,7 @@ const produtosTech = [
   },
   {
     nome: "Impressora Canon PIXMA G2410",
-    preco: "",
+    preco: "17.500 MT",
     descricao: "Impressora multifuncional com depósito de tinta recarregável: imprime, copia e digitaliza com baixo custo por página.",
     imagem: "images/Tech/Impressoras/canon-pixma-g2410.webp",
     categoria: "impressoras",
@@ -623,7 +1372,7 @@ const produtosTech = [
   },
   {
     nome: "Impressora Epson EcoTank L3252",
-    preco: "",
+    preco: "19.500 MT",
     descricao: "Impressora multifuncional Wi-Fi com sistema EcoTank de tinta recarregável. Imprime, copia e digitaliza.",
     imagem: "images/Tech/Impressoras/epson-ecotank-l3252.webp",
     categoria: "impressoras",
@@ -631,7 +1380,7 @@ const produtosTech = [
   },
   {
     nome: "Impressora HP DeskJet",
-    preco: "",
+    preco: "7.900 MT",
     descricao: "Impressora multifuncional compacta da HP: imprime, copia e digitaliza. Ideal para casa e pequeno escritório.",
     imagem: "images/Tech/Impressoras/hp-deskjet.webp",
     categoria: "impressoras",
