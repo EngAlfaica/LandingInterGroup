@@ -6,6 +6,11 @@
 (function () {
   if (typeof produtosFashion === 'undefined' || typeof produtosTech === 'undefined') return;
 
+  /* Cada página de loja descreve só os seus produtos (<body data-loja="fashion">).
+     A página inicial não lista produtos, por isso não escreve nada. */
+  const lojaDaPagina = document.body.getAttribute('data-loja');
+  if (!lojaDaPagina) return;
+
   /* "4.200 MT" -> 4200   |   "130.000 MT" -> 130000 */
   function precoEmNumero(texto) {
     return Number(String(texto).replace(/[^\d]/g, ''));
@@ -24,7 +29,7 @@
       priceCurrency: 'MZN',
       price: preco,
       availability: 'https://schema.org/InStock',
-      url: urlCompleto('index.html#' + loja),
+      url: urlCompleto(loja + '.html'),
       seller: { '@type': 'Organization', name: loja === 'fashion' ? 'Inter Fashion' : 'Inter Tech' }
     };
     return {
@@ -37,10 +42,8 @@
     };
   }
 
-  const itens = []
-    .concat(produtosFashion.map((p) => ficha(p, 'fashion')))
-    .concat(produtosTech.map((p) => ficha(p, 'tech')))
-    .filter(Boolean);
+  const lista = lojaDaPagina === 'fashion' ? produtosFashion : produtosTech;
+  const itens = lista.map((p) => ficha(p, lojaDaPagina)).filter(Boolean);
 
   const script = document.createElement('script');
   script.type = 'application/ld+json';

@@ -69,7 +69,7 @@ const observadorReveal = animacoesActivas
 // Marca os elementos que correspondem ao seletor (dentro do contentor) para
 // entrarem a animar. Cada um espera um pouco mais que o anterior (efeito cascata).
 function activarReveal(contentor, seletor) {
-  if (!animacoesActivas) return;
+  if (!animacoesActivas || !contentor) return; // sem contentor = esta página não tem essa secção
 
   contentor.querySelectorAll(seletor).forEach(function (elemento, indice) {
     elemento.classList.add('reveal');
@@ -298,6 +298,22 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
 
   preencherDropdownMarcas(selectMarca, listaProdutos);
 
+  // Vindo de outra página (ex.: clicar numa marca na página inicial):
+  // lemos ?marca=Nike e ?categoria=tenis do endereço e aplicamos antes de desenhar.
+  const parametros = new URLSearchParams(window.location.search);
+  const marcaUrl = parametros.get('marca');
+  const categoriaUrl = parametros.get('categoria');
+  if (marcaUrl && extrairMarcasUnicas(listaProdutos).indexOf(marcaUrl) !== -1) {
+    selectMarca.value = marcaUrl;
+  }
+  if (categoriaUrl) {
+    const botaoUrl = document.querySelector(seletorFiltros + ' .filtro-btn[data-categoria="' + categoriaUrl + '"]');
+    if (botaoUrl) {
+      botoesCategoria.forEach(function (b) { b.classList.remove('active'); });
+      botaoUrl.classList.add('active');
+    }
+  }
+
   function categoriaActiva() {
     const botaoActivo = document.querySelector(seletorFiltros + ' .filtro-btn.active');
     return botaoActivo.getAttribute('data-categoria');
@@ -343,9 +359,14 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
   renderizar(); // estado inicial
 }
 
-// ---------- Configurar as duas secções ----------
-configurarFiltros('#filtros-fashion', '#marca-fashion', produtosFashion, document.getElementById('grelha-fashion'), criarCartaoFashion);
-configurarFiltros('#filtros-tech', '#marca-tech', produtosTech, document.getElementById('grelha-tech'), criarCartaoTech);
+// ---------- Configurar as lojas que existem nesta página ----------
+// Cada página só tem uma das lojas (fashion.html ou tech.html): configuramos a que existir.
+if (document.getElementById('grelha-fashion')) {
+  configurarFiltros('#filtros-fashion', '#marca-fashion', produtosFashion, document.getElementById('grelha-fashion'), criarCartaoFashion);
+}
+if (document.getElementById('grelha-tech')) {
+  configurarFiltros('#filtros-tech', '#marca-tech', produtosTech, document.getElementById('grelha-tech'), criarCartaoTech);
+}
 
 // ---------- Animações: elementos fixos da página (hero, sobre nós, títulos) ----------
 activarReveal(document.querySelector('.hero'), '.eyebrow, h1, .sub, .split-cta');
@@ -475,31 +496,20 @@ document.addEventListener('click', function (evento) {
 
 actualizarInterfaceCarrinho(); // estado inicial, ao carregar a página
 
-// ---------- Botão flutuante: muda consoante a secção visível ----------
+// ---------- Botão flutuante do WhatsApp ----------
+// Cada página sabe de que loja é (<body data-loja="fashion"> ou "tech"); na página inicial
+// o texto é geral.
 const waFloat = document.getElementById('wa-float');
 const waFloatLabel = document.getElementById('wa-float-label');
-const secaoFashion = document.getElementById('fashion');
-const secaoTech = document.getElementById('tech');
+const lojaDaPagina = document.body.getAttribute('data-loja');
 
-function actualizarBotaoFlutuante(secao) {
-  if (secao === 'tech') {
-    waFloat.href = linkWhatsApp(mensagemTech);
-    waFloatLabel.textContent = 'Falar sobre Tecnologia';
-  } else {
-    waFloat.href = linkWhatsApp(mensagemFashion);
-    waFloatLabel.textContent = 'Falar sobre Moda';
-  }
+if (lojaDaPagina === 'tech') {
+  waFloat.href = linkWhatsApp(mensagemTech);
+  waFloatLabel.textContent = 'Falar sobre Tecnologia';
+} else if (lojaDaPagina === 'fashion') {
+  waFloat.href = linkWhatsApp(mensagemFashion);
+  waFloatLabel.textContent = 'Falar sobre Moda';
+} else {
+  waFloat.href = linkWhatsApp('Olá! Gostaria de saber mais sobre a Inter Fashion e a Inter Tech.');
+  waFloatLabel.textContent = 'Falar no WhatsApp';
 }
-
-actualizarBotaoFlutuante('fashion');
-
-const observador = new IntersectionObserver(function (entradas) {
-  entradas.forEach(function (entrada) {
-    if (entrada.isIntersecting) {
-      actualizarBotaoFlutuante(entrada.target.id);
-    }
-  });
-}, { threshold: 0.5 });
-
-observador.observe(secaoFashion);
-observador.observe(secaoTech);

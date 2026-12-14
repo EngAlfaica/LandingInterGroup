@@ -46,6 +46,393 @@
 const produtosFashion = [
   // ---------- Novos ----------
   {
+    nome: "Calções de Banho com Estampa Vertical",
+    preco: "",
+    descricao: "Calções de banho em tecido leve de secagem rápida, com estampa grande na perna, cordão ajustável, bolsos e rede interior. Disponíveis em verde, azul, azul marinho, branco, vermelho e preto.",
+    imagem: "images/Fashion/Calcoes/banho-estampa.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/banho-estampa-2.webp"]
+  },
+  {
+    nome: "Calções de Banho Lisos com Logo Bordado",
+    preco: "",
+    descricao: "Calções de banho lisos com pequeno logo bordado, cordão ajustável, bolsos e rede interior. Muitas cores: azul, preto, rosa, vermelho, bege, azul claro, laranja e turquesa.",
+    imagem: "images/Fashion/Calcoes/banho-liso.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/banho-liso-2.webp", "images/Fashion/Calcoes/banho-liso-3.webp"]
+  },
+  {
+    nome: "Calções de Banho com Estampa Total",
+    preco: "",
+    descricao: "Calções de banho com estampa por todo o tecido, cordão ajustável, bolsos e rede interior. Rosa, azul marinho, verde, branco, vermelho e preto.",
+    imagem: "images/Fashion/Calcoes/banho-estampa-total.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/banho-estampa-total-2.webp"]
+  },
+  {
+    nome: "Calças Largas Femininas de Cordão",
+    preco: "",
+    descricao: "Calças largas femininas de cintura alta com elástico e cordão, em tecido leve e fluido. Confortáveis para o calor e fáceis de combinar. Disponíveis em 6 cores.",
+    imagem: "images/Fashion/Mulheres/calcas-largas-14-p1.webp",
+    categoria: "calcas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Mulheres/calcas-largas-cores.webp"],
+    cores: [
+      { nome: "Laranja", hex: "#f26a21", imagem: "images/Fashion/Mulheres/calcas-largas-14-p1.webp" },
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Mulheres/calcas-largas-14-p2.webp" },
+      { nome: "Verde lima", hex: "#9bbd2f", imagem: "images/Fashion/Mulheres/calcas-largas-14-p3.webp" },
+      { nome: "Castanho", hex: "#6b3a22", imagem: "images/Fashion/Mulheres/calcas-largas-15-p1.webp" },
+      { nome: "Creme", hex: "#efe6cf", imagem: "images/Fashion/Mulheres/calcas-largas-15-p2.webp" },
+      { nome: "Azul claro", hex: "#6fa8e6", imagem: "images/Fashion/Mulheres/calcas-largas-15-p3.webp" }
+    ]
+  },
+  {
+    nome: "Calções de Algodão Básicos",
+    preco: "",
+    descricao: "Calções de algodão macio com cordão na cintura, simples e confortáveis. Disponíveis em tamanhos M a 3XL e em muitas cores. Veja as fotos e escolha.",
+    imagem: "images/Fashion/Calcoes/algodao-basicos.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/algodao-basicos-2.webp", "images/Fashion/Calcoes/algodao-basicos-3.webp", "images/Fashion/Calcoes/algodao-basicos-4.webp", "images/Fashion/Calcoes/algodao-basicos-5.webp", "images/Fashion/Calcoes/algodao-basicos-6.webp"]
+  },
+  {
+    nome: "Calções com Estrelas",
+    preco: "",
+    descricao: "Calções de algodão com pequenos desenhos de estrelas, cordão na cintura e corte solto. Várias cores.",
+    imagem: "images/Fashion/Calcoes/estrelas.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Calções com Riscas",
+    preco: "",
+    descricao: "Calções de algodão com três riscas pequenas na perna e cordão na cintura. Azul, cinzento e preto.",
+    imagem: "images/Fashion/Calcoes/riscas.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/riscas-2.webp"]
+  },
+  {
+    nome: "Calções com Estampa Gráfica",
+    preco: "",
+    descricao: "Calções com estampa gráfica na perna, cordão e corte confortável. Preto, azul, cinzento e verde-lima.",
+    imagem: "images/Fashion/Calcoes/estampa.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/estampa-2.webp"]
+  },
+  {
+    nome: "Calções Lisos com Cordão",
+    preco: "",
+    descricao: "Calções lisos de algodão grosso, com cordão e bolsos. Branco, preto, rosa, azul e cinzento escuro.",
+    imagem: "images/Fashion/Calcoes/lisos.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/lisos-2.webp", "images/Fashion/Calcoes/lisos-3.webp"]
+  },
+  {
+    nome: "Calções com Relevo Bege",
+    preco: "",
+    descricao: "Calções de algodão com desenho em relevo, em bege e preto. Cordão na cintura.",
+    imagem: "images/Fashion/Calcoes/relevo.webp",
+    categoria: "calcoes",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt de Malha Fina",
+    preco: "",
+    descricao: "T-shirt de malha fina e macia, de gola redonda e manga curta. Caimento elegante, para usar sozinha ou por baixo de um casaco. Disponível em 7 cores.",
+    imagem: "images/Fashion/Camisetas/malha-fina-cinza.webp",
+    categoria: "camisetas",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Cinza lilás", hex: "#b9b6c9", imagem: "images/Fashion/Camisetas/malha-fina-cinza.webp" },
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Camisetas/malha-fina-branco.webp" },
+      { nome: "Creme", hex: "#efe6cf", imagem: "images/Fashion/Camisetas/malha-fina-creme.webp" },
+      { nome: "Azul ardósia", hex: "#4d5a70", imagem: "images/Fashion/Camisetas/malha-fina-azul-ardosia.webp" },
+      { nome: "Verde sálvia", hex: "#9bb08a", imagem: "images/Fashion/Camisetas/malha-fina-verde.webp" },
+      { nome: "Castanho", hex: "#6b4226", imagem: "images/Fashion/Camisetas/malha-fina-castanho.webp" },
+      { nome: "Azul acinzentado", hex: "#6f86a6", imagem: "images/Fashion/Camisetas/malha-fina-azul.webp" }
+    ]
+  },
+  {
+    nome: "Polo de Malha Texturada",
+    preco: "",
+    descricao: "Polo de malha com textura às riscas e gola com botões. Leve e elegante. Várias cores.",
+    imagem: "images/Fashion/Camisetas/polo-textura.webp",
+    categoria: "camisetas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Camisetas/polo-textura-2.webp"]
+  },
+  {
+    nome: "Polo de Malha com Gola Contrastante",
+    preco: "",
+    descricao: "Polo de malha fina com gola e mangas em tom contrastante. Visual clássico e moderno. Várias cores.",
+    imagem: "images/Fashion/Camisetas/polo-gola.webp",
+    categoria: "camisetas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Camisetas/polo-gola-2.webp"]
+  },
+  {
+    nome: "Polo com Fecho e Riscas",
+    preco: "",
+    descricao: "Polo de malha com fecho na gola e riscas horizontais. Branco, preto e verde.",
+    imagem: "images/Fashion/Camisetas/polo-fecho.webp",
+    categoria: "camisetas",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Polo Branco com Gola Bege",
+    preco: "",
+    descricao: "Polo de malha branca com gola bege e acabamento texturado. Simples e elegante.",
+    imagem: "images/Fashion/Camisetas/polo-branco-gola-bege.webp",
+    categoria: "camisetas",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt de Malha às Riscas",
+    preco: "",
+    descricao: "T-shirt de malha com riscas verticais. Preto, creme, cinzento claro e outras cores.",
+    imagem: "images/Fashion/Camisetas/malha-riscas.webp",
+    categoria: "camisetas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Camisetas/malha-riscas-2.webp"]
+  },
+  {
+    nome: "Camisa de Linho Manga Comprida",
+    preco: "",
+    descricao: "Camisa de linho de manga comprida, fresca e elegante, com caimento solto. Perfeita para o calor sem perder o estilo. Disponível em várias cores.",
+    imagem: "images/Fashion/Linho/camisa-manga-comprida-branco.webp",
+    categoria: "camisas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Linho/camisa-manga-comprida-branco-2.webp", "images/Fashion/Linho/camisa-manga-comprida-creme-2.webp", "images/Fashion/Linho/camisa-manga-comprida-creme-3.webp"],
+    cores: [
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/camisa-manga-comprida-branco.webp" },
+      { nome: "Azul petróleo", hex: "#1f5f6e", imagem: "images/Fashion/Linho/camisa-manga-comprida-petroleo.webp" },
+      { nome: "Verde escuro", hex: "#1f4a33", imagem: "images/Fashion/Linho/camisa-manga-comprida-verde.webp" },
+      { nome: "Azul marinho", hex: "#1b2a52", imagem: "images/Fashion/Linho/camisa-manga-comprida-marinho.webp" },
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/camisa-manga-comprida-bege.webp" },
+      { nome: "Azul claro", hex: "#a9c7e3", imagem: "images/Fashion/Linho/camisa-manga-comprida-azul-claro.webp" }
+    ]
+  },
+  {
+    nome: "Camisa de Linho às Riscas",
+    preco: "",
+    descricao: "Camisa de linho de manga comprida com riscas azuis e brancas. Leve e fresca.",
+    imagem: "images/Fashion/Linho/camisa-riscas.webp",
+    categoria: "camisas",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Calças de Linho",
+    preco: "",
+    descricao: "Calças de linho de corte direito, frescas e elegantes. Disponíveis em várias cores: bege, castanho, azul marinho, laranja e verde.",
+    imagem: "images/Fashion/Linho/calcas-linho.webp",
+    categoria: "calcas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Linho/calcas-linho-2.webp"]
+  },
+  {
+    nome: "Conjunto de Linho Camisa Manga Curta + Calça",
+    preco: "",
+    descricao: "Conjunto de duas peças em linho: camisa de manga curta e calça de corte direito. Elegante e fresco. Disponível em 5 cores.",
+    imagem: "images/Fashion/Linho/conjunto-curta-calca-bege.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/conjunto-curta-calca-bege.webp" },
+      { nome: "Terracota", hex: "#a8472a", imagem: "images/Fashion/Linho/conjunto-curta-calca-terracota.webp" },
+      { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Linho/conjunto-curta-calca-preto.webp" },
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-curta-calca-branco.webp" },
+      { nome: "Azul claro", hex: "#a9c7e3", imagem: "images/Fashion/Linho/conjunto-curta-calca-azul-claro.webp" }
+    ]
+  },
+  {
+    nome: "Conjunto de Linho Camisa Manga Comprida + Calça",
+    preco: "",
+    descricao: "Conjunto de duas peças em linho: camisa de manga comprida e calça. Visual elegante para o dia a dia ou para sair. Disponível em 5 cores.",
+    imagem: "images/Fashion/Linho/conjunto-comprida-calca-branco.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-comprida-calca-branco.webp" },
+      { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Linho/conjunto-comprida-calca-preto.webp" },
+      { nome: "Azul claro", hex: "#a9c7e3", imagem: "images/Fashion/Linho/conjunto-comprida-calca-azul-claro.webp" },
+      { nome: "Terracota", hex: "#a8472a", imagem: "images/Fashion/Linho/conjunto-comprida-calca-terracota.webp" },
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/conjunto-comprida-calca-bege.webp" }
+    ]
+  },
+  {
+    nome: "Conjunto de Linho Camisa + Bermuda",
+    preco: "",
+    descricao: "Conjunto de verão em linho: camisa de manga curta com bermuda de cordão. Fresco e confortável. Disponível em 5 cores.",
+    imagem: "images/Fashion/Linho/conjunto-bermuda-branco.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-bermuda-branco.webp" },
+      { nome: "Azul claro", hex: "#a9c7e3", imagem: "images/Fashion/Linho/conjunto-bermuda-azul-claro.webp" },
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/conjunto-bermuda-bege.webp" },
+      { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Linho/conjunto-bermuda-preto.webp" },
+      { nome: "Terracota", hex: "#a8472a", imagem: "images/Fashion/Linho/conjunto-bermuda-terracota.webp" }
+    ]
+  },
+  {
+    nome: "Conjunto de Linho Camisa + Bermuda (Cores Suaves)",
+    preco: "",
+    descricao: "Conjunto de verão em linho: camisa de manga curta e bermuda de cordão, em cores suaves. Fresco e confortável. Disponível em 4 cores.",
+    imagem: "images/Fashion/Linho/conjunto-bermuda-b-branco.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-bermuda-b-branco.webp" },
+      { nome: "Azul marinho", hex: "#1b2a52", imagem: "images/Fashion/Linho/conjunto-bermuda-b-marinho.webp" },
+      { nome: "Verde sálvia", hex: "#9bb08a", imagem: "images/Fashion/Linho/conjunto-bermuda-b-verde.webp" },
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/conjunto-bermuda-b-bege.webp" }
+    ]
+  },
+  {
+    nome: "Calças de Linho com Cordão",
+    preco: "",
+    descricao: "Calças de linho com cintura de cordão e corte direito. Leves e confortáveis para o calor. Disponível em 4 cores.",
+    imagem: "images/Fashion/Linho/calcas-cordao-marinho.webp",
+    categoria: "calcas",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Azul marinho", hex: "#1b2a52", imagem: "images/Fashion/Linho/calcas-cordao-marinho.webp" },
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/calcas-cordao-branco.webp" },
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/calcas-cordao-bege.webp" },
+      { nome: "Verde sálvia", hex: "#9bb08a", imagem: "images/Fashion/Linho/calcas-cordao-verde.webp" }
+    ]
+  },
+  {
+    nome: "Conjuntos de Linho Combinados",
+    preco: "",
+    descricao: "Camisas de linho de manga comprida combinadas com calças em tons diferentes. Veja as fotos e escolha a sua combinação.",
+    imagem: "images/Fashion/Linho/combinados.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Linho/combinados-2.webp", "images/Fashion/Linho/combinados-3.webp", "images/Fashion/Linho/combinados-4.webp"]
+  },
+  {
+    nome: "Conjuntos de Linho Casuais",
+    preco: "",
+    descricao: "Conjuntos de camisa de manga curta e calça em linho, com bolsos. Bege e azul acinzentado.",
+    imagem: "images/Fashion/Linho/casuais.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Linho/casuais-2.webp"]
+  },
+  {
+    nome: "Conjunto de Linho Colete + Calça",
+    preco: "",
+    descricao: "Conjunto de colete, camisa e calça em tons de castanho. Um visual sofisticado.",
+    imagem: "images/Fashion/Linho/colete-calca.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Linho/colete-calca-2.webp", "images/Fashion/Linho/colete-calca-3.webp"]
+  },
+  {
+    nome: "Blazer de Linho",
+    preco: "",
+    descricao: "Blazer de linho leve, de corte clássico. Perfeito para ocasiões formais e para dar um toque elegante ao dia a dia. Disponível em 3 cores.",
+    imagem: "images/Fashion/Linho/blazer-branco.webp",
+    categoria: "casacos",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/blazer-branco.webp" },
+      { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/blazer-bege.webp" },
+      { nome: "Azul marinho", hex: "#1b2a52", imagem: "images/Fashion/Linho/blazer-marinho.webp" }
+    ]
+  },
+  {
+    nome: "Mochila Camuflada com Estampa de Tubarão",
+    preco: "",
+    descricao: "Mochila camuflada com estampa de tubarão, bolsos com fecho e alças acolchoadas. Ideal para escola, trabalho e passeio. 3 cores.",
+    imagem: "images/Fashion/Mochilas/tubarao-cinzento.webp",
+    categoria: "malas",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Cinzento", hex: "#8a8d91", imagem: "images/Fashion/Mochilas/tubarao-cinzento.webp" },
+      { nome: "Azul", hex: "#1e6fd0", imagem: "images/Fashion/Mochilas/tubarao-azul.webp" },
+      { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Mochilas/tubarao-preto-vermelho.webp" }
+    ]
+  },
+  {
+    nome: "Mochila Camuflada com Fecho",
+    preco: "",
+    descricao: "Mochila camuflada com compartimento principal de fecho e alças ajustáveis. Disponível em azul e rosa.",
+    imagem: "images/Fashion/Mochilas/camuflada-fecho-azul.webp",
+    categoria: "malas",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Azul", hex: "#1e6fd0", imagem: "images/Fashion/Mochilas/camuflada-fecho-azul.webp" },
+      { nome: "Rosa", hex: "#e56a9a", imagem: "images/Fashion/Mochilas/camuflada-fecho-rosa.webp" }
+    ]
+  },
+  {
+    nome: "Mochila Camuflada de Abas",
+    preco: "",
+    descricao: "Mochila camuflada de abas com fivelas e correias, de estilo urbano. Disponível em 4 cores.",
+    imagem: "images/Fashion/Mochilas/camuflada-abas-amarelo.webp",
+    categoria: "malas",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Amarelo", hex: "#d9b84a", imagem: "images/Fashion/Mochilas/camuflada-abas-amarelo.webp" },
+      { nome: "Rosa", hex: "#e56a9a", imagem: "images/Fashion/Mochilas/camuflada-abas-rosa.webp" },
+      { nome: "Verde", hex: "#4f7a3a", imagem: "images/Fashion/Mochilas/camuflada-abas-verde.webp" },
+      { nome: "Azul", hex: "#1e6fd0", imagem: "images/Fashion/Mochilas/camuflada-abas-azul.webp" }
+    ]
+  },
+  {
+    nome: "Mochila Preta com Padrão Gravado",
+    preco: "",
+    descricao: "Mochila preta em pele sintética com padrão gravado e bolso frontal com fecho. Elegante e espaçosa.",
+    imagem: "images/Fashion/Mochilas/preta-gravado.webp",
+    categoria: "malas",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Mochila Xadrez Cinzento",
+    preco: "",
+    descricao: "Mochila em pele sintética com padrão xadrez em tons de cinzento e preto, com fecho frontal.",
+    imagem: "images/Fashion/Mochilas/xadrez-cinzento.webp",
+    categoria: "malas",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Mochila de Abas Preta",
+    preco: "",
+    descricao: "Mochila preta de abas, com fecho magnético e acabamento elegante. Disponível em dois modelos.",
+    imagem: "images/Fashion/Mochilas/abas-preta.webp",
+    categoria: "malas",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Mochilas/abas-preta-2.webp"]
+  },
+  {
+    nome: "Mochila Preta com Rebites",
+    preco: "",
+    descricao: "Mochila preta com rebites vermelhos por toda a frente. Um visual ousado.",
+    imagem: "images/Fashion/Mochilas/rebites.webp",
+    categoria: "malas",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Mochila Acolchoada com Letras",
+    preco: "",
+    descricao: "Mochila acolchoada com letras estampadas e bolso frontal. Disponível em preto e vermelho.",
+    imagem: "images/Fashion/Mochilas/acolchoada-preto.webp",
+    categoria: "malas",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Mochilas/acolchoada-preto.webp" },
+      { nome: "Vermelho", hex: "#d62828", imagem: "images/Fashion/Mochilas/acolchoada-vermelho.webp" }
+    ]
+  },
+  {
     nome: "Perfume Pendora Femme Noir",
     preco: "",
     descricao: "Perfume feminino árabe, em frasco vermelho. Fragrância marcante e duradoura.",
@@ -656,6 +1043,38 @@ const produtosFashion = [
 
 const produtosTech = [
   // ---------- Novos ----------
+  {
+    nome: "Batedeira com Taça Sokany SK-6663",
+    preco: "",
+    descricao: "Batedeira de bancada com taça em aço inox de 4,0 litros e motor de 500W. Tem 5 velocidades e função Turbo, com batedores e ganchos para massa. Ideal para bolos, cremes e massas.",
+    imagem: "images/Tech/Eletrodomesticos/sokany-batedeira-sk6663.webp",
+    categoria: "electrodomesticos",
+    marca: "Sokany"
+  },
+  {
+    nome: "Aspirador Húmido e Seco Sokany SK-13039",
+    preco: "",
+    descricao: "Aspirador vertical que aspira e lava o chão ao mesmo tempo, com 175W de potência, cerca de 25 minutos de autonomia e filtro HEPA.",
+    imagem: "images/Tech/Eletrodomesticos/sokany-aspirador-sk13039.webp",
+    categoria: "electrodomesticos",
+    marca: "Sokany"
+  },
+  {
+    nome: "Extrator de Sumo 4 em 1 Sokany SK-4009",
+    preco: "",
+    descricao: "Extrator de sumo de 800W com 2 velocidades. Inclui copo liquidificador e acessórios para moer, para sumos, batidos e muito mais.",
+    imagem: "images/Tech/Eletrodomesticos/sokany-extrator-sk4009.webp",
+    categoria: "electrodomesticos",
+    marca: "Sokany"
+  },
+  {
+    nome: "Limpador a Vapor Multifuncional Sokany SK-13081",
+    preco: "",
+    descricao: "Limpador a vapor de 2800W com depósito de água de 0,36 L e 6 cabeças de escova. Ajuda a remover gordura e sujidade de pisos, azulejos, vidros e tecidos.",
+    imagem: "images/Tech/Eletrodomesticos/sokany-limpador-vapor-sk13081.webp",
+    categoria: "electrodomesticos",
+    marca: "Sokany"
+  },
   {
     nome: "Auriculares Sem Fios (vários modelos)",
     preco: "",
@@ -1356,7 +1775,7 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy Z Fold 5",
-    preco: "59.500 MT",
+    preco: "",
     descricao: "Telemóvel dobrável da Samsung: ecrã grande que se abre como um tablet e se fecha para caber no bolso. Caixa original.",
     imagem: "images/Tech/Samsung/galaxy-z-fold5.webp",
     categoria: "telemoveis",
@@ -1364,7 +1783,7 @@ const produtosTech = [
   },
   {
     nome: "Impressora Canon PIXMA G2410",
-    preco: "17.500 MT",
+    preco: "",
     descricao: "Impressora multifuncional com depósito de tinta recarregável: imprime, copia e digitaliza com baixo custo por página.",
     imagem: "images/Tech/Impressoras/canon-pixma-g2410.webp",
     categoria: "impressoras",
@@ -1372,7 +1791,7 @@ const produtosTech = [
   },
   {
     nome: "Impressora Epson EcoTank L3252",
-    preco: "19.500 MT",
+    preco: "",
     descricao: "Impressora multifuncional Wi-Fi com sistema EcoTank de tinta recarregável. Imprime, copia e digitaliza.",
     imagem: "images/Tech/Impressoras/epson-ecotank-l3252.webp",
     categoria: "impressoras",
@@ -1380,7 +1799,7 @@ const produtosTech = [
   },
   {
     nome: "Impressora HP DeskJet",
-    preco: "7.900 MT",
+    preco: "",
     descricao: "Impressora multifuncional compacta da HP: imprime, copia e digitaliza. Ideal para casa e pequeno escritório.",
     imagem: "images/Tech/Impressoras/hp-deskjet.webp",
     categoria: "impressoras",

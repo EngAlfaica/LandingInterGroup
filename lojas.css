@@ -1,0 +1,121 @@
+/* =========================================================
+   lojas.css — páginas separadas (início, Inter Fashion, Inter Tech)
+   Carregar DEPOIS do style.css
+   ========================================================= */
+
+/* ---------- Menu: página actual destacada ---------- */
+.navlinks a[aria-current="page"],
+.navmobile a[aria-current="page"] {
+  opacity: 1;
+  color: var(--brand-red-tech);
+}
+
+/* ---------- Topo de cada loja ---------- */
+.loja-topo {
+  position: relative;
+  padding: 36px 24px 30px;
+  background:
+    radial-gradient(ellipse 60% 120% at 85% 0%, rgba(255, 49, 49, 0.18), transparent 60%),
+    var(--group-bg);
+  border-bottom: 1px solid var(--group-line);
+}
+.loja-topo-in { max-width: 1180px; margin: 0 auto; }
+
+.migalhas { font-size: 0.85rem; opacity: 0.8; margin-bottom: 14px; }
+.migalhas a { text-decoration: underline; text-underline-offset: 3px; }
+.migalhas a:hover { color: var(--brand-red-tech); }
+
+.loja-topo h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  margin-bottom: 8px;
+}
+.loja-sub { margin: 0 0 16px; max-width: 56ch; opacity: 0.8; line-height: 1.55; }
+
+.loja-troca {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid var(--group-line);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+.loja-troca:hover { border-color: var(--brand-red-tech); color: var(--brand-red-tech); }
+
+/* a pesquisa fica agarrada ao topo da loja */
+.loja-pagina .pesquisa { padding-top: 22px; padding-bottom: 6px; }
+
+/* ---------- Página inicial: escolher a loja ---------- */
+.lojas-escolha { max-width: 1180px; margin: 0 auto; padding: 64px 24px 24px; }
+.lojas-escolha-cab { text-align: center; margin-bottom: 28px; }
+.lojas-escolha-cab h2 { font-family: 'Fraunces', serif; font-size: clamp(1.7rem, 4vw, 2.4rem); margin-top: 8px; }
+.lojas-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.loja-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 380px;
+  padding: 28px;
+  border-radius: 20px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--group-line);
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.loja-card::before {
+  content: '';
+  position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(11,11,13,0.15) 0%, rgba(11,11,13,0.92) 82%);
+}
+.loja-card:hover { transform: translateY(-4px); border-color: var(--brand-red-tech); }
+.loja-card.f { background-image: url('images/hero/hero-f1.webp'); }
+.loja-card.t { background-image: url('images/hero/hero-t1.webp'); }
+.loja-card h3 { font-family: 'Fraunces', serif; font-size: 1.9rem; margin-bottom: 6px; }
+.loja-card p { margin: 0 0 14px; opacity: 0.85; line-height: 1.5; max-width: 40ch; }
+.loja-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.loja-chips span {
+  padding: 5px 11px; font-size: 0.78rem; border-radius: 999px;
+  background: rgba(241,239,234,0.12); border: 1px solid var(--group-line);
+}
+.loja-entrar {
+  display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
+  padding: 12px 20px; border-radius: 999px; font-weight: 700;
+  background: var(--brand-red-tech); color: #fff;
+}
+.loja-contagem { margin-left: 4px; font-weight: 600; font-size: 0.85rem; opacity: 0.85; }
+
+@media (max-width: 760px) {
+  .lojas-grid { grid-template-columns: 1fr; }
+  .loja-card { min-height: 320px; padding: 22px; }
+  .loja-topo { padding: 26px 16px 22px; }
+}
+
+/* ---------- Botão "↑ Topo" ---------- */
+#btn-topo {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 60;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--group-line);
+  background: rgba(11, 11, 13, 0.92);
+  color: var(--group-text);
+  font: 700 0.85rem 'Public Sans', sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s;
+}
+#btn-topo.visivel { opacity: 1; transform: none; pointer-events: auto; }
+#btn-topo:hover { border-color: var(--brand-red-tech); }
+@media (prefers-reduced-motion: reduce) { #btn-topo { transition: none; } }
+
+/* migalhas: o <nav> global usa flex, aqui queremos texto corrido */
+.loja-topo .migalhas { display: block; }
