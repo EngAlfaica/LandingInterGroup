@@ -1208,6 +1208,237 @@ const produtosFashion = [
       { nome: "Rosa escuro", hex: "#a7485f", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-rosa-escuro.webp" },
       { nome: "Vinho", hex: "#5c1426", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-vinho.webp" }
     ]
+  },
+  {
+    nome: "Bolsa Tote com Estampa de Cavalinhos (várias cores)",
+    preco: "3.500 MT",
+    descricao: "Bolsa tote grande com estampa de cavalinhos, duas alças e pequena etiqueta pendurada. Cabe o essencial do dia a dia. Disponível em branco, bege e castanho escuro.",
+    imagem: "images/Fashion/Bolsas/tote-cavalinhos-branco.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Branco", hex: "#f3eadf", imagem: "images/Fashion/Bolsas/tote-cavalinhos-branco.webp" },
+      { nome: "Bege", hex: "#b9a08a", imagem: "images/Fashion/Bolsas/tote-cavalinhos-bege.webp" },
+      { nome: "Castanho escuro", hex: "#3b2f2a", imagem: "images/Fashion/Bolsas/tote-cavalinhos-castanho.webp" }
+    ]
+  },
+  {
+    nome: "Bolsa de Ombro Castanha com Alças Longas",
+    preco: "3.500 MT",
+    descricao: "Bolsa de ombro castanha com duas alças longas atadas com nó e etiqueta. Elegante e prática para o dia a dia.",
+    imagem: "images/Fashion/Bolsas/ombro-castanha-alcas-longas.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Bolsa de Mão com Fivelas e Placa Triangular (várias cores)",
+    preco: "3.500 MT",
+    descricao: "Bolsa de mão alongada com duas fivelas douradas, placa triangular e acabamento brilhante. Disponível em rosa e preto.",
+    imagem: "images/Fashion/Bolsas/mao-fivelas-rosa.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Rosa", hex: "#e7b3b3", imagem: "images/Fashion/Bolsas/mao-fivelas-rosa.webp" },
+      { nome: "Preto", hex: "#151515", imagem: "images/Fashion/Bolsas/mao-fivelas-preto.webp" }
+    ]
+  },
+  {
+    nome: "Bolsa de Ombro com Fecho de Argola Dourada (várias cores)",
+    preco: "3.500 MT",
+    descricao: "Bolsa de ombro de aba com fecho de argola dourada e alça fina. Disponível em creme e castanho.",
+    imagem: "images/Fashion/Bolsas/ombro-argola-creme.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Creme", hex: "#efe6d4", imagem: "images/Fashion/Bolsas/ombro-argola-creme.webp" },
+      { nome: "Castanho", hex: "#8a4f2a", imagem: "images/Fashion/Bolsas/ombro-argola-castanho.webp" }
+    ]
+  },
+  {
+    nome: "Bolsa de Ombro com Flores e Corrente Dourada",
+    preco: "3.500 MT",
+    descricao: "Bolsa de ombro pequena, branca com flores, com corrente dourada e alça de ombro. Vem com alça longa para usar a tiracolo.",
+    imagem: "images/Fashion/Bolsas/ombro-flores-corrente.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Bolsas/ombro-flores-corrente-2.webp", "images/Fashion/Bolsas/ombro-flores-corrente-3.webp"]
+  },
+  {
+    nome: "Bolsa de Ombro com Borboletas e Corrente Dourada",
+    preco: "3.500 MT",
+    descricao: "Bolsa de ombro pequena, branca com borboletas e flores, e corrente dourada.",
+    imagem: "images/Fashion/Bolsas/ombro-borboletas-corrente.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Bolsa de Ombro Castanha com Corrente Dourada",
+    preco: "3.500 MT",
+    descricao: "Bolsa de ombro castanha com padrão geométrico, pormenores em caramelo e corrente dourada.",
+    imagem: "images/Fashion/Bolsas/ombro-castanha-corrente.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Bolsa de Mão Branca com Flores Bordadas",
+    preco: "3.500 MT",
+    descricao: "Bolsa de mão branca com flores e borboletas coloridas aplicadas e rebordo rosa.",
+    imagem: "images/Fashion/Bolsas/mao-branca-flores.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Bolsa de Mão Castanha com Flores Bordadas",
+    preco: "3.500 MT",
+    descricao: "Bolsa de mão castanha com padrão geométrico e flores coloridas aplicadas.",
+    imagem: "images/Fashion/Bolsas/mao-castanha-flores.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Conjunto de 2 Bolsas Tote (várias cores)",
+    preco: "3.500 MT",
+    descricao: "Conjunto de duas bolsas tote, uma grande e uma pequena, com alças a condizer e detalhes dourados. Disponível em creme (alças caramelo, castanhas ou pretas) e rosa.",
+    imagem: "images/Fashion/Bolsas/conjunto-tote-creme-caramelo.webp",
+    categoria: "bolsas",
+    genero: "mulher",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Creme, alças caramelo", hex: "#b8742f", imagem: "images/Fashion/Bolsas/conjunto-tote-creme-caramelo.webp" },
+      { nome: "Creme, alças castanhas", hex: "#5a3320", imagem: "images/Fashion/Bolsas/conjunto-tote-creme-castanho.webp" },
+      { nome: "Creme, alças pretas", hex: "#1a1a1a", imagem: "images/Fashion/Bolsas/conjunto-tote-creme-preto.webp" },
+      { nome: "Rosa, alças caramelo", hex: "#e8b4b0", imagem: "images/Fashion/Bolsas/conjunto-tote-rosa-caramelo.webp" }
+    ]
+  },
+  {
+    nome: "Saia Plissada de Tule com Barra Floral",
+    preco: "1.199 MT",
+    descricao: "Saia plissada midi de tule, com barra estampada com flores. Várias cores: preta, azul, bege e creme.",
+    imagem: "images/Fashion/Saias/plissada-tule-barra-floral.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Saias/plissada-tule-barra-floral-2.webp", "images/Fashion/Saias/plissada-tule-barra-floral-3.webp"]
+  },
+  {
+    nome: "Saia Plissada de Tule com Flores",
+    preco: "1.199 MT",
+    descricao: "Saia plissada midi de tule com flores. Disponível em creme, azul e caramelo.",
+    imagem: "images/Fashion/Saias/plissada-tule-flores.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Saias/plissada-tule-flores-2.webp"]
+  },
+  {
+    nome: "Saia Plissada Midi de Tule e Bolinhas",
+    preco: "1.199 MT",
+    descricao: "Saia plissada midi com camada de tule. Disponível em rosa, castanho com bolinhas e preto degradé com bolinhas.",
+    imagem: "images/Fashion/Saias/plissada-tule-bolinhas.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Mini Saia Jeans Cargo com Fenda (várias cores)",
+    preco: "1.199 MT",
+    descricao: "Mini saia de ganga com bolsos cargo e fenda atrás. Disponível em preto, azul escuro, azul claro e cinzento.",
+    imagem: "images/Fashion/Saias/mini-jeans-cargo-preto.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Preto", hex: "#1a1a1a", imagem: "images/Fashion/Saias/mini-jeans-cargo-preto.webp" },
+      { nome: "Azul escuro", hex: "#1d2f55", imagem: "images/Fashion/Saias/mini-jeans-cargo-azul-escuro.webp" },
+      { nome: "Azul claro", hex: "#6fa3d8", imagem: "images/Fashion/Saias/mini-jeans-cargo-azul-claro.webp" },
+      { nome: "Cinzento", hex: "#4a4d52", imagem: "images/Fashion/Saias/mini-jeans-cargo-cinzento.webp" }
+    ]
+  },
+  {
+    nome: "Mini Saia Jeans com Bolsos Cargo e Cordões",
+    preco: "1.199 MT",
+    descricao: "Mini saia de ganga com bolsos cargo e cordões à frente. Disponível em azul, preto e cinzento.",
+    imagem: "images/Fashion/Saias/mini-jeans-cordoes.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Saias/mini-jeans-cordoes-2.webp"]
+  },
+  {
+    nome: "Saia Longa Justa com Barra Larga (várias cores)",
+    preco: "1.199 MT",
+    descricao: "Saia longa justa ao corpo com a barra mais larga. Muitas cores: preto, caramelo, castanho, verde, azul marinho, bege e vermelho.",
+    imagem: "images/Fashion/Saias/longa-justa.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Saias/longa-justa-2.webp", "images/Fashion/Saias/longa-justa-3.webp", "images/Fashion/Saias/longa-justa-4.webp"]
+  },
+  {
+    nome: "Saia Plissada de Bolinhas (várias cores)",
+    preco: "1.199 MT",
+    descricao: "Saia plissada longa com bolinhas e cintura elástica. Disponível em vermelho, preto, branco, azul e castanho.",
+    imagem: "images/Fashion/Saias/plissada-bolinhas.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Saia Midi Transpassada (várias cores)",
+    preco: "1.199 MT",
+    descricao: "Saia midi justa com efeito transpassado e fenda. Disponível em rosa, verde, bege, verde escuro, azul petróleo e castanho.",
+    imagem: "images/Fashion/Saias/midi-transpassada.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Saias/midi-transpassada-2.webp"]
+  },
+  {
+    nome: "Saia Plissada Estampada (várias cores)",
+    preco: "1.199 MT",
+    descricao: "Saia plissada longa com estampas coloridas e cintura elástica. Quatro estampas disponíveis.",
+    imagem: "images/Fashion/Saias/plissada-estampada.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Saia Plissada às Riscas (várias cores)",
+    preco: "1.199 MT",
+    descricao: "Saia plissada longa às riscas finas e cintura elástica. Disponível em vermelho, verde lima, castanho e azul.",
+    imagem: "images/Fashion/Saias/plissada-riscas.webp",
+    categoria: "saias",
+    genero: "mulher",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Conjunto de Relógio e Pulseiras em Caixa (várias cores)",
+    preco: "",
+    descricao: "Relógios masculinos apresentados em caixa, com pulseiras a combinar. Vários modelos e cores. Fale connosco para escolher o seu.",
+    imagem: "images/Fashion/Acessorios/relogio-conjunto-caixa.webp",
+    categoria: "relogios",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/relogio-conjunto-caixa-2.webp"]
+  },
+  {
+    nome: "Pulseiras Rígidas Douradas e Prateadas (vários modelos)",
+    preco: "",
+    descricao: "Pulseiras rígidas em dourado e prateado, com pormenores de strass e esmalte. Muitos modelos: veja as fotos e diga-nos qual lhe agrada.",
+    imagem: "images/Fashion/Acessorios/pulseira-rigida-1.webp",
+    categoria: "acessorios",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/pulseira-rigida-2.webp", "images/Fashion/Acessorios/pulseira-rigida-3.webp", "images/Fashion/Acessorios/pulseira-rigida-4.webp", "images/Fashion/Acessorios/pulseira-rigida-5.webp", "images/Fashion/Acessorios/pulseira-rigida-6.webp", "images/Fashion/Acessorios/pulseira-rigida-7.webp", "images/Fashion/Acessorios/pulseira-rigida-8.webp", "images/Fashion/Acessorios/pulseira-rigida-9.webp", "images/Fashion/Acessorios/pulseira-rigida-10.webp"]
   }
   // >>> NOVOS PRODUTOS INTER FASHION: acrescente aqui (vírgula no bloco de cima!)
 ];
@@ -2107,6 +2338,108 @@ const produtosTech = [
     imagem: "images/Tech/Apple/imac.jpg",
     categoria: "computadores",
     marca: "Apple"
+  },
+  {
+    nome: "Xiaomi Smart Band 10",
+    preco: "",
+    descricao: "Pulseira inteligente Xiaomi Smart Band 10, na caixa. Disponível na edição cerâmica e em rosa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/smart-band-10-ceramica.webp",
+    categoria: "smartwatch",
+    marca: "Xiaomi",
+    cores: [
+      { nome: "Edição cerâmica", hex: "#e7e2d8", imagem: "images/Tech/Smartwatch/smart-band-10-ceramica.webp" },
+      { nome: "Rosa", hex: "#f0b9c8", imagem: "images/Tech/Smartwatch/smart-band-10-rosa.webp" }
+    ]
+  },
+  {
+    nome: "Xiaomi Smart Band 11 Active",
+    preco: "",
+    descricao: "Pulseira inteligente Xiaomi Smart Band 11 Active, na caixa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/smart-band-11-active.webp",
+    categoria: "smartwatch",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Xiaomi Redmi Watch 6",
+    preco: "",
+    descricao: "Smartwatch Xiaomi Redmi Watch 6, na caixa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/redmi-watch-6.webp",
+    categoria: "smartwatch",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Xiaomi Redmi Watch 6 Lite",
+    preco: "",
+    descricao: "Smartwatch Xiaomi Redmi Watch 6 Lite, na caixa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/redmi-watch-6-lite.webp",
+    categoria: "smartwatch",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Xiaomi Redmi Watch 5 Active",
+    preco: "",
+    descricao: "Smartwatch Xiaomi Redmi Watch 5 Active, na caixa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/redmi-watch-5-active.webp",
+    categoria: "smartwatch",
+    marca: "Xiaomi"
+  },
+  {
+    nome: "Xiaomi Redmi Watch 6 Active (várias cores)",
+    preco: "",
+    descricao: "Smartwatch Xiaomi Redmi Watch 6 Active, na caixa. Disponível em preto, cinzento claro e pêssego. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/redmi-watch-6-active-preto.webp",
+    categoria: "smartwatch",
+    marca: "Xiaomi",
+    cores: [
+      { nome: "Preto", hex: "#1a1a1a", imagem: "images/Tech/Smartwatch/redmi-watch-6-active-preto.webp" },
+      { nome: "Cinzento claro", hex: "#bcbcc0", imagem: "images/Tech/Smartwatch/redmi-watch-6-active-cinzento.webp" },
+      { nome: "Pêssego", hex: "#f2a77f", imagem: "images/Tech/Smartwatch/redmi-watch-6-active-pessego.webp" }
+    ]
+  },
+  {
+    nome: "Samsung Galaxy Fit3 (várias cores)",
+    preco: "",
+    descricao: "Pulseira inteligente Samsung Galaxy Fit3, na caixa. Disponível em prateado, rosa e grafite. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/galaxy-fit3-branco.webp",
+    categoria: "smartwatch",
+    marca: "Samsung",
+    cores: [
+      { nome: "Prateado", hex: "#d9d9dc", imagem: "images/Tech/Smartwatch/galaxy-fit3-branco.webp" },
+      { nome: "Rosa", hex: "#f0b9b0", imagem: "images/Tech/Smartwatch/galaxy-fit3-rosa.webp" },
+      { nome: "Grafite", hex: "#4a4d52", imagem: "images/Tech/Smartwatch/galaxy-fit3-grafite.webp" }
+    ]
+  },
+  {
+    nome: "Smartwatch T800 Ultra",
+    preco: "",
+    descricao: "Smartwatch T800 Ultra com ecrã de 1,99 polegadas e carregamento sem fios, na caixa selada. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/t800-ultra.webp",
+    categoria: "smartwatch",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Smartwatch com Bracelete de Silicone Azul-escuro",
+    preco: "",
+    descricao: "Smartwatch de ecrã quadrado com bracelete de silicone azul-escuro, na caixa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/smartwatch-quadrado-azul.webp",
+    categoria: "smartwatch",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Smartwatch Redondo com Bracelete de Pele Rosa",
+    preco: "",
+    descricao: "Smartwatch redondo com bracelete de pele rosa. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/smartwatch-redondo-rosa.webp",
+    categoria: "smartwatch",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "Smartwatch Preto com Bracelete de Silicone",
+    preco: "",
+    descricao: "Smartwatch preto de ecrã quadrado com bracelete de silicone. Preço e disponibilidade no WhatsApp.",
+    imagem: "images/Tech/Smartwatch/smartwatch-preto-silicone.webp",
+    categoria: "smartwatch",
+    marca: "Outras marcas"
   }
   // >>> NOVOS PRODUTOS INTER TECH: acrescente aqui (vírgula no bloco de cima!)
 ];
