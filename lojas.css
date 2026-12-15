@@ -317,3 +317,40 @@
 
 /* NOVO — na visão aumentada, as quebras de linha da descrição (lista de versões e preços) são respeitadas */
 .qv-desc { white-space: pre-line; }
+
+/* =========================================================
+   NOVO — 1) A barra de pesquisa/filtros deixa de ficar fixa (ocupava muito ecrã)
+          2) Cartões da Inter Fashion em tom claro (combinam com o fundo creme)
+   ========================================================= */
+
+/* 1) Barra normal: acompanha a página e desaparece ao descer */
+.barra-loja {
+  position: static;
+  box-shadow: none;
+  margin-bottom: 20px;
+}
+
+/* 2) Cartões Fashion claros */
+#fashion .fcard {
+  background: #FFFFFF;
+  border: 1px solid rgba(28, 20, 20, 0.08);
+  box-shadow: 0 6px 18px rgba(60, 40, 30, 0.08);
+  color: var(--fashion-ink);
+}
+#fashion .fcard:hover {
+  border-color: rgba(221, 2, 9, 0.45);
+  box-shadow: 0 12px 28px rgba(60, 40, 30, 0.16);
+}
+#fashion .fcard::after { display: none; }            /* tira o reflexo de luz (era para fundo escuro) */
+#fashion .fcard .art { background: #EFE9E1; }
+#fashion .fcard h3 { color: var(--fashion-ink); }
+#fashion .fcard .price { color: var(--brand-red); }
+#fashion .fcard .price.sem-preco { color: var(--fashion-ink-soft); }
+#fashion .fcard .desc { color: var(--fashion-ink-soft); }
+#fashion .fcard .wa-mini { color: var(--fashion-ink-soft); }
+#fashion .fcard .wa-mini:hover { color: var(--brand-red); }
+#fashion .fcard .add-carrinho { color: var(--brand-red); }
+#fashion .fcard .add-carrinho:hover { color: #FFFFFF; background: var(--brand-red); border-color: var(--brand-red); }
+#fashion .fcard .add-carrinho.no-carrinho { color: #08210F !important; background: var(--wa-green); border-color: var(--wa-green); }
+#fashion .fcard .cor-rotulo { color: var(--fashion-ink-soft); }
+#fashion .fcard .cor-rotulo strong { color: var(--fashion-ink); }
