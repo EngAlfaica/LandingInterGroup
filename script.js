@@ -300,24 +300,25 @@ function criarTituloGrupo(texto, quantidade) {
   return '<h3 class="grupo-titulo"><span>' + texto + '</span><em>' + quantidade + '</em></h3>';
 }
 
-function montarGrelhaComGrupos(produtos, categoria, nomesCategorias, funcaoCriarCartao) {
+// "pagina" = só os produtos desta página; "todos" = todos os que passam nos filtros
+// (a contagem do título, ex.: "Telemóveis 48", conta todas as páginas).
+function montarGrelhaComGrupos(pagina, todos, categoria, nomesCategorias, funcaoCriarCartao) {
   let chaveDe, rotuloDe;
   if (categoria === 'todos') {
     chaveDe = function (p) { return p.categoria; };
     rotuloDe = function (p) { return nomesCategorias[p.categoria] || p.categoria; };
-  } else if (produtos.length > 12) {
+  } else if (todos.length > 12) {
     chaveDe = function (p) { return p.marca; };
     rotuloDe = function (p) { return p.marca; };
   } else {
-    return produtos.map(funcaoCriarCartao).join(''); // poucos produtos: sem títulos
+    return pagina.map(funcaoCriarCartao).join(''); // poucos produtos: sem títulos
   }
 
-  // conta quantos produtos tem cada grupo
   const contagem = {};
-  produtos.forEach(function (p) { contagem[chaveDe(p)] = (contagem[chaveDe(p)] || 0) + 1; });
+  todos.forEach(function (p) { contagem[chaveDe(p)] = (contagem[chaveDe(p)] || 0) + 1; });
 
   let html = '', ultimo = null;
-  produtos.forEach(function (p) {
+  pagina.forEach(function (p) {
     const chave = chaveDe(p);
     if (chave !== ultimo) {
       html += criarTituloGrupo(rotuloDe(p), contagem[chave]);
@@ -326,6 +327,52 @@ function montarGrelhaComGrupos(produtos, categoria, nomesCategorias, funcaoCriar
     html += funcaoCriarCartao(p);
   });
   return html;
+}
+
+// ---------- NOVO: texto de pesquisa (sem acentos e em minúsculas) ----------
+function normalizarTexto(t) {
+  return (t || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+// Todos os termos escritos têm de aparecer no nome, marca ou categoria ("jordan preto" = jordan E preto)
+function filtrarPorTexto(lista, texto) {
+  const termos = normalizarTexto(texto).trim().split(/\s+/).filter(Boolean);
+  if (!termos.length) return lista;
+  return lista.filter(function (p) {
+    const palheiro = normalizarTexto(p.nome + ' ' + p.marca + ' ' + p.categoria);
+    return termos.every(function (t) { return palheiro.indexOf(t) !== -1; });
+  });
+}
+
+// ---------- NOVO: quantos produtos por página (depende do ecrã: 2, 4 ou 6 colunas) ----------
+function produtosPorPagina() {
+  if (window.innerWidth < 640) return 12;    // telemóvel: 2 colunas x 6 filas
+  if (window.innerWidth < 1100) return 16;   // tablet: 4 colunas x 4 filas
+  return 24;                                 // portátil: 6 colunas x 4 filas
+}
+
+// ---------- NOVO: botões de páginas ("‹ Anterior 1 … 4 5 6 … 9 Seguinte ›") ----------
+function numerosDePagina(actual, total) {
+  const lista = [];
+  for (let n = 1; n <= total; n++) {
+    if (n === 1 || n === total || Math.abs(n - actual) <= 1) lista.push(n);
+    else if (lista[lista.length - 1] !== '…') lista.push('…');
+  }
+  return lista;
+}
+
+function desenharPaginacao(nav, actual, total, aoMudar) {
+  if (total <= 1) { nav.innerHTML = ''; return; }
+  let html = '<button class="pag-btn pag-seta" data-pag="' + (actual - 1) + '"' + (actual === 1 ? ' disabled' : '') + '>‹ Anterior</button>';
+  numerosDePagina(actual, total).forEach(function (n) {
+    if (n === '…') html += '<span class="pag-reticencias">…</span>';
+    else html += '<button class="pag-btn' + (n === actual ? ' active' : '') + '" data-pag="' + n + '"' + (n === actual ? ' aria-current="page"' : '') + '>' + n + '</button>';
+  });
+  html += '<button class="pag-btn pag-seta" data-pag="' + (actual + 1) + '"' + (actual === total ? ' disabled' : '') + '>Seguinte ›</button>';
+  nav.innerHTML = html;
+  nav.querySelectorAll('[data-pag]').forEach(function (b) {
+    b.addEventListener('click', function () { aoMudar(parseInt(b.getAttribute('data-pag'), 10)); });
+  });
 }
 
 // ---------- Extrai a lista de marcas únicas de um array de produtos ----------
@@ -417,6 +464,27 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
   const nomesCategorias = {};
   botoesCategoria.forEach(function (b) { nomesCategorias[b.getAttribute('data-categoria')] = b.textContent.trim(); });
 
+  // ----- NOVO: estado da pesquisa e da página -----
+  let textoPesquisa = '';
+  let pagina = parseInt(parametros.get('pagina'), 10) || 1;
+  let tamanhoActual = produtosPorPagina();
+  const navPaginas = document.createElement('nav');
+  navPaginas.className = 'paginacao';
+  navPaginas.setAttribute('aria-label', 'Páginas de produtos');
+  elementoGrelha.insertAdjacentElement('afterend', navPaginas);
+
+  // Guarda filtros e página no endereço (para partilhar, recarregar e para o botão "voltar" funcionar)
+  function actualizarEndereco(criarEntrada) {
+    const p = new URLSearchParams();
+    if (categoriaActiva() !== 'todos') p.set('categoria', categoriaActiva());
+    if (selectMarca.value !== 'todas') p.set('marca', selectMarca.value);
+    if (generoActivo() !== 'todos') p.set('genero', generoActivo());
+    if (pagina > 1) p.set('pagina', pagina);
+    const url = window.location.pathname + (p.toString() ? '?' + p.toString() : '');
+    if (criarEntrada) window.history.pushState({}, '', url);
+    else window.history.replaceState({}, '', url);
+  }
+
   function categoriaActiva() {
     const botaoActivo = document.querySelector(seletorFiltros + ' .filtro-btn.active');
     return botaoActivo.getAttribute('data-categoria');
@@ -428,28 +496,57 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     });
     selectMarca.value = 'todas';
     botoesGenero.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-genero') === 'todos'); });
-    renderizar();
+    textoPesquisa = '';
+    document.dispatchEvent(new Event('loja:limpar-texto')); // a pesquisa esvazia a caixa de texto
+    renderizarDoInicio();
   }
 
-  function renderizar() {
+  // criarEntrada = true quando o cliente muda de página (assim o botão "voltar" volta à página anterior)
+  function renderizar(criarEntrada) {
     actualizarFiltrosVisiveis();
     let produtosFiltrados = filtrarProdutos(listaProdutos, categoriaActiva(), selectMarca.value, generoActivo());
-    // Ordenamos sempre: em "Todos" por tipo e depois por marca; num tipo, por marca
     produtosFiltrados = ordenarPorCategoria(produtosFiltrados);
+    produtosFiltrados = filtrarPorTexto(produtosFiltrados, textoPesquisa);
 
-    if (produtosFiltrados.length === 0) {
+    const total = produtosFiltrados.length;
+    tamanhoActual = produtosPorPagina();
+    const totalPaginas = Math.max(1, Math.ceil(total / tamanhoActual));
+    if (pagina > totalPaginas) pagina = totalPaginas;
+    if (pagina < 1) pagina = 1;
+    actualizarEndereco(criarEntrada === true);
+
+    if (total === 0) {
       elementoGrelha.innerHTML = criarMensagemVazia();
       elementoGrelha.querySelector('.limpar-filtros').addEventListener('click', limparFiltros);
       activarReveal(elementoGrelha, '.grelha-vazia');
-      return;
+      navPaginas.innerHTML = '';
+    } else {
+      const inicio = (pagina - 1) * tamanhoActual;
+      const dessaPagina = produtosFiltrados.slice(inicio, inicio + tamanhoActual);
+      elementoGrelha.innerHTML = montarGrelhaComGrupos(dessaPagina, produtosFiltrados, categoriaActiva(), nomesCategorias, funcaoCriarCartao);
+      ligarLinksWhatsAppProdutos(elementoGrelha);
+      ligarBotoesCarrinho(elementoGrelha);
+      ligarCores(elementoGrelha);
+      activarReveal(elementoGrelha, '.fcard, .tcard'); // cartões entram em cascata
+      desenharPaginacao(navPaginas, pagina, totalPaginas, irParaPagina);
     }
 
-    elementoGrelha.innerHTML = montarGrelhaComGrupos(produtosFiltrados, categoriaActiva(), nomesCategorias, funcaoCriarCartao);
-    ligarLinksWhatsAppProdutos(elementoGrelha);
-    ligarBotoesCarrinho(elementoGrelha);
-    ligarCores(elementoGrelha);
-    activarReveal(elementoGrelha, '.fcard, .tcard'); // cartões entram em cascata
+    // Avisa a pesquisa (contador "N produtos · página 1 de 4")
+    ultimoEstado = { total: total, pagina: pagina, paginas: totalPaginas, texto: textoPesquisa };
+    document.dispatchEvent(new CustomEvent('loja:renderizado', { detail: ultimoEstado }));
   }
+
+  function irParaPagina(n) {
+    pagina = n;
+    renderizar(true);
+    // sobe até ao início dos produtos (descontando o menu e a barra fixa)
+    const barra = document.querySelector('.barra-loja');
+    const desconto = (barra ? barra.offsetHeight : 0) + (document.querySelector('header') ? document.querySelector('header').offsetHeight : 0) + 12;
+    window.scrollTo({ top: elementoGrelha.getBoundingClientRect().top + window.scrollY - desconto, behavior: 'smooth' });
+  }
+
+  // Mudar de filtro volta sempre à página 1
+  function renderizarDoInicio() { pagina = 1; renderizar(); }
 
   botoesCategoria.forEach(function (botao) {
     botao.addEventListener('click', function () {
@@ -457,7 +554,7 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
         b.classList.remove('active');
       });
       botao.classList.add('active');
-      renderizar();
+      renderizarDoInicio();
     });
   });
 
@@ -465,13 +562,35 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     botao.addEventListener('click', function () {
       botoesGenero.forEach(function (b) { b.classList.remove('active'); });
       botao.classList.add('active');
-      renderizar();
+      renderizarDoInicio();
     });
   });
 
-  selectMarca.addEventListener('change', renderizar);
+  selectMarca.addEventListener('change', renderizarDoInicio);
 
-  renderizar(); // estado inicial
+  // Botão "voltar" do navegador: lê a página do endereço e desenha de novo
+  window.addEventListener('popstate', function () {
+    pagina = parseInt(new URLSearchParams(window.location.search).get('pagina'), 10) || 1;
+    renderizar();
+  });
+
+  // Se o ecrã mudar de tamanho (ex.: rodar o telemóvel), recalcula quantos cabem por página
+  let temporizador;
+  window.addEventListener('resize', function () {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(function () {
+      if (produtosPorPagina() !== tamanhoActual) renderizar();
+    }, 250);
+  });
+
+  // Ponte para a pesquisa.js: ela chama definirTexto() e lê o último estado
+  let ultimoEstado = null;
+  window.interLoja = {
+    definirTexto: function (texto) { textoPesquisa = texto; pagina = 1; renderizar(); },
+    ultimoEstado: function () { return ultimoEstado; }
+  };
+
+  renderizar(); // estado inicial (já respeita ?pagina= do endereço)
 }
 
 // ---------- Configurar as lojas que existem nesta página ----------

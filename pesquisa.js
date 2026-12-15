@@ -1,66 +1,43 @@
 /* =========================================================
-   pesquisa.js — pesquisa em tempo real nas duas lojas
+   pesquisa.js — caixa de pesquisa e contador das lojas
    (carregar DEPOIS do script.js)
-   Esconde os cartões que não combinam; não mexe nos dados nem no script.js.
+   A pesquisa em si (procurar nos produtos) é feita pelo script.js, porque agora
+   a loja tem páginas: só os produtos da página actual existem no ecrã.
+   Este ficheiro: lê o que o cliente escreve, entrega ao script.js e mostra o contador.
    ========================================================= */
 (function () {
   const input = document.getElementById('pesquisa-input');
   const botaoLimpar = document.getElementById('pesquisa-limpar');
   const estado = document.getElementById('pesquisa-estado');
   const semResultados = document.getElementById('pesquisa-sem');
-  if (!input) return;
+  if (!input || !window.interLoja) return;
 
-  /* Normalizar: minúsculas e sem acentos ("Calças" encontra "calcas") */
-  const normalizar = (t) =>
-    (t || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  // "1 produto" / "N produtos" (com o número em negrito)
+  const n = (v) => '<strong>' + v + '</strong> produto' + (v === 1 ? '' : 's');
 
-  /* Texto onde pesquisamos, por produto: nome + marca + categoria (vêm do produtos.js) */
-  const palheiro = {};
-  [typeof produtosFashion !== 'undefined' ? produtosFashion : [],
-   typeof produtosTech !== 'undefined' ? produtosTech : []].forEach((lista) =>
-    lista.forEach((p) => { palheiro[p.nome] = normalizar(p.nome + ' ' + p.marca + ' ' + p.categoria); }));
+  /* Actualiza o contador. Chamado sempre que a loja desenha os cartões. */
+  function mostrarEstado(e) {
+    if (!e) return;
+    const temTexto = input.value.trim().length > 0;
+    botaoLimpar.hidden = !temTexto;
+    const infoPagina = e.paginas > 1 ? ' · página ' + e.pagina + ' de ' + e.paginas : '';
 
-  function cartoes() {
-    return document.querySelectorAll('#grelha-fashion .fcard, #grelha-tech .tcard');
-  }
-
-  function aplicar() {
-    const termos = normalizar(input.value).trim().split(/\s+/).filter(Boolean);
-    botaoLimpar.hidden = !termos.length;
-    // NOVO: durante a pesquisa escondemos os títulos de grupo (ficariam vazios)
-    document.body.classList.toggle('a-pesquisar', termos.length > 0);
-    let visiveis = 0, total = 0;
-
-    cartoes().forEach((c) => {
-      total++;
-      const nome = c.querySelector('h3').textContent;
-      const texto = palheiro[nome] || normalizar(nome);
-      // Todos os termos têm de aparecer ("jordan preto" = jordan E preto)
-      const combina = termos.every((t) => texto.includes(t));
-      c.classList.toggle('oculto-pesquisa', !combina);
-      if (combina) visiveis++;
-    });
-
-    const n = (v) => '<strong>' + v + '</strong> produto' + (v === 1 ? '' : 's');
-
-    // Sem pesquisa: mostramos quantos produtos a loja/filtro tem agora
-    if (!termos.length) {
-      estado.innerHTML = visiveis ? n(visiveis) : '';
+    if (e.total > 0) {
+      estado.innerHTML = n(e.total) + (temTexto ? ' encontrado' + (e.total === 1 ? '' : 's') : '') + infoPagina;
       semResultados.hidden = true;
-      return;
-    }
-    if (visiveis) {
-      estado.innerHTML = n(visiveis) + ' encontrado' + (visiveis === 1 ? '' : 's');
-      semResultados.hidden = true;
-    } else {
+    } else if (temTexto) {
       estado.textContent = 'Nenhum produto encontrado para "' + input.value.trim() + '".';
       // Link do WhatsApp com a pergunta já escrita
       const wa = document.getElementById('wa-float');
       const base = wa && wa.href && wa.href.indexOf('wa.me') > -1 ? wa.href.split('?')[0] : 'https://wa.me/258873613638';
       semResultados.href = base + '?text=' + encodeURIComponent('Olá! Procuro: ' + input.value.trim() + '. Têm disponível?');
       semResultados.hidden = false;
+    } else {
+      estado.textContent = '';
+      semResultados.hidden = true;
     }
   }
+  document.addEventListener('loja:renderizado', (ev) => mostrarEstado(ev.detail));
 
   /* Ao começar a escrever, repomos os filtros em "Todos"/"Todas as marcas",
      para a pesquisa procurar em TODOS os produtos e não só nos que o filtro mostrava. */
@@ -81,23 +58,24 @@
   input.addEventListener('input', () => {
     if (input.value.trim() && !filtrosRepostos) { reporFiltros(); filtrosRepostos = true; }
     if (!input.value.trim()) filtrosRepostos = false;
-    aplicar();
+    window.interLoja.definirTexto(input.value);
   });
 
   // Enter: leva o cliente ao primeiro produto encontrado
   input.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
-    const primeiro = document.querySelector('#grelha-fashion .fcard:not(.oculto-pesquisa), #grelha-tech .tcard:not(.oculto-pesquisa)');
+    const primeiro = document.querySelector('#grelha-fashion .fcard, #grelha-tech .tcard');
     if (primeiro) primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  aplicar(); // contador inicial
-
-  botaoLimpar.addEventListener('click', () => { input.value = ''; filtrosRepostos = false; aplicar(); input.focus(); });
-
-  // Os filtros recriam os cartões: voltamos a aplicar a pesquisa aos novos
-  ['grelha-fashion', 'grelha-tech'].forEach((id) => {
-    const g = document.getElementById(id);
-    if (g) new MutationObserver(aplicar).observe(g, { childList: true });
+  botaoLimpar.addEventListener('click', () => {
+    input.value = ''; filtrosRepostos = false;
+    window.interLoja.definirTexto('');
+    input.focus();
   });
+
+  // O botão "Limpar filtros" (loja vazia) também esvazia a caixa de texto
+  document.addEventListener('loja:limpar-texto', () => { input.value = ''; filtrosRepostos = false; });
+
+  mostrarEstado(window.interLoja.ultimoEstado()); // contador inicial
 })();

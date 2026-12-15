@@ -274,4 +274,43 @@
 .grupo-titulo em { font: 600 0.8rem 'Public Sans', sans-serif; font-style: normal; opacity: 0.6; }
 #fashion .grupo-titulo { color: var(--fashion-ink); }
 #tech .grupo-titulo { color: #F1EFEA; }
-body.a-pesquisar .grupo-titulo { display: none; }   /* a pesquisar: sem títulos */
+
+/* =========================================================
+   NOVO — Paginação ("‹ Anterior 1 2 3 Seguinte ›")
+   ========================================================= */
+.paginacao {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px;
+  max-width: 1400px; margin: 34px auto 6px;
+}
+.paginacao:empty { display: none; }
+.pag-btn {
+  min-width: 42px; height: 42px; padding: 0 14px;
+  border-radius: 999px; border: 1.5px solid rgba(128, 128, 128, 0.45);
+  background: transparent; color: inherit;
+  font: 700 0.88rem 'Public Sans', sans-serif; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pag-btn:hover:not(:disabled):not(.active) { border-color: var(--brand-red-tech, #FF3131); color: var(--brand-red-tech, #FF3131); }
+.pag-btn.active { background: var(--brand-red-tech, #FF3131); border-color: var(--brand-red-tech, #FF3131); color: #fff; }
+.pag-btn:disabled { opacity: 0.35; cursor: default; }
+.pag-reticencias { opacity: 0.6; padding: 0 2px; }
+#fashion .pag-btn { color: var(--fashion-ink); }
+#fashion .pag-btn.active { color: #fff; }
+#tech .pag-btn { color: #F1EFEA; }
+@media (max-width: 560px) {
+  .pag-btn { min-width: 38px; height: 38px; padding: 0 10px; }
+  .pag-seta { padding: 0 12px; }
+}
+
+/* =========================================================
+   NOVO — Filtros sem sobreposição: o seletor de marcas passa para a linha do contador,
+   e a fila de tipos usa a largura toda (com esbatido à direita a indicar que desliza)
+   ========================================================= */
+.barra-loja .filtros-linha { display: contents; }   /* os filhos passam a ser filhos da barra */
+.barra-loja .filtros-linha .filtros {
+  order: 3; flex: 0 0 100%; width: 100%; max-width: none; min-width: 0; padding-right: 36px;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+          mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+.barra-loja .barra-estado { order: 4; flex: 1 1 0; min-width: 0; }
+.barra-loja .marca-select { order: 5; flex: 0 0 auto; margin: 0 0 6px auto; }
