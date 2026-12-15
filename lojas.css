@@ -314,3 +314,6 @@
 }
 .barra-loja .barra-estado { order: 4; flex: 1 1 0; min-width: 0; }
 .barra-loja .marca-select { order: 5; flex: 0 0 auto; margin: 0 0 6px auto; }
+
+/* NOVO — na visão aumentada, as quebras de linha da descrição (lista de versões e preços) são respeitadas */
+.qv-desc { white-space: pre-line; }

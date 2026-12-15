@@ -118,8 +118,11 @@ function textoPreco(produto) {
 }
 
 // Descrição curta do cartão (só se o produto tiver "descricao" no produtos.js)
+// No cartão mostramos só o 1.º parágrafo; o texto completo (versões e preços, etc.) aparece na visão aumentada.
 function criarDescricao(produto) {
-  return produto.descricao ? `<p class="desc">${produto.descricao}</p>` : '';
+  if (!produto.descricao) return '';
+  const primeiroParagrafo = produto.descricao.split('\n\n')[0];
+  return `<p class="desc">${primeiroParagrafo}</p>`;
 }
 
 // Bolinhas de cor do cartão (só se o produto tiver "cores" no produtos.js)

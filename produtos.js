@@ -1436,9 +1436,10 @@ const produtosTech = [
   },
   {
     nome: "PlayStation 5 Slim",
-    preco: "",
-    descricao: "Consola PlayStation 5 Slim, na caixa original. Contacte-nos para saber a versão disponível e o preço.",
+    preco: "54.000 MT",
+    descricao: "Consola PlayStation 5 Slim de 1TB, na caixa original. Em promoção.",
     imagem: "images/Tech/Consolas/playstation-5-slim.webp",
+    selo: "Promoção",
     categoria: "consolas",
     marca: "Sony"
   },
@@ -1485,8 +1486,8 @@ const produtosTech = [
   },
   {
     nome: "Redmi Note 12 Pro 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "15.500 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 3 meses.\n\nVersão: 6GB RAM | 128GB ROM — 15.500 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-note-12-pro.webp",
     categoria: "telemoveis",
     marca: "Xiaomi",
@@ -1494,8 +1495,8 @@ const produtosTech = [
   },
   {
     nome: "Redmi Note 13 Pro 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 17.500 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 3 meses.\n\nVersões e preços:\n• 8GB RAM | 128GB ROM — 17.500 MT\n• 12GB RAM | 256GB ROM — 18.000 MT\n• 12GB RAM | 512GB ROM — 19.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-note-13-pro.webp",
     categoria: "telemoveis",
     marca: "Xiaomi",
@@ -1511,64 +1512,64 @@ const produtosTech = [
   },
   {
     nome: "Redmi Note 14 Pro+ 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 28.000 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 8GB RAM | 256GB ROM — 28.000 MT\n• 16GB RAM | 512GB ROM — 29.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-note-14-pro-plus.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi Note 11 Pro",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "13.500 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 3 meses.\n\nVersão: Note 11 Pro 5G · 12GB RAM | 256GB ROM — 13.500 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-note-11-pro.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi Note 15 (Pro+, Pro e normal)",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 18.000 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• Note 15 · 6GB RAM | 128GB ROM — 18.000 MT\n• Note 15 · 8GB RAM | 256GB ROM — 20.000 MT\n• Note 15 Pro · 8GB RAM | 256GB ROM — 27.000 MT\n• Note 15 Pro+ 5G Global · 8GB RAM | 256GB ROM — 31.500 MT\n• Note 15 Pro+ 5G · 8GB RAM | 256GB ROM — 32.000 MT\n• Note 15 Pro+ 5G Índia · 12GB RAM | 256GB ROM — 33.000 MT\n• Note 15 Pro+ 5G · 12GB RAM | 256GB ROM — 33.500 MT\n• Note 15 Pro+ 5G · 12GB RAM | 512GB ROM — 37.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-note-15.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi A5",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 9.800 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 4GB RAM | 64GB ROM — 9.800 MT\n• 4GB RAM | 128GB ROM — 10.600 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-a5.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi A7",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "9.700 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersão: 3GB RAM | 64GB ROM — 9.700 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-a7.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi A7 Pro",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 10.800 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 4GB RAM | 64GB ROM — 10.800 MT\n• 4GB RAM | 128GB ROM — 11.800 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-a7-pro.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi 15",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 14.500 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• Redmi 15 4G · 6GB RAM | 128GB ROM — 14.500 MT\n• Redmi 15 · 8GB RAM | 256GB ROM — 16.300 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-15.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
   },
   {
     nome: "Redmi 15C",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 11.800 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 4GB RAM | 128GB ROM — 11.800 MT\n• 8GB RAM | 256GB ROM — 13.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/redmi-15c.webp",
     categoria: "telemoveis",
     marca: "Xiaomi"
@@ -1583,8 +1584,8 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy A06",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 9.800 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 4GB RAM | 64GB ROM — 9.800 MT\n• 4GB RAM | 128GB ROM — 10.500 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a06.webp",
     categoria: "telemoveis",
     marca: "Samsung",
@@ -1600,8 +1601,8 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy A17 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 14.400 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 4GB RAM | 128GB ROM — 14.400 MT\n• 8GB RAM | 256GB ROM — 20.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a17-5g.webp",
     categoria: "telemoveis",
     marca: "Samsung",
@@ -1609,8 +1610,8 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy A20s",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "8.800 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersão: 8GB RAM | 128GB ROM — 8.800 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a20s.webp",
     categoria: "telemoveis",
     marca: "Samsung"
@@ -1625,8 +1626,8 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy A26 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 18.500 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 6GB RAM | 128GB ROM — 18.500 MT\n• 8GB RAM | 256GB ROM — 22.700 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a26-5g.webp",
     categoria: "telemoveis",
     marca: "Samsung",
@@ -1642,16 +1643,16 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy A36 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 21.400 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 6GB RAM | 128GB ROM — 21.400 MT\n• 8GB RAM | 128GB ROM — 23.000 MT\n• 8GB RAM | 256GB ROM — 24.800 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a36-5g.webp",
     categoria: "telemoveis",
     marca: "Samsung"
   },
   {
     nome: "Samsung Galaxy A56 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 26.000 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 8GB RAM | 128GB ROM — 26.000 MT\n• 8GB RAM | 256GB ROM — 29.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a56-5g.webp",
     categoria: "telemoveis",
     marca: "Samsung",
@@ -1659,8 +1660,8 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy A57 5G",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 29.000 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 6GB RAM | 128GB ROM — 29.000 MT\n• 8GB RAM | 256GB ROM — 32.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/galaxy-a57-5g.webp",
     categoria: "telemoveis",
     marca: "Samsung",
@@ -1742,8 +1743,8 @@ const produtosTech = [
   },
   {
     nome: "iPhone 11 (várias cores)",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 16.500 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersões e preços:\n• 64GB — 16.500 MT\n• 128GB — 18.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-11-cores.webp",
     categoria: "telemoveis",
     marca: "Apple",
@@ -1751,24 +1752,24 @@ const produtosTech = [
   },
   {
     nome: "iPhone XR (várias cores)",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 14.000 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersões e preços:\n• 64GB — 14.000 MT\n• 128GB — 15.500 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-xr-cores.webp",
     categoria: "telemoveis",
     marca: "Apple"
   },
   {
     nome: "iPhone 12 (várias cores)",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 19.000 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersões e preços:\n• 64GB — 19.000 MT\n• 128GB — 20.500 MT\n• 256GB — 21.500 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-12-cores.webp",
     categoria: "telemoveis",
     marca: "Apple"
   },
   {
     nome: "iPhone 12 Pro",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "26.500 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersão: 256GB — 26.500 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-12-pro.webp",
     categoria: "telemoveis",
     marca: "Apple",
@@ -1776,8 +1777,8 @@ const produtosTech = [
   },
   {
     nome: "iPhone 13 (várias cores)",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 25.500 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersões e preços:\n• 128GB — 25.500 MT\n• 256GB — 27.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-13-cores.webp",
     categoria: "telemoveis",
     marca: "Apple",
@@ -1785,8 +1786,8 @@ const produtosTech = [
   },
   {
     nome: "iPhone 13 Pro",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 34.500 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersões e preços:\n• 128GB — 34.500 MT\n• 256GB — 36.000 MT\n• 512GB — 36.500 MT\n• 1TB — 37.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-13-pro.webp",
     categoria: "telemoveis",
     marca: "Apple",
@@ -1794,16 +1795,16 @@ const produtosTech = [
   },
   {
     nome: "iPhone 14",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "29.000 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersão: 128GB — 29.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-14.webp",
     categoria: "telemoveis",
     marca: "Apple"
   },
   {
     nome: "iPhone 14 Pro",
-    preco: "",
-    descricao: "Telemóvel novo, na caixa original. Contacte-nos para saber o preço e as cores em stock.",
+    preco: "A partir de 42.200 MT",
+    descricao: "iPhone activado (reforb), testado e pronto a usar. Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.\n\nVersões e preços:\n• 128GB — 42.200 MT\n• 256GB — 43.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Telemoveis/iphone-14-pro.webp",
     categoria: "telemoveis",
     marca: "Apple",
@@ -1870,32 +1871,32 @@ const produtosTech = [
   },
   {
     nome: "Samsung Galaxy Z Fold 5",
-    preco: "",
-    descricao: "Telemóvel dobrável da Samsung: ecrã grande que se abre como um tablet e se fecha para caber no bolso. Caixa original.",
+    preco: "59.000 MT",
+    descricao: "Telemóvel dobrável da Samsung: ecrã grande que se abre como um tablet e se fecha para caber no bolso.\n\nVersão: 512GB — 59.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Samsung/galaxy-z-fold5.webp",
     categoria: "telemoveis",
     marca: "Samsung"
   },
   {
     nome: "Impressora Canon PIXMA G2410",
-    preco: "",
-    descricao: "Impressora multifuncional com depósito de tinta recarregável: imprime, copia e digitaliza com baixo custo por página.",
+    preco: "17.000 MT",
+    descricao: "Impressora multifuncional 3 em 1 (imprime, copia e digitaliza), colorida e Wi-Fi, com depósito de tinta integrado (MegaTank): alto rendimento e baixo custo por página.",
     imagem: "images/Tech/Impressoras/canon-pixma-g2410.webp",
     categoria: "impressoras",
     marca: "Canon"
   },
   {
     nome: "Impressora Epson EcoTank L3252",
-    preco: "",
-    descricao: "Impressora multifuncional Wi-Fi com sistema EcoTank de tinta recarregável. Imprime, copia e digitaliza.",
+    preco: "19.500 MT",
+    descricao: "Impressora multifuncional Wi-Fi com sistema EcoTank de tinta recarregável. Imprime, copia e digitaliza. Wi-Fi Direct e USB, resolução até 5760 x 1440 dpi e consumo de energia muito baixo. Custo de impressão por página muito baixo.",
     imagem: "images/Tech/Impressoras/epson-ecotank-l3252.webp",
     categoria: "impressoras",
     marca: "Epson"
   },
   {
     nome: "Impressora HP DeskJet",
-    preco: "",
-    descricao: "Impressora multifuncional compacta da HP: imprime, copia e digitaliza. Ideal para casa e pequeno escritório.",
+    preco: "7.000 MT",
+    descricao: "Impressora multifuncional compacta HP DeskJet 2320: imprime, copia e digitaliza, a cores. Para uso particular, em casa (máximo 2 a 3 utilizadores). Não recomendada para uso comercial, como papelaria, porque se danifica depressa.",
     imagem: "images/Tech/Impressoras/hp-deskjet.webp",
     categoria: "impressoras",
     marca: "HP"
@@ -1968,24 +1969,24 @@ const produtosTech = [
   // ---------- Anteriores ----------
   {
     nome: "iPhone 11 (64GB)",
-    preco: "18.500 MT",
-    descricao: "iPhone 11 com 64GB de armazenamento. Câmara dupla, ecrã Liquid Retina e ótima bateria.",
+    preco: "16.500 MT",
+    descricao: "iPhone 11 com 64GB de armazenamento. Câmara dupla, ecrã Liquid Retina e ótima bateria. Activado (reforb). Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.",
     imagem: "images/Tech/Apple/iphone11.jpg",
     categoria: "telemoveis",
     marca: "Apple"
   },
   {
     nome: "iPhone 12 (64GB)",
-    preco: "23.500 MT",
-    descricao: "iPhone 12 com 64GB, ecrã OLED, 5G e câmara dupla. Desempenho rápido e design moderno.",
+    preco: "19.000 MT",
+    descricao: "iPhone 12 com 64GB, ecrã OLED, 5G e câmara dupla. Desempenho rápido e design moderno. Activado (reforb). Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.",
     imagem: "images/Tech/Apple/iphone12.jpg",
     categoria: "telemoveis",
     marca: "Apple"
   },
   {
     nome: "iPhone 13 (128GB)",
-    preco: "28.800 MT",
-    descricao: "iPhone 13 com 128GB: bateria que dura o dia todo, câmara melhorada e ecrã OLED.",
+    preco: "25.500 MT",
+    descricao: "iPhone 13 com 128GB: bateria que dura o dia todo, câmara melhorada e ecrã OLED. Activado (reforb). Garantia: 21 dias. Não fazemos trocas por diferença nem devolução de valores.",
     imagem: "images/Tech/Apple/iphone13.jpg",
     categoria: "telemoveis",
     marca: "Apple"
@@ -1993,32 +1994,33 @@ const produtosTech = [
   {
     nome: "iPhone 17 (256GB)",
     preco: "89.000 MT",
-    descricao: "iPhone 17 com 256GB de armazenamento. A geração mais recente da Apple.",
+    descricao: "iPhone 17 com 256GB de armazenamento. A geração mais recente da Apple. Activado (reforb). Garantia: 3 meses. Não fazemos trocas por diferença nem devolução de valores.",
     imagem: "images/Tech/Apple/iphone17.jpg",
     categoria: "telemoveis",
     marca: "Apple"
   },
   {
     nome: "Samsung Galaxy A07",
-    preco: "8.800 MT",
-    descricao: "Samsung Galaxy A07: telemóvel acessível para o dia a dia, ecrã grande e boa bateria.",
+    preco: "A partir de 10.000 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 4GB RAM | 64GB ROM — 10.000 MT\n• 4GB RAM | 128GB ROM — 10.800 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Samsung/samsung-17.jpg",
     categoria: "telemoveis",
     marca: "Samsung"
   },
   {
     nome: "Samsung Galaxy A37 5G",
-    preco: "24.500 MT",
-    descricao: "Samsung Galaxy A37 5G: ligação 5G, ecrã vibrante e câmara versátil para o dia a dia.",
+    preco: "A partir de 23.500 MT",
+    descricao: "Telemóvel novo, na caixa original. Garantia: 1 ano.\n\nVersões e preços:\n• 6GB RAM | 128GB ROM — 23.500 MT\n• 8GB RAM | 128GB ROM — 25.500 MT\n• 8GB RAM | 256GB ROM — 27.000 MT\n\nContacte-nos para confirmar as cores em stock.",
     imagem: "images/Tech/Samsung/samsung-a53.jpg",
     categoria: "telemoveis",
     marca: "Samsung"
   },
   {
     nome: "PlayStation 4 Slim 500GB",
-    preco: "17.500 MT",
+    preco: "19.500 MT",
     descricao: "Consola PlayStation 4 Slim com 500GB. Milhares de jogos disponíveis para toda a família.",
     imagem: "images/Tech/Consolas/ps4.jpg",
+    selo: "Promoção",
     categoria: "consolas",
     marca: "Sony"
   },
