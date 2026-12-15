@@ -1132,6 +1132,43 @@ const produtosFashion = [
     categoria: "camisetas",
     genero: "unissexo",
     marca: "Outras marcas"
+  },
+  {
+    nome: "Camisa Social Manga Comprida (várias cores)",
+    preco: "1.220 MT",
+    descricao: "Camisa social de manga comprida com colarinho clássico, embalada individualmente. Escolha entre 26 cores: dos tons clássicos (branco, azul, preto e cinzento) aos mais vivos (vermelho, verde, coral e amarelo).",
+    imagem: "images/Fashion/Camisas/camisa-social-branco.webp",
+    categoria: "camisas",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Branco", hex: "#f1f1ef", imagem: "images/Fashion/Camisas/camisa-social-branco.webp" },
+      { nome: "Azul claro", hex: "#8fb3e6", imagem: "images/Fashion/Camisas/camisa-social-azul-claro.webp" },
+      { nome: "Azul médio", hex: "#6b9be0", imagem: "images/Fashion/Camisas/camisa-social-azul-medio.webp" },
+      { nome: "Azul royal", hex: "#1f3a9e", imagem: "images/Fashion/Camisas/camisa-social-azul-royal.webp" },
+      { nome: "Azul marinho", hex: "#1d2547", imagem: "images/Fashion/Camisas/camisa-social-azul-marinho.webp" },
+      { nome: "Preto", hex: "#1c1c1c", imagem: "images/Fashion/Camisas/camisa-social-preto.webp" },
+      { nome: "Cinzento claro", hex: "#b5b7ba", imagem: "images/Fashion/Camisas/camisa-social-cinzento-claro.webp" },
+      { nome: "Cinzento", hex: "#8f9094", imagem: "images/Fashion/Camisas/camisa-social-cinzento.webp" },
+      { nome: "Bege", hex: "#c9b79a", imagem: "images/Fashion/Camisas/camisa-social-bege.webp" },
+      { nome: "Caramelo", hex: "#8a5a2c", imagem: "images/Fashion/Camisas/camisa-social-caramelo.webp" },
+      { nome: "Castanho avermelhado", hex: "#6f3f3d", imagem: "images/Fashion/Camisas/camisa-social-castanho-avermelhado.webp" },
+      { nome: "Bordô", hex: "#791225", imagem: "images/Fashion/Camisas/camisa-social-bordo.webp" },
+      { nome: "Vermelho", hex: "#c30e27", imagem: "images/Fashion/Camisas/camisa-social-vermelho.webp" },
+      { nome: "Rosa", hex: "#e58f8e", imagem: "images/Fashion/Camisas/camisa-social-rosa.webp" },
+      { nome: "Coral", hex: "#d9937a", imagem: "images/Fashion/Camisas/camisa-social-coral.webp" },
+      { nome: "Amarelo claro", hex: "#efe4a6", imagem: "images/Fashion/Camisas/camisa-social-amarelo-claro.webp" },
+      { nome: "Verde menta", hex: "#a8dcb8", imagem: "images/Fashion/Camisas/camisa-social-verde-menta.webp" },
+      { nome: "Verde claro", hex: "#6fb083", imagem: "images/Fashion/Camisas/camisa-social-verde-claro.webp" },
+      { nome: "Verde esmeralda", hex: "#2f9c86", imagem: "images/Fashion/Camisas/camisa-social-verde-esmeralda.webp" },
+      { nome: "Verde escuro", hex: "#234d3e", imagem: "images/Fashion/Camisas/camisa-social-verde-escuro.webp" },
+      { nome: "Verde água", hex: "#6fc9bd", imagem: "images/Fashion/Camisas/camisa-social-verde-agua.webp" },
+      { nome: "Azul gelo", hex: "#a9d8e6", imagem: "images/Fashion/Camisas/camisa-social-azul-gelo.webp" },
+      { nome: "Azul piscina", hex: "#62c3e8", imagem: "images/Fashion/Camisas/camisa-social-azul-piscina.webp" },
+      { nome: "Azul vivo", hex: "#2f86c8", imagem: "images/Fashion/Camisas/camisa-social-azul-vivo.webp" },
+      { nome: "Azul petróleo", hex: "#2d5d7c", imagem: "images/Fashion/Camisas/camisa-social-azul-petroleo.webp" },
+      { nome: "Azul aço", hex: "#5c6f8c", imagem: "images/Fashion/Camisas/camisa-social-azul-aco.webp" }
+    ]
   }
   // >>> NOVOS PRODUTOS INTER FASHION: acrescente aqui (vírgula no bloco de cima!)
 ];
