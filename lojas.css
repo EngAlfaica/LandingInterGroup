@@ -174,3 +174,88 @@
   .barra-loja .filtros-linha { flex-direction: row; align-items: center; }
   .barra-loja .marca-select { width: auto; max-width: 118px; padding: 7px 10px; font-size: 0.8rem; }
 }
+
+/* =========================================================
+   NOVO — Grelha de produtos: 2 colunas (telemóvel), 4 (tablet), 6 (portátil)
+   + cartões compactos para caberem nestas colunas
+   ========================================================= */
+.loja-pagina .fgrid,
+.loja-pagina .tgrid {
+  grid-template-columns: repeat(2, 1fr);   /* telemóvel: 2 colunas */
+  gap: 10px;
+  max-width: 1400px;
+}
+@media (min-width: 640px) {                /* tablet: 4 colunas */
+  .loja-pagina .fgrid, .loja-pagina .tgrid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+}
+@media (min-width: 1100px) {               /* portátil: 6 colunas */
+  .loja-pagina .fgrid, .loja-pagina .tgrid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+}
+
+.loja-pagina .fcard,
+.loja-pagina .tcard {
+  padding: 8px 8px 12px;
+  gap: 6px;
+  border-radius: 14px;
+}
+.loja-pagina .fcard .art { aspect-ratio: 4 / 5; }
+.loja-pagina .tcard .art { aspect-ratio: 1 / 1; }
+.loja-pagina .fcard h3,
+.loja-pagina .tcard h3 {
+  font-size: 0.84rem;
+  line-height: 1.25;
+  padding: 0 2px;
+  min-height: 2.5em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.loja-pagina .fcard .price,
+.loja-pagina .tcard .price { font-size: 0.95rem; padding: 0 2px; }
+.loja-pagina .fcard .price.sem-preco,
+.loja-pagina .tcard .price.sem-preco { font-size: 0.8rem; }
+.loja-pagina .fcard .desc,
+.loja-pagina .tcard .desc { font-size: 0.74rem; line-height: 1.35; padding: 0 2px; }
+@media (max-width: 639px) {
+  /* no telemóvel a descrição fica só na "visão aumentada" (toque na foto) */
+  .loja-pagina .fcard .desc, .loja-pagina .tcard .desc { display: none; }
+}
+.loja-pagina .fcard .wa-mini,
+.loja-pagina .tcard .wa-mini { font-size: 0.72rem; padding: 0 2px; margin-top: auto; }
+.loja-pagina .fcard .add-carrinho,
+.loja-pagina .tcard .add-carrinho { font-size: 0.72rem; padding: 7px 4px; margin: 0; }
+.loja-pagina .cores { padding: 0 2px; gap: 4px; }
+.loja-pagina .cor-rotulo { font-size: 0.7rem; }
+.loja-pagina .cor-lista { gap: 10px; padding: 2px 2px 4px; }
+.loja-pagina .cor-bolinha { width: 20px; height: 20px; }
+
+/* =========================================================
+   NOVO — Género (Homem / Mulher) — só na Inter Fashion
+   ========================================================= */
+.barra-loja { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
+.barra-loja > * { max-width: 1400px; }
+.barra-loja .pesquisa-caixa { order: 1; flex: 1 1 260px; margin: 0 0 10px; }
+.barra-loja .generos { order: 2; margin: 0 0 10px; }
+.barra-loja .filtros-linha { order: 3; flex: 0 0 100%; }
+.barra-loja .barra-estado { order: 4; flex: 0 0 100%; }
+.barra-loja { justify-content: center; }
+.barra-loja .filtros-linha, .barra-loja .barra-estado { max-width: 1400px; }
+
+.generos { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(128,128,128,0.16); }
+.genero-btn {
+  font: 700 0.84rem 'Public Sans', sans-serif;
+  padding: 8px 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+.genero-btn.active { background: var(--brand-red-tech, #FF3131); color: #fff; }
+#fashion .genero-btn { color: var(--fashion-ink); }
+#fashion .genero-btn.active { color: #fff; }
+@media (max-width: 560px) {
+  .genero-btn { padding: 8px 12px; font-size: 0.8rem; }
+}
+
+/* NOVO — corrige: sem isto a fila de filtros alargava a barra no telemóvel */
+.barra-loja .filtros-linha,
+.barra-loja .barra-estado,
+.barra-loja .pesquisa-caixa { min-width: 0; }
+.barra-loja .filtros-linha { width: 100%; }
+#tech .barra-loja .filtros-linha .filtros { margin: 0; }

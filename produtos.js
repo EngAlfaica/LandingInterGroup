@@ -5,8 +5,10 @@
 // "categoria" é usada pelos filtros de tipo (escreva EXACTAMENTE assim, sem acentos):
 //   Fashion → tenis | chinelos | calcado | camisetas | camisas | calcas | calcoes | vestidos | saias
 //             | casacos | bolsas | malas | relogios | perfumes | acessorios
-//   Tech    → telemoveis | computadores | consolas | jogos | televisao | electrodomesticos
-//             | smartwatch | audio | acessorios
+//   Tech    → telemoveis | computadores | impressoras | consolas | jogos | televisao | smartwatch | audio
+//             | fogoes (fogões e micro-ondas) | electrodomesticos (pequenos) | capas (capas e películas)
+//             | carregadores | acessorios (outros)
+// "genero" (só Fashion): homem | mulher | unissexo.  "unissexo" aparece nas duas abas (Homem e Mulher).
 //   Os filtros SEM produtos ficam escondidos automaticamente.
 // "marca" é usada pelo filtro de marca (dropdown)
 // "fotos360" (OPCIONAL) activa a vista 360°. Exemplo — acrescente ao produto, depois de "marca":
@@ -39,6 +41,7 @@
 //     descricao: "Escreva aqui a descrição.",
 //     imagem: "images/Fashion/Marca/modelo.webp",
 //     categoria: "tenis",
+//     genero: "unissexo",            // só Fashion: homem | mulher | unissexo
 //     marca: "Marca"
 //   },
 // 3) Guarde o ficheiro: o site actualiza sozinho (cartões, filtros, marcas, pesquisa e SEO).
@@ -51,6 +54,7 @@ const produtosFashion = [
     descricao: "Calções de banho em tecido leve de secagem rápida, com estampa grande na perna, cordão ajustável, bolsos e rede interior. Disponíveis em verde, azul, azul marinho, branco, vermelho e preto.",
     imagem: "images/Fashion/Calcoes/banho-estampa.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/banho-estampa-2.webp"]
   },
@@ -60,6 +64,7 @@ const produtosFashion = [
     descricao: "Calções de banho lisos com pequeno logo bordado, cordão ajustável, bolsos e rede interior. Muitas cores: azul, preto, rosa, vermelho, bege, azul claro, laranja e turquesa.",
     imagem: "images/Fashion/Calcoes/banho-liso.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/banho-liso-2.webp", "images/Fashion/Calcoes/banho-liso-3.webp"]
   },
@@ -69,6 +74,7 @@ const produtosFashion = [
     descricao: "Calções de banho com estampa por todo o tecido, cordão ajustável, bolsos e rede interior. Rosa, azul marinho, verde, branco, vermelho e preto.",
     imagem: "images/Fashion/Calcoes/banho-estampa-total.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/banho-estampa-total-2.webp"]
   },
@@ -78,6 +84,7 @@ const produtosFashion = [
     descricao: "Calças largas femininas de cintura alta com elástico e cordão, em tecido leve e fluido. Confortáveis para o calor e fáceis de combinar. Disponíveis em 6 cores.",
     imagem: "images/Fashion/Mulheres/calcas-largas-14-p1.webp",
     categoria: "calcas",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/calcas-largas-cores.webp"],
     cores: [
@@ -95,6 +102,7 @@ const produtosFashion = [
     descricao: "Calções de algodão macio com cordão na cintura, simples e confortáveis. Disponíveis em tamanhos M a 3XL e em muitas cores. Veja as fotos e escolha.",
     imagem: "images/Fashion/Calcoes/algodao-basicos.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/algodao-basicos-2.webp", "images/Fashion/Calcoes/algodao-basicos-3.webp", "images/Fashion/Calcoes/algodao-basicos-4.webp", "images/Fashion/Calcoes/algodao-basicos-5.webp", "images/Fashion/Calcoes/algodao-basicos-6.webp"]
   },
@@ -104,6 +112,7 @@ const produtosFashion = [
     descricao: "Calções de algodão com pequenos desenhos de estrelas, cordão na cintura e corte solto. Várias cores.",
     imagem: "images/Fashion/Calcoes/estrelas.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
@@ -112,6 +121,7 @@ const produtosFashion = [
     descricao: "Calções de algodão com três riscas pequenas na perna e cordão na cintura. Azul, cinzento e preto.",
     imagem: "images/Fashion/Calcoes/riscas.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/riscas-2.webp"]
   },
@@ -121,6 +131,7 @@ const produtosFashion = [
     descricao: "Calções com estampa gráfica na perna, cordão e corte confortável. Preto, azul, cinzento e verde-lima.",
     imagem: "images/Fashion/Calcoes/estampa.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/estampa-2.webp"]
   },
@@ -130,6 +141,7 @@ const produtosFashion = [
     descricao: "Calções lisos de algodão grosso, com cordão e bolsos. Branco, preto, rosa, azul e cinzento escuro.",
     imagem: "images/Fashion/Calcoes/lisos.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Calcoes/lisos-2.webp", "images/Fashion/Calcoes/lisos-3.webp"]
   },
@@ -139,6 +151,7 @@ const produtosFashion = [
     descricao: "Calções de algodão com desenho em relevo, em bege e preto. Cordão na cintura.",
     imagem: "images/Fashion/Calcoes/relevo.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
@@ -147,6 +160,7 @@ const produtosFashion = [
     descricao: "T-shirt de malha fina e macia, de gola redonda e manga curta. Caimento elegante, para usar sozinha ou por baixo de um casaco. Disponível em 7 cores.",
     imagem: "images/Fashion/Camisetas/malha-fina-cinza.webp",
     categoria: "camisetas",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Cinza lilás", hex: "#b9b6c9", imagem: "images/Fashion/Camisetas/malha-fina-cinza.webp" },
@@ -164,6 +178,7 @@ const produtosFashion = [
     descricao: "Polo de malha com textura às riscas e gola com botões. Leve e elegante. Várias cores.",
     imagem: "images/Fashion/Camisetas/polo-textura.webp",
     categoria: "camisetas",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Camisetas/polo-textura-2.webp"]
   },
@@ -173,6 +188,7 @@ const produtosFashion = [
     descricao: "Polo de malha fina com gola e mangas em tom contrastante. Visual clássico e moderno. Várias cores.",
     imagem: "images/Fashion/Camisetas/polo-gola.webp",
     categoria: "camisetas",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Camisetas/polo-gola-2.webp"]
   },
@@ -182,6 +198,7 @@ const produtosFashion = [
     descricao: "Polo de malha com fecho na gola e riscas horizontais. Branco, preto e verde.",
     imagem: "images/Fashion/Camisetas/polo-fecho.webp",
     categoria: "camisetas",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
@@ -190,6 +207,7 @@ const produtosFashion = [
     descricao: "Polo de malha branca com gola bege e acabamento texturado. Simples e elegante.",
     imagem: "images/Fashion/Camisetas/polo-branco-gola-bege.webp",
     categoria: "camisetas",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
@@ -198,6 +216,7 @@ const produtosFashion = [
     descricao: "T-shirt de malha com riscas verticais. Preto, creme, cinzento claro e outras cores.",
     imagem: "images/Fashion/Camisetas/malha-riscas.webp",
     categoria: "camisetas",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Camisetas/malha-riscas-2.webp"]
   },
@@ -207,6 +226,7 @@ const produtosFashion = [
     descricao: "Camisa de linho de manga comprida, fresca e elegante, com caimento solto. Perfeita para o calor sem perder o estilo. Disponível em várias cores.",
     imagem: "images/Fashion/Linho/camisa-manga-comprida-branco.webp",
     categoria: "camisas",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Linho/camisa-manga-comprida-branco-2.webp", "images/Fashion/Linho/camisa-manga-comprida-creme-2.webp", "images/Fashion/Linho/camisa-manga-comprida-creme-3.webp"],
     cores: [
@@ -224,6 +244,7 @@ const produtosFashion = [
     descricao: "Camisa de linho de manga comprida com riscas azuis e brancas. Leve e fresca.",
     imagem: "images/Fashion/Linho/camisa-riscas.webp",
     categoria: "camisas",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
@@ -232,6 +253,7 @@ const produtosFashion = [
     descricao: "Calças de linho de corte direito, frescas e elegantes. Disponíveis em várias cores: bege, castanho, azul marinho, laranja e verde.",
     imagem: "images/Fashion/Linho/calcas-linho.webp",
     categoria: "calcas",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Linho/calcas-linho-2.webp"]
   },
@@ -241,6 +263,7 @@ const produtosFashion = [
     descricao: "Conjunto de duas peças em linho: camisa de manga curta e calça de corte direito. Elegante e fresco. Disponível em 5 cores.",
     imagem: "images/Fashion/Linho/conjunto-curta-calca-bege.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Bege", hex: "#d7c7a5", imagem: "images/Fashion/Linho/conjunto-curta-calca-bege.webp" },
@@ -256,6 +279,7 @@ const produtosFashion = [
     descricao: "Conjunto de duas peças em linho: camisa de manga comprida e calça. Visual elegante para o dia a dia ou para sair. Disponível em 5 cores.",
     imagem: "images/Fashion/Linho/conjunto-comprida-calca-branco.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-comprida-calca-branco.webp" },
@@ -271,6 +295,7 @@ const produtosFashion = [
     descricao: "Conjunto de verão em linho: camisa de manga curta com bermuda de cordão. Fresco e confortável. Disponível em 5 cores.",
     imagem: "images/Fashion/Linho/conjunto-bermuda-branco.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-bermuda-branco.webp" },
@@ -286,6 +311,7 @@ const produtosFashion = [
     descricao: "Conjunto de verão em linho: camisa de manga curta e bermuda de cordão, em cores suaves. Fresco e confortável. Disponível em 4 cores.",
     imagem: "images/Fashion/Linho/conjunto-bermuda-b-branco.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/conjunto-bermuda-b-branco.webp" },
@@ -300,6 +326,7 @@ const produtosFashion = [
     descricao: "Calças de linho com cintura de cordão e corte direito. Leves e confortáveis para o calor. Disponível em 4 cores.",
     imagem: "images/Fashion/Linho/calcas-cordao-marinho.webp",
     categoria: "calcas",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Azul marinho", hex: "#1b2a52", imagem: "images/Fashion/Linho/calcas-cordao-marinho.webp" },
@@ -314,6 +341,7 @@ const produtosFashion = [
     descricao: "Camisas de linho de manga comprida combinadas com calças em tons diferentes. Veja as fotos e escolha a sua combinação.",
     imagem: "images/Fashion/Linho/combinados.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Linho/combinados-2.webp", "images/Fashion/Linho/combinados-3.webp", "images/Fashion/Linho/combinados-4.webp"]
   },
@@ -323,6 +351,7 @@ const produtosFashion = [
     descricao: "Conjuntos de camisa de manga curta e calça em linho, com bolsos. Bege e azul acinzentado.",
     imagem: "images/Fashion/Linho/casuais.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Linho/casuais-2.webp"]
   },
@@ -332,6 +361,7 @@ const produtosFashion = [
     descricao: "Conjunto de colete, camisa e calça em tons de castanho. Um visual sofisticado.",
     imagem: "images/Fashion/Linho/colete-calca.webp",
     categoria: "casacos",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Linho/colete-calca-2.webp", "images/Fashion/Linho/colete-calca-3.webp"]
   },
@@ -341,6 +371,7 @@ const produtosFashion = [
     descricao: "Blazer de linho leve, de corte clássico. Perfeito para ocasiões formais e para dar um toque elegante ao dia a dia. Disponível em 3 cores.",
     imagem: "images/Fashion/Linho/blazer-branco.webp",
     categoria: "casacos",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Linho/blazer-branco.webp" },
@@ -354,6 +385,7 @@ const produtosFashion = [
     descricao: "Mochila camuflada com estampa de tubarão, bolsos com fecho e alças acolchoadas. Ideal para escola, trabalho e passeio. 3 cores.",
     imagem: "images/Fashion/Mochilas/tubarao-cinzento.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Cinzento", hex: "#8a8d91", imagem: "images/Fashion/Mochilas/tubarao-cinzento.webp" },
@@ -367,6 +399,7 @@ const produtosFashion = [
     descricao: "Mochila camuflada com compartimento principal de fecho e alças ajustáveis. Disponível em azul e rosa.",
     imagem: "images/Fashion/Mochilas/camuflada-fecho-azul.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Azul", hex: "#1e6fd0", imagem: "images/Fashion/Mochilas/camuflada-fecho-azul.webp" },
@@ -379,6 +412,7 @@ const produtosFashion = [
     descricao: "Mochila camuflada de abas com fivelas e correias, de estilo urbano. Disponível em 4 cores.",
     imagem: "images/Fashion/Mochilas/camuflada-abas-amarelo.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Amarelo", hex: "#d9b84a", imagem: "images/Fashion/Mochilas/camuflada-abas-amarelo.webp" },
@@ -393,6 +427,7 @@ const produtosFashion = [
     descricao: "Mochila preta em pele sintética com padrão gravado e bolso frontal com fecho. Elegante e espaçosa.",
     imagem: "images/Fashion/Mochilas/preta-gravado.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -401,6 +436,7 @@ const produtosFashion = [
     descricao: "Mochila em pele sintética com padrão xadrez em tons de cinzento e preto, com fecho frontal.",
     imagem: "images/Fashion/Mochilas/xadrez-cinzento.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -409,6 +445,7 @@ const produtosFashion = [
     descricao: "Mochila preta de abas, com fecho magnético e acabamento elegante. Disponível em dois modelos.",
     imagem: "images/Fashion/Mochilas/abas-preta.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mochilas/abas-preta-2.webp"]
   },
@@ -418,6 +455,7 @@ const produtosFashion = [
     descricao: "Mochila preta com rebites vermelhos por toda a frente. Um visual ousado.",
     imagem: "images/Fashion/Mochilas/rebites.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -426,6 +464,7 @@ const produtosFashion = [
     descricao: "Mochila acolchoada com letras estampadas e bolso frontal. Disponível em preto e vermelho.",
     imagem: "images/Fashion/Mochilas/acolchoada-preto.webp",
     categoria: "malas",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Mochilas/acolchoada-preto.webp" },
@@ -438,6 +477,7 @@ const produtosFashion = [
     descricao: "Perfume feminino árabe, em frasco vermelho. Fragrância marcante e duradoura.",
     imagem: "images/Fashion/Perfumes/pendora-femme-noir.webp",
     categoria: "perfumes",
+    genero: "mulher",
     marca: "Árabes"
   },
   {
@@ -446,6 +486,7 @@ const produtosFashion = [
     descricao: "Trio de fragrâncias da linha Atlas, em frascos transparentes com tampas coloridas. Frescos e elegantes.",
     imagem: "images/Fashion/Perfumes/atlas.webp",
     categoria: "perfumes",
+    genero: "unissexo",
     marca: "Árabes",
     fotos: ["images/Fashion/Perfumes/atlas-2.webp", "images/Fashion/Perfumes/atlas-3.webp"]
   },
@@ -455,6 +496,7 @@ const produtosFashion = [
     descricao: "Colecção de perfumes árabes em frascos coloridos e divertidos, com fragrâncias doces e frutadas. Pergunte-nos qual está disponível.",
     imagem: "images/Fashion/Perfumes/coloridos.webp",
     categoria: "perfumes",
+    genero: "unissexo",
     marca: "Árabes",
     fotos: ["images/Fashion/Perfumes/coloridos-2.webp", "images/Fashion/Perfumes/coloridos-3.webp", "images/Fashion/Perfumes/coloridos-4.webp", "images/Fashion/Perfumes/coloridos-5.webp"]
   },
@@ -464,6 +506,7 @@ const produtosFashion = [
     descricao: "Perfumes masculinos em frascos escuros com tampa colorida, com fragrâncias intensas e modernas.",
     imagem: "images/Fashion/Perfumes/invicto.webp",
     categoria: "perfumes",
+    genero: "homem",
     marca: "Árabes"
   },
   {
@@ -472,6 +515,7 @@ const produtosFashion = [
     descricao: "Perfumes árabes de estilo oriental, em frascos elegantes. Notas ricas e duradouras.",
     imagem: "images/Fashion/Perfumes/ajwaa.webp",
     categoria: "perfumes",
+    genero: "unissexo",
     marca: "Árabes",
     fotos: ["images/Fashion/Perfumes/ajwaa-2.webp"]
   },
@@ -481,6 +525,7 @@ const produtosFashion = [
     descricao: "Perfumes árabes em frascos dourados e coloridos, com ótima fixação.",
     imagem: "images/Fashion/Perfumes/proud.webp",
     categoria: "perfumes",
+    genero: "unissexo",
     marca: "Árabes"
   },
   {
@@ -489,6 +534,7 @@ const produtosFashion = [
     descricao: "Dois perfumes árabes de luxo, em frascos decorados em preto e branco com dourado.",
     imagem: "images/Fashion/Perfumes/qaaed.webp",
     categoria: "perfumes",
+    genero: "unissexo",
     marca: "Árabes"
   },
   {
@@ -497,6 +543,7 @@ const produtosFashion = [
     descricao: "Conjunto de duas peças em tecido macio e confortável: camiseta de manga curta e calça com cordão na cintura. Combina bem entre si ou separadas. Disponível em 12 cores.",
     imagem: "images/Fashion/Conjuntos/conjunto-camiseta-calca-branco.webp",
     categoria: "casacos",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Conjuntos/conjunto-camiseta-calca-branco.webp" },
@@ -519,6 +566,7 @@ const produtosFashion = [
     descricao: "Conjunto de verão: regata larga sem mangas e calções com cordão ajustável. Leve, fresco e confortável para o dia a dia. Disponível em 10 cores.",
     imagem: "images/Fashion/Conjuntos/conjunto-regata-calcoes-amarelo.webp",
     categoria: "casacos",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Amarelo", hex: "#f2e24a", imagem: "images/Fashion/Conjuntos/conjunto-regata-calcoes-amarelo.webp" },
@@ -539,6 +587,7 @@ const produtosFashion = [
     descricao: "Conjunto casual de duas peças: t-shirt de manga curta e calções com cordão. Tecido confortável, ideal para lazer e passeio. Disponível em 10 cores.",
     imagem: "images/Fashion/Conjuntos/conjunto-tshirt-calcoes-creme.webp",
     categoria: "casacos",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Creme", hex: "#efe6cf", imagem: "images/Fashion/Conjuntos/conjunto-tshirt-calcoes-creme.webp" },
@@ -559,6 +608,7 @@ const produtosFashion = [
     descricao: "Chinelos slide com cinta em camurça e palmilha acolchoada. Estilo elegante e confortável. Disponível em várias cores.",
     imagem: "images/Fashion/Chinelos/slide-camurca-rosa.webp",
     categoria: "chinelos",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Rosa", hex: "#d99aa0", imagem: "images/Fashion/Chinelos/slide-camurca-rosa.webp" },
@@ -573,6 +623,7 @@ const produtosFashion = [
     descricao: "Chinelos slide em camurça com detalhe bordado na lateral e sola branca. Acabamento cuidado e muito confortáveis.",
     imagem: "images/Fashion/Chinelos/slide-fita-preto.webp",
     categoria: "chinelos",
+    genero: "unissexo",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Chinelos/slide-fita-castanho2.webp"],
     cores: [
@@ -586,6 +637,7 @@ const produtosFashion = [
     descricao: "Chinelos slide em pele verde com palmilha laranja. Um modelo diferente, para quem gosta de se destacar.",
     imagem: "images/Fashion/Chinelos/slide-pele-verde.webp",
     categoria: "chinelos",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -594,6 +646,7 @@ const produtosFashion = [
     descricao: "Calções desportivos com cordão e bolso com fecho, em tecido macio. Perfeitos para treino ou para o dia a dia. Disponível em 5 cores.",
     imagem: "images/Fashion/Roupa/calcoes-nike-cinzento.webp",
     categoria: "calcoes",
+    genero: "homem",
     marca: "Nike",
     cores: [
       { nome: "Cinzento", hex: "#8a8d91", imagem: "images/Fashion/Roupa/calcoes-nike-cinzento.webp" },
@@ -609,6 +662,7 @@ const produtosFashion = [
     descricao: "Calças jogger com risca lateral branca e punhos nos tornozelos. Confortáveis para treinar e para usar no dia a dia.",
     imagem: "images/Fashion/Roupa/calca-riscas-preto.webp",
     categoria: "calcas",
+    genero: "unissexo",
     marca: "Nike",
     cores: [
       { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Roupa/calca-riscas-preto.webp" },
@@ -623,6 +677,7 @@ const produtosFashion = [
     descricao: "Calças de treino de corte direito, com fecho na barra para vestir com facilidade. Disponível em preto e azul marinho.",
     imagem: "images/Fashion/Roupa/calca-zip-preto.webp",
     categoria: "calcas",
+    genero: "unissexo",
     marca: "Nike",
     cores: [
       { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Roupa/calca-zip-preto.webp" },
@@ -635,6 +690,7 @@ const produtosFashion = [
     descricao: "Calças jogger pretas com cintura elástica e cordão, simples e versáteis.",
     imagem: "images/Fashion/Roupa/calca-jogger-preto.webp",
     categoria: "calcas",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -643,6 +699,7 @@ const produtosFashion = [
     descricao: "Calças largas e confortáveis, com cintura de cordão. Um visual descontraído e moderno.",
     imagem: "images/Fashion/Roupa/calca-larga-preto.webp",
     categoria: "calcas",
+    genero: "unissexo",
     marca: "Outras marcas",
     cores: [
       { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Roupa/calca-larga-preto.webp" },
@@ -655,6 +712,7 @@ const produtosFashion = [
     descricao: "Icónico modelo de cano baixo da linha Jordan, com solado robusto e design intemporal. Combina com tudo. Disponível em várias cores.",
     imagem: "images/Fashion/Jordan/jordan1-low-preto-branco.webp",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike",
     cores: [
       { nome: "Preto e branco", hex: "#111111", imagem: "images/Fashion/Jordan/jordan1-low-preto-branco.webp" },
@@ -670,6 +728,7 @@ const produtosFashion = [
     descricao: "Sapatilhas Dunk de cano baixo: estilo de rua clássico, conforto e muita personalidade. Disponível em 4 cores.",
     imagem: "images/Fashion/Nike/dunk-low-preto.webp",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike",
     cores: [
       { nome: "Preto", hex: "#111111", imagem: "images/Fashion/Nike/dunk-low-preto.webp" },
@@ -684,6 +743,7 @@ const produtosFashion = [
     descricao: "Mocassins em camurça com sola de borracha branca, leves e muito confortáveis. Elegantes para ocasiões formais ou casuais. Várias cores.",
     imagem: "images/Fashion/LoroPiana/loro-piana-camurca-azul-claro.webp",
     categoria: "calcado",
+    genero: "homem",
     marca: "Loro Piana",
     cores: [
       { nome: "Azul claro", hex: "#7d9bc0", imagem: "images/Fashion/LoroPiana/loro-piana-camurca-azul-claro.webp" },
@@ -700,6 +760,7 @@ const produtosFashion = [
     descricao: "Mocassins em pele texturada com sola branca e forro em amarelo. Acabamento premium para um visual sofisticado.",
     imagem: "images/Fashion/LoroPiana/loro-piana-napa-castanho.webp",
     categoria: "calcado",
+    genero: "homem",
     marca: "Loro Piana",
     fotos: ["images/Fashion/LoroPiana/loro-piana-napa-castanho-lado.webp"],
     cores: [
@@ -714,6 +775,7 @@ const produtosFashion = [
     descricao: "Mocassins em camurça com palmilha amarela e sola clara. Vêm na caixa original Zegna. Um clássico do vestir bem.",
     imagem: "images/Fashion/Zegna/zegna-loafer-castanho.webp",
     categoria: "calcado",
+    genero: "homem",
     marca: "Zegna",
     fotos: ["images/Fashion/Zegna/zegna-loafer-castanho-2.webp", "images/Fashion/Zegna/zegna-loafer-verde-2.webp"],
     cores: [
@@ -730,6 +792,7 @@ const produtosFashion = [
     descricao: "Mocassins em camurça com sola branca e interior macio. Confortáveis e fáceis de combinar. Disponível em castanho, azul e bege.",
     imagem: "images/Fashion/Mocassins/mocassim-camurca-castanho.webp",
     categoria: "calcado",
+    genero: "homem",
     marca: "ALDO",
     fotos: ["images/Fashion/Mocassins/mocassim-camurca-grupo.webp"],
     cores: [
@@ -744,6 +807,7 @@ const produtosFashion = [
     descricao: "Sapatilhas de corrida com visual retro-futurista e amortecimento Gel para maior conforto. Várias cores.",
     imagem: "images/Fashion/Asics/asics-gel-rosa.webp",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "ASICS",
     cores: [
       { nome: "Rosa", hex: "#f4a6b0", imagem: "images/Fashion/Asics/asics-gel-rosa.webp" },
@@ -758,6 +822,7 @@ const produtosFashion = [
     descricao: "Sapatilhas em malha com sola robusta e detalhes de design de luxo. Vêm na caixa laranja. Várias cores.",
     imagem: "images/Fashion/LouisVuitton/lv-sapatilha-castanho.webp",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Louis Vuitton",
     fotos: ["images/Fashion/LouisVuitton/lv-sapatilha-grupo.webp"],
     cores: [
@@ -773,6 +838,7 @@ const produtosFashion = [
     descricao: "Sapatilhas de cano baixo com visual skate, ideais para o dia a dia. Disponível em 4 cores.",
     imagem: "images/Fashion/NewBalance/new-balance-castanho.webp",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "New Balance",
     cores: [
       { nome: "Castanho", hex: "#6b4f3a", imagem: "images/Fashion/NewBalance/new-balance-castanho.webp" },
@@ -787,6 +853,7 @@ const produtosFashion = [
     descricao: "Sapatilhas desportivas de luxo com painéis em tom brilhante, linha vermelha Prada e sola branca. Vêm com saco e caixa Prada. Em 8 cores.",
     imagem: "images/Fashion/Prada/prada-branco.webp",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Prada",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Prada/prada-branco.webp" },
@@ -805,6 +872,7 @@ const produtosFashion = [
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-1-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/macacao-1-2.webp"]
   },
@@ -814,6 +882,7 @@ const produtosFashion = [
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-2-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/macacao-2-2.webp", "images/Fashion/Mulheres/macacao-2-3.webp"]
   },
@@ -823,6 +892,7 @@ const produtosFashion = [
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-3-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/macacao-3-2.webp", "images/Fashion/Mulheres/macacao-3-3.webp"]
   },
@@ -832,6 +902,7 @@ const produtosFashion = [
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-4-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/macacao-4-2.webp", "images/Fashion/Mulheres/macacao-4-3.webp"]
   },
@@ -841,6 +912,7 @@ const produtosFashion = [
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-5-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/macacao-5-2.webp", "images/Fashion/Mulheres/macacao-5-3.webp"]
   },
@@ -850,6 +922,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-1-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-1-2.webp", "images/Fashion/Mulheres/vestido-1-3.webp"]
   },
@@ -859,6 +932,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-2-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-2-2.webp", "images/Fashion/Mulheres/vestido-2-3.webp"]
   },
@@ -868,6 +942,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-3-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-3-2.webp", "images/Fashion/Mulheres/vestido-3-3.webp"]
   },
@@ -877,6 +952,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-4-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-4-2.webp", "images/Fashion/Mulheres/vestido-4-3.webp"]
   },
@@ -886,6 +962,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-5-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-5-2.webp", "images/Fashion/Mulheres/vestido-5-3.webp"]
   },
@@ -895,6 +972,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-6-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-6-2.webp", "images/Fashion/Mulheres/vestido-6-3.webp"]
   },
@@ -904,6 +982,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-7-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-7-2.webp", "images/Fashion/Mulheres/vestido-7-3.webp"]
   },
@@ -913,6 +992,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-8-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-8-2.webp", "images/Fashion/Mulheres/vestido-8-3.webp"]
   },
@@ -922,6 +1002,7 @@ const produtosFashion = [
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-9-1.webp",
     categoria: "vestidos",
+    genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Mulheres/vestido-9-2.webp", "images/Fashion/Mulheres/vestido-9-3.webp"]
   },
@@ -932,6 +1013,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Cinza.",
     imagem: "images/Fashion/Jordan/jordan1.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -940,6 +1022,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Verde Militar.",
     imagem: "images/Fashion/Jordan/jordan2.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -948,6 +1031,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Preto Camuflado.",
     imagem: "images/Fashion/Jordan/jordan3.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -956,6 +1040,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Verde Oliva.",
     imagem: "images/Fashion/Jordan/jordan4.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -964,6 +1049,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Preto/Amarelo.",
     imagem: "images/Fashion/Jordan/jordan5.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -972,6 +1058,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Bred.",
     imagem: "images/Fashion/Jordan/jordan6.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -980,6 +1067,7 @@ const produtosFashion = [
     descricao: "Air Jordan 1 Low: cano baixo clássico da linha Jordan, conforto e estilo para o dia a dia. Modelo: Azul Marinho.",
     imagem: "images/Fashion/Jordan/jordan-low.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "Nike"
   },
   {
@@ -988,6 +1076,7 @@ const produtosFashion = [
     descricao: "Sapatilhas leves e macias, com amortecimento CloudTec pensado para o conforto ao andar e correr.",
     imagem: "images/Fashion/On/cloud.jpg",
     categoria: "tenis",
+    genero: "unissexo",
     marca: "On"
   },
   {
@@ -996,6 +1085,7 @@ const produtosFashion = [
     descricao: "Chinelos ALDO confortáveis e elegantes, disponíveis em várias cores. Ideais para o dia a dia.",
     imagem: "images/Fashion/Aldo/chinelo-aldo.jpg",
     categoria: "chinelos",
+    genero: "unissexo",
     marca: "ALDO"
   },
   {
@@ -1004,6 +1094,7 @@ const produtosFashion = [
     descricao: "Chinelos de estilo clássico com correia larga, confortáveis e fáceis de combinar.",
     imagem: "images/Fashion/Outros/chinelo-hermes.jpg",
     categoria: "chinelos",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -1012,6 +1103,7 @@ const produtosFashion = [
     descricao: "Casaco em camurça cor camel, estilo ZARA. Quente, elegante e versátil para a estação fria.",
     imagem: "images/Fashion/Roupa/casaco-zara.jpg",
     categoria: "casacos",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -1020,6 +1112,7 @@ const produtosFashion = [
     descricao: "Conjunto de blusão e calça em tom terracota. Visual moderno e confortável, de duas peças.",
     imagem: "images/Fashion/Roupa/conjunto.jpg",
     categoria: "casacos",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -1028,6 +1121,7 @@ const produtosFashion = [
     descricao: "Calças caqui de corte clássico, confortáveis e versáteis. Disponíveis em várias cores.",
     imagem: "images/Fashion/Roupa/calca-caqui.jpg",
     categoria: "calcas",
+    genero: "unissexo",
     marca: "Outras marcas"
   },
   {
@@ -1036,6 +1130,7 @@ const produtosFashion = [
     descricao: "T-shirt básica em tecido macio, essencial para qualquer guarda-roupa. Várias cores.",
     imagem: "images/Fashion/Roupa/camiseta-simples.jpg",
     categoria: "camisetas",
+    genero: "unissexo",
     marca: "Outras marcas"
   }
   // >>> NOVOS PRODUTOS INTER FASHION: acrescente aqui (vírgula no bloco de cima!)
@@ -1104,7 +1199,7 @@ const produtosTech = [
     preco: "",
     descricao: "Carregador magnético USB-C para Apple Watch. Basta encostar o relógio ao carregador. Na caixa original.",
     imagem: "images/Tech/Acessorios/carregador-apple-watch.webp",
-    categoria: "acessorios",
+    categoria: "carregadores",
     marca: "Apple",
     fotos: ["images/Tech/Acessorios/carregador-apple-watch-2.webp"]
   },
@@ -1113,7 +1208,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas macias de silicone para iPhone, que protegem o telemóvel e dão um toque de cor. Disponíveis em várias cores.",
     imagem: "images/Tech/Acessorios/capas-iphone-cores.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas",
     fotos: ["images/Tech/Acessorios/capas-iphone-preto.webp"]
   },
@@ -1154,7 +1249,7 @@ const produtosTech = [
     preco: "",
     descricao: "Carregador de parede Apple com porta USB-C, para carregar o iPhone e outros dispositivos. Na caixa original.",
     imagem: "images/Tech/Acessorios/carregador-apple-usbc.webp",
-    categoria: "acessorios",
+    categoria: "carregadores",
     marca: "Apple"
   },
   {
@@ -1162,7 +1257,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas em pele sintética para telemóvel, com acabamento elegante e boa protecção.",
     imagem: "images/Tech/Acessorios/capas-pele.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas",
     fotos: ["images/Tech/Acessorios/capas-pele-2.webp"]
   },
@@ -1171,7 +1266,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas e películas de privacidade para telemóveis Samsung. Protegem o aparelho e o ecrã contra olhares curiosos. Peça-nos o seu modelo.",
     imagem: "images/Tech/Acessorios/capas-privacidade.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Samsung",
     fotos: ["images/Tech/Acessorios/capas-privacidade-2.webp", "images/Tech/Acessorios/capas-privacidade-3.webp"]
   },
@@ -1180,7 +1275,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas coloridas para iPhone em tons de rosa e bordô, com acabamento macio ao toque.",
     imagem: "images/Tech/Acessorios/capas-mode.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas"
   },
   {
@@ -1196,7 +1291,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas protectoras para tablet com base rotativa, para usar na vertical ou na horizontal.",
     imagem: "images/Tech/Acessorios/capas-tablet-rotativas.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas"
   },
   {
@@ -1204,7 +1299,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capa transparente anti-amarelecimento, que mostra a cor original do telemóvel.",
     imagem: "images/Tech/Acessorios/capa-icrystal.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas"
   },
   {
@@ -1212,7 +1307,7 @@ const produtosTech = [
     preco: "",
     descricao: "Películas de vidro temperado para proteger o ecrã, incluindo modelos de privacidade. Peça-nos o seu modelo.",
     imagem: "images/Tech/Acessorios/peliculas-vidro.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas"
   },
   {
@@ -1228,7 +1323,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas robustas anti-queda para iPhone, em vários modelos. Peça-nos o seu.",
     imagem: "images/Tech/Acessorios/capas-anti-queda.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas"
   },
   {
@@ -1236,7 +1331,7 @@ const produtosTech = [
     preco: "",
     descricao: "Carregador rápido Samsung de 45W para telemóveis e tablets Samsung. Na caixa original.",
     imagem: "images/Tech/Acessorios/carregador-samsung-45w.webp",
-    categoria: "acessorios",
+    categoria: "carregadores",
     marca: "Samsung"
   },
   {
@@ -1244,7 +1339,7 @@ const produtosTech = [
     preco: "",
     descricao: "Capas com teclado para tablets Samsung e iPad. Modelos para Tab A9/A11, A9+, Pro 11, Pro 13, Air e A16. Peça-nos o seu modelo.",
     imagem: "images/Tech/Acessorios/capas-teclado-tablet.webp",
-    categoria: "acessorios",
+    categoria: "capas",
     marca: "Outras marcas",
     fotos: ["images/Tech/Acessorios/capas-teclado-tablet-29.webp", "images/Tech/Acessorios/capas-teclado-tablet-30.webp", "images/Tech/Acessorios/capas-teclado-tablet-31.webp", "images/Tech/Acessorios/capas-teclado-tablet-32.webp", "images/Tech/Acessorios/capas-teclado-tablet-33.webp"]
   },
@@ -1253,7 +1348,7 @@ const produtosTech = [
     preco: "",
     descricao: "Fogão a gás com forno, em acabamento inox e preto. Robusto e fácil de limpar.",
     imagem: "images/Tech/Eletrodomesticos/fogao-spj.webp",
-    categoria: "electrodomesticos",
+    categoria: "fogoes",
     marca: "SPJ"
   },
   {
@@ -1261,7 +1356,7 @@ const produtosTech = [
     preco: "",
     descricao: "Micro-ondas Hisense de vários tamanhos, para aquecer e cozinhar de forma rápida. Na caixa original.",
     imagem: "images/Tech/Eletrodomesticos/micro-ondas-hisense.webp",
-    categoria: "electrodomesticos",
+    categoria: "fogoes",
     marca: "Hisense"
   },
   {
@@ -1269,7 +1364,7 @@ const produtosTech = [
     preco: "",
     descricao: "Fogão a gás Smart com forno e acabamento preto. Elegante e prático para a cozinha.",
     imagem: "images/Tech/Eletrodomesticos/fogao-smart-preto.webp",
-    categoria: "electrodomesticos",
+    categoria: "fogoes",
     marca: "Smart"
   },
   {
@@ -1277,7 +1372,7 @@ const produtosTech = [
     preco: "",
     descricao: "Fogão a gás Smart com forno e acabamento inox, com garantia.",
     imagem: "images/Tech/Eletrodomesticos/fogao-smart-inox.webp",
-    categoria: "electrodomesticos",
+    categoria: "fogoes",
     marca: "Smart"
   },
   {
@@ -1285,7 +1380,7 @@ const produtosTech = [
     preco: "",
     descricao: "Fogão a gás Smart de queimadores largos, forno amplo e tampa de vidro preto.",
     imagem: "images/Tech/Eletrodomesticos/fogao-smart-vidro.webp",
-    categoria: "electrodomesticos",
+    categoria: "fogoes",
     marca: "Smart"
   },
   {
@@ -1320,7 +1415,7 @@ const produtosTech = [
     preco: "",
     descricao: "Comandos sem fios DualSense para PlayStation 5 em várias cores. Na caixa original.",
     imagem: "images/Tech/Jogos/comandos-dualsense.webp",
-    categoria: "jogos",
+    categoria: "consolas",
     marca: "Sony"
   },
   {

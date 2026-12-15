@@ -151,7 +151,7 @@ function criarCartaoFashion(produto) {
       <h3>${produto.nome}</h3>${criarDescricao(produto)}
       <p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
       <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}">
-        Encomendar no WhatsApp →
+        Pedir no WhatsApp →
       </a>
       <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"
               data-nome="${chave}" data-preco="${textoPreco(produto)}" data-loja="Fashion">
@@ -175,7 +175,7 @@ function criarCartaoTech(produto) {
       <h3>${produto.nome}</h3>${criarDescricao(produto)}
       <p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
       <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}">
-        Encomendar no WhatsApp →
+        Pedir no WhatsApp →
       </a>
       <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"
               data-nome="${chave}" data-preco="${textoPreco(produto)}" data-loja="Tech">
@@ -252,13 +252,35 @@ function ligarCores(elementoGrelha) {
   });
 }
 
-// ---------- Função genérica: filtra uma lista por categoria E/OU marca ----------
-function filtrarProdutos(lista, categoria, marca) {
+// ---------- Função genérica: filtra uma lista por categoria, marca E/OU género ----------
+// NOVO: o 4.º valor "genero" (só Fashion): 'todos' | 'homem' | 'mulher'.
+// Produtos "unissexo" aparecem tanto em Homem como em Mulher.
+function filtrarProdutos(lista, categoria, marca, genero) {
   return lista.filter(function (produto) {
     const passaCategoria = categoria === 'todos' || produto.categoria === categoria;
     const passaMarca = marca === 'todas' || produto.marca === marca;
-    return passaCategoria && passaMarca;
+    const passaGenero = !genero || genero === 'todos' || produto.genero === genero || produto.genero === 'unissexo' || !produto.genero;
+    return passaCategoria && passaMarca && passaGenero;
   });
+}
+
+// ---------- NOVO: Ordem dos grupos na vista "Todos" ----------
+// Assim, em "Todos" os produtos do mesmo tipo ficam juntos (capas com capas, fogões com fogões…).
+// Categorias que não estejam nesta lista (novas) vão para o fim.
+const ORDEM_CATEGORIAS = [
+  // Tech
+  'telemoveis', 'computadores', 'impressoras', 'consolas', 'jogos', 'televisao', 'smartwatch', 'audio',
+  'fogoes', 'electrodomesticos', 'capas', 'carregadores', 'acessorios',
+  // Fashion
+  'tenis', 'calcado', 'chinelos', 'camisetas', 'camisas', 'calcas', 'calcoes', 'vestidos', 'saias',
+  'casacos', 'bolsas', 'malas', 'relogios', 'perfumes'
+];
+function ordenarPorCategoria(lista) {
+  const pos = function (p) {
+    const i = ORDEM_CATEGORIAS.indexOf(p.categoria);
+    return i === -1 ? 999 : i;
+  };
+  return lista.slice().sort(function (a, b) { return pos(a) - pos(b); }); // ordenação estável
 }
 
 // ---------- Extrai a lista de marcas únicas de um array de produtos ----------
@@ -291,10 +313,12 @@ function criarMensagemVazia() {
   `;
 }
 
-// ---------- Função genérica: liga filtros de categoria + marca a uma grelha ----------
-function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elementoGrelha, funcaoCriarCartao) {
+// ---------- Função genérica: liga filtros de categoria + marca (+ género) a uma grelha ----------
+// NOVO: 6.º parâmetro "seletorGenero" (só a Fashion o usa)
+function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elementoGrelha, funcaoCriarCartao, seletorGenero) {
   const botoesCategoria = document.querySelectorAll(seletorFiltros + ' .filtro-btn');
   const selectMarca = document.querySelector(seletorMarca);
+  const botoesGenero = seletorGenero ? document.querySelectorAll(seletorGenero + ' .genero-btn') : [];
 
   preencherDropdownMarcas(selectMarca, listaProdutos);
 
@@ -314,6 +338,38 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     }
   }
 
+  // NOVO: género vindo do endereço (?genero=mulher) — só na Fashion
+  const generoUrl = parametros.get('genero');
+  if (generoUrl && botoesGenero.length) {
+    const botaoG = document.querySelector(seletorGenero + ' .genero-btn[data-genero="' + generoUrl + '"]');
+    if (botaoG) {
+      botoesGenero.forEach(function (b) { b.classList.remove('active'); });
+      botaoG.classList.add('active');
+    }
+  }
+
+  // NOVO: qual é o género escolhido neste momento
+  function generoActivo() {
+    const b = botoesGenero.length ? document.querySelector(seletorGenero + ' .genero-btn.active') : null;
+    return b ? b.getAttribute('data-genero') : 'todos';
+  }
+
+  // NOVO: esconde os filtros de tipo que não têm produtos para o género escolhido
+  // (ex.: em "Mulher" desaparecem os Calções). Se o filtro activo ficar vazio, volta a "Todos".
+  function actualizarFiltrosVisiveis() {
+    const usadas = {};
+    filtrarProdutos(listaProdutos, 'todos', 'todas', generoActivo()).forEach(function (p) { usadas[p.categoria] = true; });
+    botoesCategoria.forEach(function (b) {
+      const cat = b.getAttribute('data-categoria');
+      if (cat === 'todos') return;
+      b.classList.toggle('sem-produtos', !usadas[cat]);
+      if (!usadas[cat] && b.classList.contains('active')) {
+        b.classList.remove('active');
+        document.querySelector(seletorFiltros + ' .filtro-btn[data-categoria="todos"]').classList.add('active');
+      }
+    });
+  }
+
   function categoriaActiva() {
     const botaoActivo = document.querySelector(seletorFiltros + ' .filtro-btn.active');
     return botaoActivo.getAttribute('data-categoria');
@@ -324,11 +380,16 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
       b.classList.toggle('active', b.getAttribute('data-categoria') === 'todos');
     });
     selectMarca.value = 'todas';
+    // NOVO: o género também volta a "Todos"
+    botoesGenero.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-genero') === 'todos'); });
     renderizar();
   }
 
   function renderizar() {
-    const produtosFiltrados = filtrarProdutos(listaProdutos, categoriaActiva(), selectMarca.value);
+    actualizarFiltrosVisiveis(); // NOVO
+    // NOVO: o género entra no filtro; em "Todos" os tipos ficam agrupados
+    let produtosFiltrados = filtrarProdutos(listaProdutos, categoriaActiva(), selectMarca.value, generoActivo());
+    if (categoriaActiva() === 'todos') produtosFiltrados = ordenarPorCategoria(produtosFiltrados);
 
     if (produtosFiltrados.length === 0) {
       elementoGrelha.innerHTML = criarMensagemVazia();
@@ -354,6 +415,15 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     });
   });
 
+  // NOVO: cliques nos botões Todos / Homem / Mulher
+  botoesGenero.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      botoesGenero.forEach(function (b) { b.classList.remove('active'); });
+      botao.classList.add('active');
+      renderizar();
+    });
+  });
+
   selectMarca.addEventListener('change', renderizar);
 
   renderizar(); // estado inicial
@@ -362,7 +432,8 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
 // ---------- Configurar as lojas que existem nesta página ----------
 // Cada página só tem uma das lojas (fashion.html ou tech.html): configuramos a que existir.
 if (document.getElementById('grelha-fashion')) {
-  configurarFiltros('#filtros-fashion', '#marca-fashion', produtosFashion, document.getElementById('grelha-fashion'), criarCartaoFashion);
+  // NOVO: o último valor é a "morada" do seletor Homem/Mulher
+  configurarFiltros('#filtros-fashion', '#marca-fashion', produtosFashion, document.getElementById('grelha-fashion'), criarCartaoFashion, '#generos-fashion');
 }
 if (document.getElementById('grelha-tech')) {
   configurarFiltros('#filtros-tech', '#marca-tech', produtosTech, document.getElementById('grelha-tech'), criarCartaoTech);
