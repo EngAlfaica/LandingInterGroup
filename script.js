@@ -253,7 +253,7 @@ function ligarCores(elementoGrelha) {
 }
 
 // ---------- Função genérica: filtra uma lista por categoria, marca E/OU género ----------
-// NOVO: o 4.º valor "genero" (só Fashion): 'todos' | 'homem' | 'mulher'.
+// "genero" (só Fashion): 'todos' | 'homem' | 'mulher'.
 // Produtos "unissexo" aparecem tanto em Homem como em Mulher.
 function filtrarProdutos(lista, categoria, marca, genero) {
   return lista.filter(function (produto) {
@@ -264,12 +264,12 @@ function filtrarProdutos(lista, categoria, marca, genero) {
   });
 }
 
-// ---------- NOVO: Ordem dos grupos na vista "Todos" ----------
+// ---------- Ordem dos grupos na vista "Todos" ----------
 // Assim, em "Todos" os produtos do mesmo tipo ficam juntos (capas com capas, fogões com fogões…).
 // Categorias que não estejam nesta lista (novas) vão para o fim.
 const ORDEM_CATEGORIAS = [
   // Tech
-  'telemoveis', 'computadores', 'impressoras', 'consolas', 'jogos', 'televisao', 'smartwatch', 'audio',
+  'telemoveis', 'computadores', 'impressoras', 'consolas', 'comandos', 'jogos', 'televisao', 'smartwatch', 'audio',
   'fogoes', 'electrodomesticos', 'capas', 'carregadores', 'acessorios',
   // Fashion
   'tenis', 'calcado', 'chinelos', 'camisetas', 'camisas', 'calcas', 'calcoes', 'vestidos', 'saias',
@@ -280,7 +280,52 @@ function ordenarPorCategoria(lista) {
     const i = ORDEM_CATEGORIAS.indexOf(p.categoria);
     return i === -1 ? 999 : i;
   };
-  return lista.slice().sort(function (a, b) { return pos(a) - pos(b); }); // ordenação estável
+  return lista.slice().sort(function (a, b) {
+    if (pos(a) !== pos(b)) return pos(a) - pos(b);
+    return compararMarcas(a, b);
+  }); // ordenação estável: dentro da mesma marca mantém a ordem do produtos.js
+}
+
+// ---------- NOVO: ordem das marcas dentro de um grupo ----------
+// Ordem alfabética (Apple, Samsung, Xiaomi…) e "Outras marcas" sempre no fim.
+function compararMarcas(a, b) {
+  const ma = a.marca === 'Outras marcas' ? 'zzz' : (a.marca || 'zzz');
+  const mb = b.marca === 'Outras marcas' ? 'zzz' : (b.marca || 'zzz');
+  return ma.localeCompare(mb, 'pt');
+}
+
+// ---------- NOVO: títulos de grupo ("Telemóveis · 48", "Apple · 17"…) ----------
+// Em "Todos" separa por tipo de produto; num tipo com muitos produtos, separa por marca.
+function criarTituloGrupo(texto, quantidade) {
+  return '<h3 class="grupo-titulo"><span>' + texto + '</span><em>' + quantidade + '</em></h3>';
+}
+
+function montarGrelhaComGrupos(produtos, categoria, nomesCategorias, funcaoCriarCartao) {
+  let chaveDe, rotuloDe;
+  if (categoria === 'todos') {
+    chaveDe = function (p) { return p.categoria; };
+    rotuloDe = function (p) { return nomesCategorias[p.categoria] || p.categoria; };
+  } else if (produtos.length > 12) {
+    chaveDe = function (p) { return p.marca; };
+    rotuloDe = function (p) { return p.marca; };
+  } else {
+    return produtos.map(funcaoCriarCartao).join(''); // poucos produtos: sem títulos
+  }
+
+  // conta quantos produtos tem cada grupo
+  const contagem = {};
+  produtos.forEach(function (p) { contagem[chaveDe(p)] = (contagem[chaveDe(p)] || 0) + 1; });
+
+  let html = '', ultimo = null;
+  produtos.forEach(function (p) {
+    const chave = chaveDe(p);
+    if (chave !== ultimo) {
+      html += criarTituloGrupo(rotuloDe(p), contagem[chave]);
+      ultimo = chave;
+    }
+    html += funcaoCriarCartao(p);
+  });
+  return html;
 }
 
 // ---------- Extrai a lista de marcas únicas de um array de produtos ----------
@@ -313,8 +358,7 @@ function criarMensagemVazia() {
   `;
 }
 
-// ---------- Função genérica: liga filtros de categoria + marca (+ género) a uma grelha ----------
-// NOVO: 6.º parâmetro "seletorGenero" (só a Fashion o usa)
+// ---------- Função genérica: liga filtros de categoria + marca a uma grelha ----------
 function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elementoGrelha, funcaoCriarCartao, seletorGenero) {
   const botoesCategoria = document.querySelectorAll(seletorFiltros + ' .filtro-btn');
   const selectMarca = document.querySelector(seletorMarca);
@@ -338,7 +382,7 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     }
   }
 
-  // NOVO: género vindo do endereço (?genero=mulher) — só na Fashion
+  // Género vindo do endereço (?genero=mulher) — só na Fashion
   const generoUrl = parametros.get('genero');
   if (generoUrl && botoesGenero.length) {
     const botaoG = document.querySelector(seletorGenero + ' .genero-btn[data-genero="' + generoUrl + '"]');
@@ -348,13 +392,12 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     }
   }
 
-  // NOVO: qual é o género escolhido neste momento
   function generoActivo() {
     const b = botoesGenero.length ? document.querySelector(seletorGenero + ' .genero-btn.active') : null;
     return b ? b.getAttribute('data-genero') : 'todos';
   }
 
-  // NOVO: esconde os filtros de tipo que não têm produtos para o género escolhido
+  // Esconde os filtros de tipo que não têm produtos para o género escolhido
   // (ex.: em "Mulher" desaparecem os Calções). Se o filtro activo ficar vazio, volta a "Todos".
   function actualizarFiltrosVisiveis() {
     const usadas = {};
@@ -370,6 +413,10 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     });
   }
 
+  // NOVO: nome bonito de cada tipo, lido dos próprios botões ("capas" -> "Capas e películas")
+  const nomesCategorias = {};
+  botoesCategoria.forEach(function (b) { nomesCategorias[b.getAttribute('data-categoria')] = b.textContent.trim(); });
+
   function categoriaActiva() {
     const botaoActivo = document.querySelector(seletorFiltros + ' .filtro-btn.active');
     return botaoActivo.getAttribute('data-categoria');
@@ -380,16 +427,15 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
       b.classList.toggle('active', b.getAttribute('data-categoria') === 'todos');
     });
     selectMarca.value = 'todas';
-    // NOVO: o género também volta a "Todos"
     botoesGenero.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-genero') === 'todos'); });
     renderizar();
   }
 
   function renderizar() {
-    actualizarFiltrosVisiveis(); // NOVO
-    // NOVO: o género entra no filtro; em "Todos" os tipos ficam agrupados
+    actualizarFiltrosVisiveis();
     let produtosFiltrados = filtrarProdutos(listaProdutos, categoriaActiva(), selectMarca.value, generoActivo());
-    if (categoriaActiva() === 'todos') produtosFiltrados = ordenarPorCategoria(produtosFiltrados);
+    // Ordenamos sempre: em "Todos" por tipo e depois por marca; num tipo, por marca
+    produtosFiltrados = ordenarPorCategoria(produtosFiltrados);
 
     if (produtosFiltrados.length === 0) {
       elementoGrelha.innerHTML = criarMensagemVazia();
@@ -398,7 +444,7 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
       return;
     }
 
-    elementoGrelha.innerHTML = produtosFiltrados.map(funcaoCriarCartao).join('');
+    elementoGrelha.innerHTML = montarGrelhaComGrupos(produtosFiltrados, categoriaActiva(), nomesCategorias, funcaoCriarCartao);
     ligarLinksWhatsAppProdutos(elementoGrelha);
     ligarBotoesCarrinho(elementoGrelha);
     ligarCores(elementoGrelha);
@@ -415,7 +461,6 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
     });
   });
 
-  // NOVO: cliques nos botões Todos / Homem / Mulher
   botoesGenero.forEach(function (botao) {
     botao.addEventListener('click', function () {
       botoesGenero.forEach(function (b) { b.classList.remove('active'); });
@@ -432,7 +477,6 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
 // ---------- Configurar as lojas que existem nesta página ----------
 // Cada página só tem uma das lojas (fashion.html ou tech.html): configuramos a que existir.
 if (document.getElementById('grelha-fashion')) {
-  // NOVO: o último valor é a "morada" do seletor Homem/Mulher
   configurarFiltros('#filtros-fashion', '#marca-fashion', produtosFashion, document.getElementById('grelha-fashion'), criarCartaoFashion, '#generos-fashion');
 }
 if (document.getElementById('grelha-tech')) {

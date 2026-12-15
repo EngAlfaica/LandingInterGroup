@@ -6,7 +6,7 @@
 //   Fashion → tenis | chinelos | calcado | camisetas | camisas | calcas | calcoes | vestidos | saias
 //             | casacos | bolsas | malas | relogios | perfumes | acessorios
 //   Tech    → telemoveis | computadores | impressoras | consolas | jogos | televisao | smartwatch | audio
-//             | fogoes (fogões e micro-ondas) | electrodomesticos (pequenos) | capas (capas e películas)
+//             | comandos (comandos e joysticks) | fogoes (fogões e micro-ondas) | electrodomesticos (pequenos) | capas (capas e películas)
 //             | carregadores | acessorios (outros)
 // "genero" (só Fashion): homem | mulher | unissexo.  "unissexo" aparece nas duas abas (Homem e Mulher).
 //   Os filtros SEM produtos ficam escondidos automaticamente.
@@ -1415,7 +1415,7 @@ const produtosTech = [
     preco: "",
     descricao: "Comandos sem fios DualSense para PlayStation 5 em várias cores. Na caixa original.",
     imagem: "images/Tech/Jogos/comandos-dualsense.webp",
-    categoria: "consolas",
+    categoria: "comandos",
     marca: "Sony"
   },
   {

@@ -176,19 +176,19 @@
 }
 
 /* =========================================================
-   NOVO — Grelha de produtos: 2 colunas (telemóvel), 4 (tablet), 6 (portátil)
+   Grelha de produtos: 2 colunas (telemóvel), 4 (tablet), 6 (portátil)
    + cartões compactos para caberem nestas colunas
    ========================================================= */
 .loja-pagina .fgrid,
 .loja-pagina .tgrid {
-  grid-template-columns: repeat(2, 1fr);   /* telemóvel: 2 colunas */
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
   max-width: 1400px;
 }
-@media (min-width: 640px) {                /* tablet: 4 colunas */
+@media (min-width: 640px) {
   .loja-pagina .fgrid, .loja-pagina .tgrid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
 }
-@media (min-width: 1100px) {               /* portátil: 6 colunas */
+@media (min-width: 1100px) {
   .loja-pagina .fgrid, .loja-pagina .tgrid { grid-template-columns: repeat(6, 1fr); gap: 16px; }
 }
 
@@ -228,7 +228,7 @@
 .loja-pagina .cor-bolinha { width: 20px; height: 20px; }
 
 /* =========================================================
-   NOVO — Género (Homem / Mulher) — só na Inter Fashion
+   Género (Homem / Mulher) — só na Inter Fashion
    ========================================================= */
 .barra-loja { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; }
 .barra-loja > * { max-width: 1400px; }
@@ -253,9 +253,25 @@
   .genero-btn { padding: 8px 12px; font-size: 0.8rem; }
 }
 
-/* NOVO — corrige: sem isto a fila de filtros alargava a barra no telemóvel */
+/* corrige: sem isto a fila de filtros alargava a barra no telemóvel */
 .barra-loja .filtros-linha,
 .barra-loja .barra-estado,
 .barra-loja .pesquisa-caixa { min-width: 0; }
 .barra-loja .filtros-linha { width: 100%; }
 #tech .barra-loja .filtros-linha .filtros { margin: 0; }
+
+/* =========================================================
+   NOVO — Títulos de grupo na grelha ("Telemóveis · 48", "Apple · 17"…)
+   ========================================================= */
+.grupo-titulo {
+  grid-column: 1 / -1;                 /* ocupa a linha toda da grelha */
+  display: flex; align-items: baseline; gap: 10px;
+  margin: 22px 0 2px; padding-bottom: 8px;
+  font: 700 1.15rem 'Space Grotesk', sans-serif;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+}
+.grupo-titulo:first-child { margin-top: 0; }
+.grupo-titulo em { font: 600 0.8rem 'Public Sans', sans-serif; font-style: normal; opacity: 0.6; }
+#fashion .grupo-titulo { color: var(--fashion-ink); }
+#tech .grupo-titulo { color: #F1EFEA; }
+body.a-pesquisar .grupo-titulo { display: none; }   /* a pesquisar: sem títulos */

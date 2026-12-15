@@ -27,6 +27,8 @@
   function aplicar() {
     const termos = normalizar(input.value).trim().split(/\s+/).filter(Boolean);
     botaoLimpar.hidden = !termos.length;
+    // NOVO: durante a pesquisa escondemos os títulos de grupo (ficariam vazios)
+    document.body.classList.toggle('a-pesquisar', termos.length > 0);
     let visiveis = 0, total = 0;
 
     cartoes().forEach((c) => {
@@ -39,10 +41,9 @@
       if (combina) visiveis++;
     });
 
-    // Escreve "1 produto" ou "N produtos" (com negrito no número)
     const n = (v) => '<strong>' + v + '</strong> produto' + (v === 1 ? '' : 's');
 
-    // NOVO: sem pesquisa, mostramos quantos produtos a loja/filtro tem agora
+    // Sem pesquisa: mostramos quantos produtos a loja/filtro tem agora
     if (!termos.length) {
       estado.innerHTML = visiveis ? n(visiveis) : '';
       semResultados.hidden = true;
@@ -65,7 +66,6 @@
      para a pesquisa procurar em TODOS os produtos e não só nos que o filtro mostrava. */
   let filtrosRepostos = false;
   function reporFiltros() {
-    // NOVO: também repomos o género (Homem/Mulher) em "Todos"
     const gTodos = document.querySelector('#generos-fashion .genero-btn[data-genero="todos"]');
     if (gTodos && !gTodos.classList.contains('active')) gTodos.click();
     ['fashion', 'tech'].forEach((loja) => {
@@ -91,12 +91,11 @@
     if (primeiro) primeiro.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 
-  aplicar(); // NOVO: contador inicial ao abrir a página
+  aplicar(); // contador inicial
 
   botaoLimpar.addEventListener('click', () => { input.value = ''; filtrosRepostos = false; aplicar(); input.focus(); });
 
   // Os filtros recriam os cartões: voltamos a aplicar a pesquisa aos novos
-  // (NOVO: agora sempre, para o contador acompanhar também os filtros)
   ['grelha-fashion', 'grelha-tech'].forEach((id) => {
     const g = document.getElementById(id);
     if (g) new MutationObserver(aplicar).observe(g, { childList: true });
