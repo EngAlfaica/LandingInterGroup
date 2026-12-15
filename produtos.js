@@ -1169,6 +1169,45 @@ const produtosFashion = [
       { nome: "Azul petróleo", hex: "#2d5d7c", imagem: "images/Fashion/Camisas/camisa-social-azul-petroleo.webp" },
       { nome: "Azul aço", hex: "#5c6f8c", imagem: "images/Fashion/Camisas/camisa-social-azul-aco.webp" }
     ]
+  },
+  {
+    nome: "Calça de Pano Slim (várias cores)",
+    preco: "1.550 MT",
+    descricao: "Calça de pano de corte slim, justa ao corpo mas confortável. Fica bem com camisa social ou camisa simples. Disponível em 8 cores.",
+    imagem: "images/Fashion/Calcas/calca-pano-slim-preto.webp",
+    categoria: "calcas",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Preto", hex: "#1a1a1a", imagem: "images/Fashion/Calcas/calca-pano-slim-preto.webp" },
+      { nome: "Azul marinho", hex: "#1f2f6b", imagem: "images/Fashion/Calcas/calca-pano-slim-azul-marinho.webp" },
+      { nome: "Azul noite", hex: "#162247", imagem: "images/Fashion/Calcas/calca-pano-slim-azul-noite.webp" },
+      { nome: "Castanho", hex: "#4a3427", imagem: "images/Fashion/Calcas/calca-pano-slim-castanho.webp" },
+      { nome: "Cinzento lilás", hex: "#7f7685", imagem: "images/Fashion/Calcas/calca-pano-slim-cinzento-lilas.webp" },
+      { nome: "Bordô", hex: "#6a1426", imagem: "images/Fashion/Calcas/calca-pano-slim-bordo.webp" },
+      { nome: "Vermelho", hex: "#b3122e", imagem: "images/Fashion/Calcas/calca-pano-slim-vermelho.webp" },
+      { nome: "Mostarda", hex: "#c08a35", imagem: "images/Fashion/Calcas/calca-pano-slim-mostarda.webp" }
+    ]
+  },
+  {
+    nome: "Calça de Pano Sem Regulador (várias cores)",
+    preco: "1.550 MT",
+    descricao: "Calça de pano de corte recto e elegante, sem regulador na cintura, com vinco à frente. Ideal para o trabalho e para ocasiões formais. Disponível em 9 cores.",
+    imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-preto.webp",
+    categoria: "calcas",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [
+      { nome: "Preto", hex: "#151515", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-preto.webp" },
+      { nome: "Azul royal", hex: "#1b62b3", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-azul-royal.webp" },
+      { nome: "Azul claro", hex: "#9bb8e6", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-azul-claro.webp" },
+      { nome: "Bege", hex: "#cdb98f", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-bege.webp" },
+      { nome: "Camel", hex: "#b08a64", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-camel.webp" },
+      { nome: "Castanho", hex: "#4e3426", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-castanho.webp" },
+      { nome: "Verde lima", hex: "#9bc93a", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-verde-lima.webp" },
+      { nome: "Rosa escuro", hex: "#a7485f", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-rosa-escuro.webp" },
+      { nome: "Vinho", hex: "#5c1426", imagem: "images/Fashion/Calcas/calca-pano-sem-regulador-vinho.webp" }
+    ]
   }
   // >>> NOVOS PRODUTOS INTER FASHION: acrescente aqui (vírgula no bloco de cima!)
 ];
