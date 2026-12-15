@@ -50,7 +50,7 @@ const produtosFashion = [
   // ---------- Novos ----------
   {
     nome: "Calções de Banho com Estampa Vertical",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções de banho em tecido leve de secagem rápida, com estampa grande na perna, cordão ajustável, bolsos e rede interior. Disponíveis em verde, azul, azul marinho, branco, vermelho e preto.",
     imagem: "images/Fashion/Calcoes/banho-estampa.webp",
     categoria: "calcoes",
@@ -60,7 +60,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções de Banho Lisos com Logo Bordado",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções de banho lisos com pequeno logo bordado, cordão ajustável, bolsos e rede interior. Muitas cores: azul, preto, rosa, vermelho, bege, azul claro, laranja e turquesa.",
     imagem: "images/Fashion/Calcoes/banho-liso.webp",
     categoria: "calcoes",
@@ -70,7 +70,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções de Banho com Estampa Total",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções de banho com estampa por todo o tecido, cordão ajustável, bolsos e rede interior. Rosa, azul marinho, verde, branco, vermelho e preto.",
     imagem: "images/Fashion/Calcoes/banho-estampa-total.webp",
     categoria: "calcoes",
@@ -80,7 +80,7 @@ const produtosFashion = [
   },
   {
     nome: "Calças Largas Femininas de Cordão",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calças largas femininas de cintura alta com elástico e cordão, em tecido leve e fluido. Confortáveis para o calor e fáceis de combinar. Disponíveis em 6 cores.",
     imagem: "images/Fashion/Mulheres/calcas-largas-14-p1.webp",
     categoria: "calcas",
@@ -98,7 +98,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções de Algodão Básicos",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções de algodão macio com cordão na cintura, simples e confortáveis. Disponíveis em tamanhos M a 3XL e em muitas cores. Veja as fotos e escolha.",
     imagem: "images/Fashion/Calcoes/algodao-basicos.webp",
     categoria: "calcoes",
@@ -108,7 +108,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções com Estrelas",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções de algodão com pequenos desenhos de estrelas, cordão na cintura e corte solto. Várias cores.",
     imagem: "images/Fashion/Calcoes/estrelas.webp",
     categoria: "calcoes",
@@ -117,7 +117,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções com Riscas",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções de algodão com três riscas pequenas na perna e cordão na cintura. Azul, cinzento e preto.",
     imagem: "images/Fashion/Calcoes/riscas.webp",
     categoria: "calcoes",
@@ -127,7 +127,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções com Estampa Gráfica",
-    preco: "",
+    preco: "1.200 MT",
     descricao: "Calções com estampa gráfica na perna, cordão e corte confortável. Preto, azul, cinzento e verde-lima.",
     imagem: "images/Fashion/Calcoes/estampa.webp",
     categoria: "calcoes",
@@ -137,7 +137,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções Lisos com Cordão",
-    preco: "",
+    preco: "1.550 MT",
     descricao: "Calções lisos de algodão grosso, com cordão e bolsos. Branco, preto, rosa, azul e cinzento escuro.",
     imagem: "images/Fashion/Calcoes/lisos.webp",
     categoria: "calcoes",
@@ -147,7 +147,7 @@ const produtosFashion = [
   },
   {
     nome: "Calções com Relevo Bege",
-    preco: "",
+    preco: "1.550 MT",
     descricao: "Calções de algodão com desenho em relevo, em bege e preto. Cordão na cintura.",
     imagem: "images/Fashion/Calcoes/relevo.webp",
     categoria: "calcoes",
@@ -156,7 +156,7 @@ const produtosFashion = [
   },
   {
     nome: "T-shirt de Malha Fina",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "T-shirt de malha fina e macia, de gola redonda e manga curta. Caimento elegante, para usar sozinha ou por baixo de um casaco. Disponível em 7 cores.",
     imagem: "images/Fashion/Camisetas/malha-fina-cinza.webp",
     categoria: "camisetas",
@@ -174,7 +174,7 @@ const produtosFashion = [
   },
   {
     nome: "Polo de Malha Texturada",
-    preco: "",
+    preco: "1.850 MT",
     descricao: "Polo de malha com textura às riscas e gola com botões. Leve e elegante. Várias cores.",
     imagem: "images/Fashion/Camisetas/polo-textura.webp",
     categoria: "camisetas",
@@ -194,7 +194,7 @@ const produtosFashion = [
   },
   {
     nome: "Polo com Fecho e Riscas",
-    preco: "",
+    preco: "1.850 MT",
     descricao: "Polo de malha com fecho na gola e riscas horizontais. Branco, preto e verde.",
     imagem: "images/Fashion/Camisetas/polo-fecho.webp",
     categoria: "camisetas",
@@ -203,7 +203,7 @@ const produtosFashion = [
   },
   {
     nome: "Polo Branco com Gola Bege",
-    preco: "",
+    preco: "1.850 MT",
     descricao: "Polo de malha branca com gola bege e acabamento texturado. Simples e elegante.",
     imagem: "images/Fashion/Camisetas/polo-branco-gola-bege.webp",
     categoria: "camisetas",
@@ -212,7 +212,7 @@ const produtosFashion = [
   },
   {
     nome: "T-shirt de Malha às Riscas",
-    preco: "",
+    preco: "1.850 MT",
     descricao: "T-shirt de malha com riscas verticais. Preto, creme, cinzento claro e outras cores.",
     imagem: "images/Fashion/Camisetas/malha-riscas.webp",
     categoria: "camisetas",
@@ -222,7 +222,7 @@ const produtosFashion = [
   },
   {
     nome: "Camisa de Linho Manga Comprida",
-    preco: "",
+    preco: "3.650 MT",
     descricao: "Camisa de linho de manga comprida, fresca e elegante, com caimento solto. Perfeita para o calor sem perder o estilo. Disponível em várias cores.",
     imagem: "images/Fashion/Linho/camisa-manga-comprida-branco.webp",
     categoria: "camisas",
@@ -240,7 +240,7 @@ const produtosFashion = [
   },
   {
     nome: "Camisa de Linho às Riscas",
-    preco: "",
+    preco: "3.650 MT",
     descricao: "Camisa de linho de manga comprida com riscas azuis e brancas. Leve e fresca.",
     imagem: "images/Fashion/Linho/camisa-riscas.webp",
     categoria: "camisas",
@@ -249,7 +249,7 @@ const produtosFashion = [
   },
   {
     nome: "Calças de Linho",
-    preco: "",
+    preco: "3.850 MT",
     descricao: "Calças de linho de corte direito, frescas e elegantes. Disponíveis em várias cores: bege, castanho, azul marinho, laranja e verde.",
     imagem: "images/Fashion/Linho/calcas-linho.webp",
     categoria: "calcas",
@@ -275,7 +275,7 @@ const produtosFashion = [
   },
   {
     nome: "Conjunto de Linho Camisa Manga Comprida + Calça",
-    preco: "",
+    preco: "5.850 MT",
     descricao: "Conjunto de duas peças em linho: camisa de manga comprida e calça. Visual elegante para o dia a dia ou para sair. Disponível em 5 cores.",
     imagem: "images/Fashion/Linho/conjunto-comprida-calca-branco.webp",
     categoria: "casacos",
@@ -291,7 +291,7 @@ const produtosFashion = [
   },
   {
     nome: "Conjunto de Linho Camisa + Bermuda",
-    preco: "",
+    preco: "4.850 MT",
     descricao: "Conjunto de verão em linho: camisa de manga curta com bermuda de cordão. Fresco e confortável. Disponível em 5 cores.",
     imagem: "images/Fashion/Linho/conjunto-bermuda-branco.webp",
     categoria: "casacos",
@@ -307,7 +307,7 @@ const produtosFashion = [
   },
   {
     nome: "Conjunto de Linho Camisa + Bermuda (Cores Suaves)",
-    preco: "",
+    preco: "4.850 MT",
     descricao: "Conjunto de verão em linho: camisa de manga curta e bermuda de cordão, em cores suaves. Fresco e confortável. Disponível em 4 cores.",
     imagem: "images/Fashion/Linho/conjunto-bermuda-b-branco.webp",
     categoria: "casacos",
@@ -322,7 +322,7 @@ const produtosFashion = [
   },
   {
     nome: "Calças de Linho com Cordão",
-    preco: "",
+    preco: "3.850 MT",
     descricao: "Calças de linho com cintura de cordão e corte direito. Leves e confortáveis para o calor. Disponível em 4 cores.",
     imagem: "images/Fashion/Linho/calcas-cordao-marinho.webp",
     categoria: "calcas",
@@ -337,7 +337,7 @@ const produtosFashion = [
   },
   {
     nome: "Conjuntos de Linho Combinados",
-    preco: "",
+    preco: "7.850 MT",
     descricao: "Camisas de linho de manga comprida combinadas com calças em tons diferentes. Veja as fotos e escolha a sua combinação.",
     imagem: "images/Fashion/Linho/combinados.webp",
     categoria: "casacos",
@@ -347,7 +347,7 @@ const produtosFashion = [
   },
   {
     nome: "Conjuntos de Linho Casuais",
-    preco: "",
+    preco: "8.850 MT",
     descricao: "Conjuntos de camisa de manga curta e calça em linho, com bolsos. Bege e azul acinzentado.",
     imagem: "images/Fashion/Linho/casuais.webp",
     categoria: "casacos",
@@ -357,7 +357,7 @@ const produtosFashion = [
   },
   {
     nome: "Conjunto de Linho Colete + Calça",
-    preco: "",
+    preco: "8.850 MT",
     descricao: "Conjunto de colete, camisa e calça em tons de castanho. Um visual sofisticado.",
     imagem: "images/Fashion/Linho/colete-calca.webp",
     categoria: "casacos",
@@ -367,7 +367,7 @@ const produtosFashion = [
   },
   {
     nome: "Blazer de Linho",
-    preco: "",
+    preco: "14.850 MT",
     descricao: "Blazer de linho leve, de corte clássico. Perfeito para ocasiões formais e para dar um toque elegante ao dia a dia. Disponível em 3 cores.",
     imagem: "images/Fashion/Linho/blazer-branco.webp",
     categoria: "casacos",
@@ -381,7 +381,7 @@ const produtosFashion = [
   },
   {
     nome: "Mochila Camuflada com Estampa de Tubarão",
-    preco: "",
+    preco: "1.999 MT",
     descricao: "Mochila camuflada com estampa de tubarão, bolsos com fecho e alças acolchoadas. Ideal para escola, trabalho e passeio. 3 cores.",
     imagem: "images/Fashion/Mochilas/tubarao-cinzento.webp",
     categoria: "malas",
@@ -395,7 +395,7 @@ const produtosFashion = [
   },
   {
     nome: "Mochila Camuflada com Fecho",
-    preco: "",
+    preco: "1.999 MT",
     descricao: "Mochila camuflada com compartimento principal de fecho e alças ajustáveis. Disponível em azul e rosa.",
     imagem: "images/Fashion/Mochilas/camuflada-fecho-azul.webp",
     categoria: "malas",
@@ -408,7 +408,7 @@ const produtosFashion = [
   },
   {
     nome: "Mochila Camuflada de Abas",
-    preco: "",
+    preco: "1.999 MT",
     descricao: "Mochila camuflada de abas com fivelas e correias, de estilo urbano. Disponível em 4 cores.",
     imagem: "images/Fashion/Mochilas/camuflada-abas-amarelo.webp",
     categoria: "malas",
@@ -423,7 +423,7 @@ const produtosFashion = [
   },
   {
     nome: "Mochila Preta com Padrão Gravado",
-    preco: "",
+    preco: "1.999 MT",
     descricao: "Mochila preta em pele sintética com padrão gravado e bolso frontal com fecho. Elegante e espaçosa.",
     imagem: "images/Fashion/Mochilas/preta-gravado.webp",
     categoria: "malas",
@@ -441,7 +441,7 @@ const produtosFashion = [
   },
   {
     nome: "Mochila de Abas Preta",
-    preco: "",
+    preco: "1.999 MT",
     descricao: "Mochila preta de abas, com fecho magnético e acabamento elegante. Disponível em dois modelos.",
     imagem: "images/Fashion/Mochilas/abas-preta.webp",
     categoria: "malas",
@@ -460,7 +460,7 @@ const produtosFashion = [
   },
   {
     nome: "Mochila Acolchoada com Letras",
-    preco: "",
+    preco: "1.999 MT",
     descricao: "Mochila acolchoada com letras estampadas e bolso frontal. Disponível em preto e vermelho.",
     imagem: "images/Fashion/Mochilas/acolchoada-preto.webp",
     categoria: "malas",
@@ -473,7 +473,7 @@ const produtosFashion = [
   },
   {
     nome: "Perfume Pendora Femme Noir",
-    preco: "",
+    preco: "5.550 MT",
     descricao: "Perfume feminino árabe, em frasco vermelho. Fragrância marcante e duradoura.",
     imagem: "images/Fashion/Perfumes/pendora-femme-noir.webp",
     categoria: "perfumes",
@@ -492,7 +492,7 @@ const produtosFashion = [
   },
   {
     nome: "Perfumes Árabes Coloridos",
-    preco: "",
+    preco: "5.550 MT",
     descricao: "Colecção de perfumes árabes em frascos coloridos e divertidos, com fragrâncias doces e frutadas. Pergunte-nos qual está disponível.",
     imagem: "images/Fashion/Perfumes/coloridos.webp",
     categoria: "perfumes",
@@ -502,7 +502,7 @@ const produtosFashion = [
   },
   {
     nome: "Perfumes Árabes Invicto",
-    preco: "",
+    preco: "5.550 MT",
     descricao: "Perfumes masculinos em frascos escuros com tampa colorida, com fragrâncias intensas e modernas.",
     imagem: "images/Fashion/Perfumes/invicto.webp",
     categoria: "perfumes",
@@ -511,8 +511,8 @@ const produtosFashion = [
   },
   {
     nome: "Perfumes Árabes Ajwaa e Orientais",
-    preco: "",
-    descricao: "Perfumes árabes de estilo oriental, em frascos elegantes. Notas ricas e duradouras.",
+    preco: "5.550 MT",
+    descricao: "Perfumes árabes de estilo oriental, em frascos elegantes. Notas ricas e duradouras."
     imagem: "images/Fashion/Perfumes/ajwaa.webp",
     categoria: "perfumes",
     genero: "unissexo",
@@ -521,7 +521,7 @@ const produtosFashion = [
   },
   {
     nome: "Perfumes Árabes Proud",
-    preco: "",
+    preco: "5.550 MT",
     descricao: "Perfumes árabes em frascos dourados e coloridos, com ótima fixação.",
     imagem: "images/Fashion/Perfumes/proud.webp",
     categoria: "perfumes",
@@ -543,7 +543,7 @@ const produtosFashion = [
     descricao: "Conjunto de duas peças em tecido macio e confortável: camiseta de manga curta e calça com cordão na cintura. Combina bem entre si ou separadas. Disponível em 12 cores.",
     imagem: "images/Fashion/Conjuntos/conjunto-camiseta-calca-branco.webp",
     categoria: "casacos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Branco", hex: "#f2f2f2", imagem: "images/Fashion/Conjuntos/conjunto-camiseta-calca-branco.webp" },
@@ -566,7 +566,7 @@ const produtosFashion = [
     descricao: "Conjunto de verão: regata larga sem mangas e calções com cordão ajustável. Leve, fresco e confortável para o dia a dia. Disponível em 10 cores.",
     imagem: "images/Fashion/Conjuntos/conjunto-regata-calcoes-amarelo.webp",
     categoria: "casacos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Amarelo", hex: "#f2e24a", imagem: "images/Fashion/Conjuntos/conjunto-regata-calcoes-amarelo.webp" },
@@ -587,7 +587,7 @@ const produtosFashion = [
     descricao: "Conjunto casual de duas peças: t-shirt de manga curta e calções com cordão. Tecido confortável, ideal para lazer e passeio. Disponível em 10 cores.",
     imagem: "images/Fashion/Conjuntos/conjunto-tshirt-calcoes-creme.webp",
     categoria: "casacos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Creme", hex: "#efe6cf", imagem: "images/Fashion/Conjuntos/conjunto-tshirt-calcoes-creme.webp" },
@@ -604,11 +604,11 @@ const produtosFashion = [
   },
   {
     nome: "Chinelos Slide Camurça",
-    preco: "",
+    preco: "3.450 MT",
     descricao: "Chinelos slide com cinta em camurça e palmilha acolchoada. Estilo elegante e confortável. Disponível em várias cores.",
     imagem: "images/Fashion/Chinelos/slide-camurca-rosa.webp",
     categoria: "chinelos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas",
     cores: [
       { nome: "Rosa", hex: "#d99aa0", imagem: "images/Fashion/Chinelos/slide-camurca-rosa.webp" },
@@ -619,11 +619,11 @@ const produtosFashion = [
   },
   {
     nome: "Chinelos Slide com Fita",
-    preco: "",
+    preco: "3.450 MT",
     descricao: "Chinelos slide em camurça com detalhe bordado na lateral e sola branca. Acabamento cuidado e muito confortáveis.",
     imagem: "images/Fashion/Chinelos/slide-fita-preto.webp",
     categoria: "chinelos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Chinelos/slide-fita-castanho2.webp"],
     cores: [
@@ -633,16 +633,16 @@ const produtosFashion = [
   },
   {
     nome: "Chinelos Slide Pele Verde",
-    preco: "",
+    preco: "3.450 MT",
     descricao: "Chinelos slide em pele verde com palmilha laranja. Um modelo diferente, para quem gosta de se destacar.",
     imagem: "images/Fashion/Chinelos/slide-pele-verde.webp",
     categoria: "chinelos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
     nome: "Calções Nike Tech",
-    preco: "",
+    preco: "2.350 MT",
     descricao: "Calções desportivos com cordão e bolso com fecho, em tecido macio. Perfeitos para treino ou para o dia a dia. Disponível em 5 cores.",
     imagem: "images/Fashion/Roupa/calcoes-nike-cinzento.webp",
     categoria: "calcoes",
@@ -658,7 +658,7 @@ const produtosFashion = [
   },
   {
     nome: "Calças de Treino Nike com Riscas",
-    preco: "",
+    preco: "3.850 MT",
     descricao: "Calças jogger com risca lateral branca e punhos nos tornozelos. Confortáveis para treinar e para usar no dia a dia.",
     imagem: "images/Fashion/Roupa/calca-riscas-preto.webp",
     categoria: "calcas",
@@ -673,7 +673,7 @@ const produtosFashion = [
   },
   {
     nome: "Calças de Treino com Fecho no Tornozelo",
-    preco: "",
+    preco: "3.450 MT",
     descricao: "Calças de treino de corte direito, com fecho na barra para vestir com facilidade. Disponível em preto e azul marinho.",
     imagem: "images/Fashion/Roupa/calca-zip-preto.webp",
     categoria: "calcas",
@@ -686,7 +686,7 @@ const produtosFashion = [
   },
   {
     nome: "Calças Jogger Preto",
-    preco: "",
+    preco: "3.450 MT",
     descricao: "Calças jogger pretas com cintura elástica e cordão, simples e versáteis.",
     imagem: "images/Fashion/Roupa/calca-jogger-preto.webp",
     categoria: "calcas",
@@ -788,7 +788,7 @@ const produtosFashion = [
   },
   {
     nome: "Mocassins Camurça ALDO",
-    preco: "",
+    preco: "6.550 MT",
     descricao: "Mocassins em camurça com sola branca e interior macio. Confortáveis e fáceis de combinar. Disponível em castanho, azul e bege.",
     imagem: "images/Fashion/Mocassins/mocassim-camurca-castanho.webp",
     categoria: "calcado",
@@ -803,7 +803,7 @@ const produtosFashion = [
   },
   {
     nome: "ASICS Gel-Kayano 14",
-    preco: "",
+    preco: "3.850 MT",
     descricao: "Sapatilhas de corrida com visual retro-futurista e amortecimento Gel para maior conforto. Várias cores.",
     imagem: "images/Fashion/Asics/asics-gel-rosa.webp",
     categoria: "tenis",
@@ -818,7 +818,7 @@ const produtosFashion = [
   },
   {
     nome: "Sapatilhas Louis Vuitton",
-    preco: "",
+    preco: "5.550 MT",
     descricao: "Sapatilhas em malha com sola robusta e detalhes de design de luxo. Vêm na caixa laranja. Várias cores.",
     imagem: "images/Fashion/LouisVuitton/lv-sapatilha-castanho.webp",
     categoria: "tenis",
@@ -834,7 +834,7 @@ const produtosFashion = [
   },
   {
     nome: "Sapatilhas New Balance",
-    preco: "",
+    preco: "3.450 MT",
     descricao: "Sapatilhas de cano baixo com visual skate, ideais para o dia a dia. Disponível em 4 cores.",
     imagem: "images/Fashion/NewBalance/new-balance-castanho.webp",
     categoria: "tenis",
@@ -868,7 +868,7 @@ const produtosFashion = [
   },
   {
     nome: "Macacão Feminino Modelo 1",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-1-1.webp",
     categoria: "vestidos",
@@ -878,7 +878,7 @@ const produtosFashion = [
   },
   {
     nome: "Macacão Feminino Modelo 2",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-2-1.webp",
     categoria: "vestidos",
@@ -888,7 +888,7 @@ const produtosFashion = [
   },
   {
     nome: "Macacão Feminino Modelo 3",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-3-1.webp",
     categoria: "vestidos",
@@ -898,7 +898,7 @@ const produtosFashion = [
   },
   {
     nome: "Macacão Feminino Modelo 4",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-4-1.webp",
     categoria: "vestidos",
@@ -908,7 +908,7 @@ const produtosFashion = [
   },
   {
     nome: "Macacão Feminino Modelo 5",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Macacão feminino leve, com alças e calça larga. Disponível em várias cores — veja as fotos e escolha a sua.",
     imagem: "images/Fashion/Mulheres/macacao-5-1.webp",
     categoria: "vestidos",
@@ -918,7 +918,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 1",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-1-1.webp",
     categoria: "vestidos",
@@ -928,7 +928,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 2",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-2-1.webp",
     categoria: "vestidos",
@@ -938,7 +938,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 3",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-3-1.webp",
     categoria: "vestidos",
@@ -948,7 +948,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 4",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-4-1.webp",
     categoria: "vestidos",
@@ -958,7 +958,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 5",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-5-1.webp",
     categoria: "vestidos",
@@ -968,7 +968,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 6",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-6-1.webp",
     categoria: "vestidos",
@@ -978,7 +978,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 7",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-7-1.webp",
     categoria: "vestidos",
@@ -988,7 +988,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 8",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-8-1.webp",
     categoria: "vestidos",
@@ -998,7 +998,7 @@ const produtosFashion = [
   },
   {
     nome: "Vestido Longo Modelo 9",
-    preco: "",
+    preco: "2.850 MT",
     descricao: "Vestido longo feminino, leve e fluido, perfeito para passeios e ocasiões especiais. Disponível em várias cores — veja as fotos.",
     imagem: "images/Fashion/Mulheres/vestido-9-1.webp",
     categoria: "vestidos",
@@ -1072,7 +1072,7 @@ const produtosFashion = [
   },
   {
     nome: "Sapatilhas On Cloud",
-    preco: "3.200 MT",
+    preco: "4.700 MT",
     descricao: "Sapatilhas leves e macias, com amortecimento CloudTec pensado para o conforto ao andar e correr.",
     imagem: "images/Fashion/On/cloud.jpg",
     categoria: "tenis",
@@ -1085,48 +1085,48 @@ const produtosFashion = [
     descricao: "Chinelos ALDO confortáveis e elegantes, disponíveis em várias cores. Ideais para o dia a dia.",
     imagem: "images/Fashion/Aldo/chinelo-aldo.jpg",
     categoria: "chinelos",
-    genero: "unissexo",
+    genero: "mulher",
     marca: "ALDO"
   },
   {
-    nome: "Chinelos Estilo H",
+    nome: "Chinelos Hermes (várias cores)",
     preco: "5.500 MT",
     descricao: "Chinelos de estilo clássico com correia larga, confortáveis e fáceis de combinar.",
     imagem: "images/Fashion/Outros/chinelo-hermes.jpg",
     categoria: "chinelos",
-    genero: "unissexo",
-    marca: "Outras marcas"
+    genero: "homem",
+    marca: "Hermes"
   },
   {
     nome: "Casaco Camurça Camel ZARA",
-    preco: "2.800 MT",
+    preco: "7.500 MT",
     descricao: "Casaco em camurça cor camel, estilo ZARA. Quente, elegante e versátil para a estação fria.",
     imagem: "images/Fashion/Roupa/casaco-zara.jpg",
     categoria: "casacos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
     nome: "Conjunto Blusão + Calça Terracota",
-    preco: "5.500 MT",
+    preco: "6.500 MT",
     descricao: "Conjunto de blusão e calça em tom terracota. Visual moderno e confortável, de duas peças.",
     imagem: "images/Fashion/Roupa/conjunto.jpg",
     categoria: "casacos",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
     nome: "Calças Caqui (várias cores)",
-    preco: "1.200 MT",
+    preco: "1.250 MT",
     descricao: "Calças caqui de corte clássico, confortáveis e versáteis. Disponíveis em várias cores.",
     imagem: "images/Fashion/Roupa/calca-caqui.jpg",
     categoria: "calcas",
-    genero: "unissexo",
+    genero: "homem",
     marca: "Outras marcas"
   },
   {
     nome: "T-shirt Básica (várias cores)",
-    preco: "1.250 MT",
+    preco: "1.850 MT",
     descricao: "T-shirt básica em tecido macio, essencial para qualquer guarda-roupa. Várias cores.",
     imagem: "images/Fashion/Roupa/camiseta-simples.jpg",
     categoria: "camisetas",
@@ -1140,7 +1140,7 @@ const produtosTech = [
   // ---------- Novos ----------
   {
     nome: "Batedeira com Taça Sokany SK-6663",
-    preco: "",
+    preco: "4.999 MT",
     descricao: "Batedeira de bancada com taça em aço inox de 4,0 litros e motor de 500W. Tem 5 velocidades e função Turbo, com batedores e ganchos para massa. Ideal para bolos, cremes e massas.",
     imagem: "images/Tech/Eletrodomesticos/sokany-batedeira-sk6663.webp",
     categoria: "electrodomesticos",
@@ -1148,7 +1148,7 @@ const produtosTech = [
   },
   {
     nome: "Aspirador Húmido e Seco Sokany SK-13039",
-    preco: "",
+    preco: "8.450 MT",
     descricao: "Aspirador vertical que aspira e lava o chão ao mesmo tempo, com 175W de potência, cerca de 25 minutos de autonomia e filtro HEPA.",
     imagem: "images/Tech/Eletrodomesticos/sokany-aspirador-sk13039.webp",
     categoria: "electrodomesticos",
@@ -1156,7 +1156,7 @@ const produtosTech = [
   },
   {
     nome: "Extrator de Sumo 4 em 1 Sokany SK-4009",
-    preco: "",
+    preco: "5.450 MT",
     descricao: "Extrator de sumo de 800W com 2 velocidades. Inclui copo liquidificador e acessórios para moer, para sumos, batidos e muito mais.",
     imagem: "images/Tech/Eletrodomesticos/sokany-extrator-sk4009.webp",
     categoria: "electrodomesticos",
@@ -1164,7 +1164,7 @@ const produtosTech = [
   },
   {
     nome: "Limpador a Vapor Multifuncional Sokany SK-13081",
-    preco: "",
+    preco: "7.450 MT",
     descricao: "Limpador a vapor de 2800W com depósito de água de 0,36 L e 6 cabeças de escova. Ajuda a remover gordura e sujidade de pisos, azulejos, vidros e tecidos.",
     imagem: "images/Tech/Eletrodomesticos/sokany-limpador-vapor-sk13081.webp",
     categoria: "electrodomesticos",
