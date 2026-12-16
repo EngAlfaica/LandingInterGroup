@@ -542,9 +542,8 @@ function configurarFiltros(seletorFiltros, seletorMarca, listaProdutos, elemento
   function irParaPagina(n) {
     pagina = n;
     renderizar(true);
-    // sobe até ao início dos produtos (descontando o menu e a barra fixa)
-    const barra = document.querySelector('.barra-loja');
-    const desconto = (barra ? barra.offsetHeight : 0) + (document.querySelector('header') ? document.querySelector('header').offsetHeight : 0) + 12;
+    // sobe até ao início dos produtos (descontando só o menu, que é o que fica fixo)
+    const desconto = (document.querySelector('header') ? document.querySelector('header').offsetHeight : 0) + 12;
     window.scrollTo({ top: elementoGrelha.getBoundingClientRect().top + window.scrollY - desconto, behavior: 'smooth' });
   }
 
