@@ -670,8 +670,14 @@ function montarMensagemCarrinho() {
   const linhas = carrinho.map(function (item) {
     return `- ${item.nome} (${item.preco})`;
   });
+  // Se houver roupa ou calçado da Fashion no carrinho, pedimos já o tamanho
+  const catTam = ['tenis','chinelos','calcado','camisetas','camisas','calcas','calcoes','vestidos','saias','casacos'];
+  const precisaTamanho = typeof produtosFashion !== 'undefined' && carrinho.some(function (item) {
+    return produtosFashion.some(function (p) { return catTam.indexOf(p.categoria) > -1 && item.nome.indexOf(p.nome) === 0; });
+  });
   return "Olá! Gostaria de encomendar os seguintes produtos:\n\n" +
     linhas.join('\n') +
+    (precisaTamanho ? "\n\nTamanho(s) / número(s): " : "") +
     "\n\nObrigado!";
 }
 

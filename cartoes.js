@@ -8,6 +8,9 @@
   const temRato = window.matchMedia('(hover: hover)').matches;
 
   /* ---------- 0. Dados 360° (vêm do produtos.js) ---------- */
+  // Categorias da Fashion que têm tamanho (roupa e calçado) — bolsas, relógios e perfumes não
+  const CATEGORIAS_COM_TAMANHO = ['tenis','chinelos','calcado','camisetas','camisas','calcas','calcoes','vestidos','saias','casacos'];
+
   function dadosDoProduto(nome) {
     const listas = [];
     if (typeof produtosFashion !== 'undefined') listas.push(produtosFashion);
@@ -118,8 +121,9 @@
         <h3 class="qv-nome"></h3>
         <p class="qv-preco"></p>
         <p class="qv-desc"></p>
+        <p class="qv-tam" hidden></p>
         <ul class="qv-garantias">
-          <li>🚚 Entrega: Maputo 1-2 dias · Resto do país 3-7 dias</li>
+          <li>🚚 Entrega grátis na Cidade de Maputo (1-2 dias) · Resto do país 3-7 dias, com custo de transporte</li>
           <li>💳 Pague por M-Pesa, e-Mola ou BIM</li>
           <li>💬 Atendimento directo no WhatsApp</li>
         </ul>
@@ -146,6 +150,7 @@
     nome: qv.querySelector('.qv-nome'),
     preco: qv.querySelector('.qv-preco'),
     desc: qv.querySelector('.qv-desc'),
+    tam: qv.querySelector('.qv-tam'),
     minis: qv.querySelector('.qv-minis'),
     carrinho: qv.querySelector('.qv-carrinho'),
     wa: qv.querySelector('.qv-wa'),
@@ -231,6 +236,10 @@
     const dados = dadosDoProduto(card.querySelector('h3').textContent);
     el.desc.textContent = dados && dados.descricao ? dados.descricao : '';
     el.desc.hidden = !el.desc.textContent;
+    // Tamanhos: só roupa e calçado da Inter Fashion
+    const temTam = !!(dados && card.classList.contains('fcard') && CATEGORIAS_COM_TAMANHO.indexOf(dados.categoria) > -1);
+    el.tam.hidden = !temTam;
+    el.tam.textContent = temTam ? '📏 Tamanhos: todos os tamanhos e números disponíveis. Diga-nos o seu no WhatsApp.' : '';
     montarMiniaturas(el.img.src, dados && dados.fotos);
     a360 = tem360(card);
     el.tabs.hidden = !a360;

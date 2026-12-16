@@ -354,3 +354,8 @@
 #fashion .fcard .add-carrinho.no-carrinho { color: #08210F !important; background: var(--wa-green); border-color: var(--wa-green); }
 #fashion .fcard .cor-rotulo { color: var(--fashion-ink-soft); }
 #fashion .fcard .cor-rotulo strong { color: var(--fashion-ink); }
+
+/* Rodapé: o email comprido parte a linha em vez de sair do ecrã */
+.foot-col a { overflow-wrap: anywhere; }
+/* Linha de tamanhos no ecrã de detalhe do produto */
+.qv-tam { margin: 10px 0 0; font-size: .9rem; line-height: 1.5; color: rgba(241,239,234,.9); background: rgba(255,255,255,.07); padding: 8px 12px; border-radius: 10px; }
