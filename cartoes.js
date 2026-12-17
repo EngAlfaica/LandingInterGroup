@@ -272,6 +272,7 @@
     if (!botao) { el.carrinho.style.display = 'none'; return; }
     el.carrinho.style.display = '';
     el.carrinho.textContent = botao.textContent.trim();
+    el.carrinho.disabled = botao.disabled;
     el.carrinho.classList.toggle('no-carrinho', botao.classList.contains('no-carrinho'));
   }
 

@@ -28,7 +28,7 @@
       '@type': 'Offer',
       priceCurrency: 'MZN',
       price: preco,
-      availability: 'https://schema.org/InStock',
+      availability: p.esgotado ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
       url: urlCompleto(loja + '.html'),
       seller: { '@type': 'Organization', name: loja === 'fashion' ? 'Inter Fashion' : 'Inter Tech' }
     };

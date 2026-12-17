@@ -1,0 +1,7 @@
+# Inter Group — robots.txt
+# Todos os robôs podem visitar o site inteiro.
+User-agent: *
+Allow: /
+
+# O Google lê aqui a lista das páginas:
+Sitemap: https://landing-page-intergroup.vercel.app/sitemap.xml

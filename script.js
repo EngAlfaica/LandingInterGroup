@@ -117,6 +117,24 @@ function textoPreco(produto) {
   return p ? p : SEM_PRECO;
 }
 
+// Selo no canto da foto ("Novo", "Promoção"...) e aviso "Esgotado" (vêm da folha de preços e stock)
+function criarSelo(produto) {
+  if (produto.esgotado) return '<span class="selo selo-esgotado">Esgotado</span>';
+  if (produto.selo) return `<span class="selo">${produto.selo}</span>`;
+  return '';
+}
+// Preço antigo riscado, por cima do preço actual (só quando existe "precoAntigo")
+function criarPrecoAntigo(produto) {
+  return produto.precoAntigo && !produto.esgotado ? `<p class="preco-antigo">Antes: <s>${produto.precoAntigo}</s></p>` : '';
+}
+// Mensagem de WhatsApp de um item: encomendar, pedir preço, ou perguntar quando chega (esgotado)
+function mensagemItem(item, preco, esgotado) {
+  if (esgotado) return `Olá! O produto "${item}" está esgotado. Quando chega mais?`;
+  return preco === SEM_PRECO
+    ? `Olá! Gostaria de saber o preço de: ${item}.`
+    : `Olá! Quero encomendar: ${item} (${preco}).`;
+}
+
 // Descrição curta do cartão (só se o produto tiver "descricao" no produtos.js)
 // No cartão mostramos só o 1.º parágrafo; o texto completo (versões e preços, etc.) aparece na visão aumentada.
 function criarDescricao(produto) {
@@ -147,18 +165,18 @@ function criarCartaoFashion(produto) {
   const imagemInicial = cor0 && cor0.imagem ? cor0.imagem : produto.imagem;
   const jaAdicionado = estaNoCarrinho(chave);
   return `
-    <article class="fcard">
+    <article class="fcard${produto.esgotado ? ' esgotado' : ''}">
       <div class="art">
-        <img src="${imagemInicial}" alt="${produto.nome}" loading="lazy">
+        <img src="${imagemInicial}" alt="${produto.nome}" loading="lazy">${criarSelo(produto)}
       </div>
       <h3>${produto.nome}</h3>${criarDescricao(produto)}
-      <p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
-      <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}">
-        Pedir no WhatsApp →
+      ${criarPrecoAntigo(produto)}<p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
+      <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}"${produto.esgotado ? ' data-wa-esgotado="1"' : ''}>
+        ${produto.esgotado ? 'Avise-me quando chegar →' : 'Pedir no WhatsApp →'}
       </a>
-      <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"
+      <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"${produto.esgotado ? ' disabled' : ''}
               data-nome="${chave}" data-preco="${textoPreco(produto)}" data-loja="Fashion">
-        ${jaAdicionado ? '✓ No carrinho' : '+ Adicionar ao carrinho'}
+        ${produto.esgotado ? 'Esgotado' : (jaAdicionado ? '✓ No carrinho' : '+ Adicionar ao carrinho')}
       </button>
     </article>
   `;
@@ -171,18 +189,18 @@ function criarCartaoTech(produto) {
   const imagemInicial = cor0 && cor0.imagem ? cor0.imagem : produto.imagem;
   const jaAdicionado = estaNoCarrinho(chave);
   return `
-    <article class="tcard">
+    <article class="tcard${produto.esgotado ? ' esgotado' : ''}">
       <div class="art">
-        <img src="${imagemInicial}" alt="${produto.nome}" loading="lazy">
+        <img src="${imagemInicial}" alt="${produto.nome}" loading="lazy">${criarSelo(produto)}
       </div>
       <h3>${produto.nome}</h3>${criarDescricao(produto)}
-      <p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
-      <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}">
-        Pedir no WhatsApp →
+      ${criarPrecoAntigo(produto)}<p class="price ${produto.preco ? '' : 'sem-preco'}">${textoPreco(produto)}</p>${criarBolinhasCor(produto)}
+      <a class="wa-mini" href="#" data-wa-item="${chave}" data-wa-price="${textoPreco(produto)}"${produto.esgotado ? ' data-wa-esgotado="1"' : ''}>
+        ${produto.esgotado ? 'Avise-me quando chegar →' : 'Pedir no WhatsApp →'}
       </a>
-      <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"
+      <button class="add-carrinho ${jaAdicionado ? 'no-carrinho' : ''}"${produto.esgotado ? ' disabled' : ''}
               data-nome="${chave}" data-preco="${textoPreco(produto)}" data-loja="Tech">
-        ${jaAdicionado ? '✓ No carrinho' : '+ Adicionar ao carrinho'}
+        ${produto.esgotado ? 'Esgotado' : (jaAdicionado ? '✓ No carrinho' : '+ Adicionar ao carrinho')}
       </button>
     </article>
   `;
@@ -193,10 +211,7 @@ function ligarLinksWhatsAppProdutos(elementoGrelha) {
   elementoGrelha.querySelectorAll('[data-wa-item]').forEach(function (link) {
     const item = link.getAttribute('data-wa-item');
     const preco = link.getAttribute('data-wa-price');
-    const mensagem = preco === SEM_PRECO
-      ? `Olá! Gostaria de saber o preço de: ${item}.`
-      : `Olá! Quero encomendar: ${item} (${preco}).`;
-    link.href = linkWhatsApp(mensagem);
+    link.href = linkWhatsApp(mensagemItem(item, preco, link.hasAttribute('data-wa-esgotado')));
   });
 }
 
@@ -242,11 +257,10 @@ function ligarCores(elementoGrelha) {
         botaoCarrinho.setAttribute('data-nome', chave);
         linkWa.setAttribute('data-wa-item', chave);
         const precoCor = linkWa.getAttribute('data-wa-price');
-        linkWa.href = linkWhatsApp(precoCor === SEM_PRECO
-          ? 'Olá! Gostaria de saber o preço de: ' + chave + '.'
-          : 'Olá! Quero encomendar: ' + chave + ' (' + precoCor + ').');
+        linkWa.href = linkWhatsApp(mensagemItem(chave, precoCor, linkWa.hasAttribute('data-wa-esgotado')));
 
         // estado do botão: esta cor já está no carrinho?
+        if (botaoCarrinho.disabled) return;   // esgotado: o botão não muda
         const noCarrinho = estaNoCarrinho(chave);
         botaoCarrinho.classList.toggle('no-carrinho', noCarrinho);
         botaoCarrinho.textContent = noCarrinho ? '✓ No carrinho' : '+ Adicionar ao carrinho';

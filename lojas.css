@@ -359,3 +359,23 @@
 .foot-col a { overflow-wrap: anywhere; }
 /* Linha de tamanhos no ecrã de detalhe do produto */
 .qv-tam { margin: 10px 0 0; font-size: .9rem; line-height: 1.5; color: rgba(241,239,234,.9); background: rgba(255,255,255,.07); padding: 8px 12px; border-radius: 10px; }
+
+/* =========================================================
+   Selo, preço antigo e "Esgotado" (controlados pela folha de preços e stock)
+   ========================================================= */
+.fcard .art, .tcard .art { position: relative; }
+.selo {
+  position: absolute; top: 8px; left: 8px; z-index: 2;
+  padding: 4px 10px; border-radius: 999px;
+  background: var(--brand-red); color: #fff;
+  font-size: .72rem; font-weight: 700; letter-spacing: .02em; line-height: 1.2;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+}
+.selo-esgotado { background: #1C1414; color: #F1EFEA; }
+.fcard.esgotado .art img, .tcard.esgotado .art img { filter: grayscale(.85); opacity: .55; }
+.fcard.esgotado .price, .tcard.esgotado .price { opacity: .55; }
+.preco-antigo { margin: 0 0 -2px; font-size: .8rem; opacity: .6; }
+.add-carrinho:disabled, .qv-carrinho:disabled {
+  opacity: .55; cursor: not-allowed; background: transparent !important; color: inherit !important; border-style: dashed !important;
+}
+#fashion .preco-antigo { color: var(--fashion-ink-soft); opacity: 1; }
