@@ -1439,6 +1439,280 @@ const produtosFashion = [
     genero: "mulher",
     marca: "Outras marcas",
     fotos: ["images/Fashion/Acessorios/pulseira-rigida-2.webp", "images/Fashion/Acessorios/pulseira-rigida-3.webp", "images/Fashion/Acessorios/pulseira-rigida-4.webp", "images/Fashion/Acessorios/pulseira-rigida-5.webp", "images/Fashion/Acessorios/pulseira-rigida-6.webp", "images/Fashion/Acessorios/pulseira-rigida-7.webp", "images/Fashion/Acessorios/pulseira-rigida-8.webp", "images/Fashion/Acessorios/pulseira-rigida-9.webp", "images/Fashion/Acessorios/pulseira-rigida-10.webp"]
+  },
+  {
+    nome: "Camisa de Linho Manga Comprida (várias cores)",
+    preco: "3.850 MT",
+    descricao: "Camisa de linho de manga comprida, fresca e elegante, de corte solto e acabamento fino. Ideal para o calor, para o trabalho ou para sair.\n\nTamanhos disponíveis: M, L, XL, 2XL, 3XL.",
+    imagem: "images/Fashion/Camisas/camisa-linho-loja-1.webp",
+    categoria: "camisas",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [{"nome": "Azul-marinho", "hex": "#1F2A44", "imagem": "images/Fashion/Camisas/camisa-linho-loja-cor-azul-marinho.webp"}, {"nome": "Bege", "hex": "#CDBBA0", "imagem": "images/Fashion/Camisas/camisa-linho-loja-cor-bege.webp"}, {"nome": "Azul-claro", "hex": "#9DBBD8", "imagem": "images/Fashion/Camisas/camisa-linho-loja-cor-azul-claro.webp"}, {"nome": "Amarelo", "hex": "#E9D04A", "imagem": "images/Fashion/Camisas/camisa-linho-loja-cor-amarelo.webp"}]
+  },
+  {
+    nome: "Camisa de Linho Larga (várias cores)",
+    preco: "3.850 MT",
+    descricao: "Camisa de linho de corte largo e confortável, em tons neutros e riscas subtis. Tecido leve e respirável.\n\nTamanhos disponíveis: M, L, XL, 2XL, 3XL.",
+    imagem: "images/Fashion/Camisas/camisa-linho-larga-1.webp",
+    categoria: "camisas",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Camisas/camisa-linho-larga-2.webp", "images/Fashion/Camisas/camisa-linho-larga-3.webp", "images/Fashion/Camisas/camisa-linho-larga-4.webp"],
+    cores: [{"nome": "Branco", "hex": "#F3F1EA", "imagem": "images/Fashion/Camisas/camisa-linho-larga-cor-branco.webp"}, {"nome": "Bege", "hex": "#D9D2C0", "imagem": "images/Fashion/Camisas/camisa-linho-larga-cor-bege.webp"}, {"nome": "Cinzento", "hex": "#8D8A86", "imagem": "images/Fashion/Camisas/camisa-linho-larga-cor-cinzento.webp"}, {"nome": "Cinza-escuro", "hex": "#5E5A5A", "imagem": "images/Fashion/Camisas/camisa-linho-larga-cor-cinza-escuro.webp"}, {"nome": "Azul-acinzentado", "hex": "#5F7B93", "imagem": "images/Fashion/Camisas/camisa-linho-larga-cor-azul-acinzentado.webp"}, {"nome": "Rosa", "hex": "#E8C3C3", "imagem": "images/Fashion/Camisas/camisa-linho-larga-cor-rosa.webp"}]
+  },
+  {
+    nome: "Calça de Linho com Cordão (várias cores)",
+    preco: "3.950 MT",
+    descricao: "Calça de linho leve com cintura elástica e cordão, bolsos práticos e corte confortável. Perfeita para o dia a dia no calor.\n\nTamanhos disponíveis: vários — diga-nos o seu no WhatsApp.",
+    imagem: "images/Fashion/Calcas/calca-linho-cordao-1.webp",
+    categoria: "calcas",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcas/calca-linho-cordao-2.webp"],
+    cores: [{"nome": "Branco", "hex": "#F2F0EA", "imagem": "images/Fashion/Calcas/calca-linho-cordao-cor-branco.webp"}, {"nome": "Preto", "hex": "#1D1D1F", "imagem": "images/Fashion/Calcas/calca-linho-cordao-cor-preto.webp"}, {"nome": "Azul-marinho", "hex": "#253558", "imagem": "images/Fashion/Calcas/calca-linho-cordao-cor-azul-marinho.webp"}]
+  },
+  {
+    nome: "Calça de Pano com Regulador (várias cores)",
+    preco: "1.650 MT",
+    descricao: "Calça de pano de cintura alta, com reguladores laterais e fivela, corte elegante e justo. Ideal para trabalho, eventos e ocasiões formais.\n\nTamanhos disponíveis: 30, 31, 32, 33, 34, 35, 36.",
+    imagem: "images/Fashion/Calcas/calca-pano-regulador-1.webp",
+    categoria: "calcas",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcas/calca-pano-regulador-2.webp", "images/Fashion/Calcas/calca-pano-regulador-3.webp", "images/Fashion/Calcas/calca-pano-regulador-4.webp", "images/Fashion/Calcas/calca-pano-regulador-5.webp", "images/Fashion/Calcas/calca-pano-regulador-6.webp"],
+    cores: [{"nome": "Branco", "hex": "#F1EFE9", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-branco.webp"}, {"nome": "Bordeaux", "hex": "#6B1E2E", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-bordeaux.webp"}, {"nome": "Bege", "hex": "#CDB99B", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-bege.webp"}, {"nome": "Amarelo", "hex": "#E6C95A", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-amarelo.webp"}, {"nome": "Verde-petróleo", "hex": "#0F5A55", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-verde-petróleo.webp"}, {"nome": "Azul-marinho", "hex": "#1E2A47", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-azul-marinho.webp"}, {"nome": "Cinza-escuro", "hex": "#3C4250", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-cinza-escuro.webp"}, {"nome": "Castanho-claro", "hex": "#A08A6E", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-castanho-claro.webp"}, {"nome": "Laranja", "hex": "#C8641F", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-laranja.webp"}, {"nome": "Castanho", "hex": "#4A3328", "imagem": "images/Fashion/Calcas/calca-pano-regulador-cor-castanho.webp"}]
+  },
+  {
+    nome: "Fato Terno Duplo-Peito (blazer + calça)",
+    preco: "10.850 MT",
+    descricao: "Fato de duas peças: blazer de abotoamento duplo com lapela de cetim e calça a combinar. Para casamentos, cerimónias e eventos de gala.\n\nTamanhos (blazer/calça): 44/30, 46/31, 48/33, 50/34, 52/36, 54/38.",
+    imagem: "images/Fashion/Fatos/fato-terno-1.webp",
+    categoria: "casacos",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Fatos/fato-terno-2.webp", "images/Fashion/Fatos/fato-terno-3.webp", "images/Fashion/Fatos/fato-terno-4.webp", "images/Fashion/Fatos/fato-terno-5.webp", "images/Fashion/Fatos/fato-terno-6.webp", "images/Fashion/Fatos/fato-terno-7.webp", "images/Fashion/Fatos/fato-terno-8.webp"],
+    cores: [{"nome": "Branco", "hex": "#F4F2EC", "imagem": "images/Fashion/Fatos/fato-terno-cor-branco.webp"}, {"nome": "Preto", "hex": "#17171A", "imagem": "images/Fashion/Fatos/fato-terno-cor-preto.webp"}, {"nome": "Azul-marinho", "hex": "#1B2A52", "imagem": "images/Fashion/Fatos/fato-terno-cor-azul-marinho.webp"}]
+  },
+  {
+    nome: "Fato de Treino com Capuz Estilo Basquetebol (várias cores)",
+    preco: "4.850 MT",
+    descricao: "Fato de treino de 2 peças: casaco com capuz e calça a condizer, em tecido macio e quente. Estilo desportivo.\n\nTamanhos disponíveis: M, L, XL, 2XL.",
+    imagem: "images/Fashion/Treino/fato-treino-capuz-1.webp",
+    categoria: "casacos",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Treino/fato-treino-capuz-2.webp", "images/Fashion/Treino/fato-treino-capuz-3.webp", "images/Fashion/Treino/fato-treino-capuz-4.webp"],
+    cores: [{"nome": "Azul-marinho", "hex": "#1E2A44", "imagem": "images/Fashion/Treino/fato-treino-capuz-cor-azul-marinho.webp"}, {"nome": "Verde", "hex": "#1F4D3A", "imagem": "images/Fashion/Treino/fato-treino-capuz-cor-verde.webp"}, {"nome": "Cinzento", "hex": "#B9BBBE", "imagem": "images/Fashion/Treino/fato-treino-capuz-cor-cinzento.webp"}, {"nome": "Preto", "hex": "#18181A", "imagem": "images/Fashion/Treino/fato-treino-capuz-cor-preto.webp"}, {"nome": "Cinza-claro", "hex": "#D9D9D6", "imagem": "images/Fashion/Treino/fato-treino-capuz-cor-cinza-claro.webp"}]
+  },
+  {
+    nome: "Fato de Treino Tech (casaco + calça, várias cores)",
+    preco: "4.850 MT",
+    descricao: "Fato de treino de duas peças, com casaco de capuz e fecho, bolsos com fecho e calça de punhos. Tecido grosso e confortável.\n\nTamanhos disponíveis: M, L, XL, 2XL.",
+    imagem: "images/Fashion/Treino/fato-treino-tech-1.webp",
+    categoria: "casacos",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Treino/fato-treino-tech-2.webp"],
+    cores: [{"nome": "Branco", "hex": "#F1F0EC", "imagem": "images/Fashion/Treino/fato-treino-tech-cor-branco.webp"}, {"nome": "Vermelho", "hex": "#C4161C", "imagem": "images/Fashion/Treino/fato-treino-tech-cor-vermelho.webp"}, {"nome": "Verde", "hex": "#44564B", "imagem": "images/Fashion/Treino/fato-treino-tech-cor-verde.webp"}, {"nome": "Preto", "hex": "#18181A", "imagem": "images/Fashion/Treino/fato-treino-tech-cor-preto.webp"}]
+  },
+  {
+    nome: "Fato de Treino Desportivo (casaco + calça, várias cores)",
+    preco: "4.850 MT",
+    descricao: "Fato de treino desportivo de duas peças, com casaco de capuz e calça larga a combinar, em cores suaves.\n\nTamanhos disponíveis: M, L, XL, 2XL.",
+    imagem: "images/Fashion/Treino/fato-treino-desportivo-1.webp",
+    categoria: "casacos",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [{"nome": "Azul-claro", "hex": "#A9CFEA", "imagem": "images/Fashion/Treino/fato-treino-desportivo-cor-azul-claro.webp"}, {"nome": "Preto", "hex": "#18181A", "imagem": "images/Fashion/Treino/fato-treino-desportivo-cor-preto.webp"}]
+  },
+  {
+    nome: "Conjunto Casaco e Calções (várias cores)",
+    preco: "3.850 MT",
+    descricao: "Conjunto leve de casaco com capuz e fecho e calções a combinar, com bolsos de fecho. Para treinar ou para o dia a dia.\n\nTamanhos disponíveis: M, L, XL, 2XL, 3XL.",
+    imagem: "images/Fashion/Treino/conjunto-casaco-calcoes-1.webp",
+    categoria: "casacos",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [{"nome": "Vermelho", "hex": "#C4161C", "imagem": "images/Fashion/Treino/conjunto-casaco-calcoes-cor-vermelho.webp"}, {"nome": "Preto", "hex": "#18181A", "imagem": "images/Fashion/Treino/conjunto-casaco-calcoes-cor-preto.webp"}, {"nome": "Branco", "hex": "#F1F0EC", "imagem": "images/Fashion/Treino/conjunto-casaco-calcoes-cor-branco.webp"}]
+  },
+  {
+    nome: "Calções Tech com Bolsos de Fecho (várias cores)",
+    preco: "1.850 MT",
+    descricao: "Calções de tecido grosso e confortável, com bolsos de fecho e cordão na cintura. Para treinar ou usar no dia a dia.\n\nTamanhos disponíveis: M, L, XL, 2XL.",
+    imagem: "images/Fashion/Calcoes/calcoes-tech-1.webp",
+    categoria: "calcoes",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [{"nome": "Branco", "hex": "#EFEFEC", "imagem": "images/Fashion/Calcoes/calcoes-tech-cor-branco.webp"}, {"nome": "Vermelho", "hex": "#C4161C", "imagem": "images/Fashion/Calcoes/calcoes-tech-cor-vermelho.webp"}, {"nome": "Verde", "hex": "#1F4A3B", "imagem": "images/Fashion/Calcoes/calcoes-tech-cor-verde.webp"}, {"nome": "Preto", "hex": "#18181A", "imagem": "images/Fashion/Calcoes/calcoes-tech-cor-preto.webp"}, {"nome": "Cinzento", "hex": "#B7B9BC", "imagem": "images/Fashion/Calcoes/calcoes-tech-cor-cinzento.webp"}]
+  },
+  {
+    nome: "Calções de Fato de Treino (várias cores)",
+    preco: "1.250 MT",
+    descricao: "Calções de fato de treino com cintura de cordão e pormenores bordados. Muito leves e confortáveis, em cores vivas.\n\nTamanhos disponíveis: M, L, XL, 2XL.",
+    imagem: "images/Fashion/Calcoes/calcoes-treino-1.webp",
+    categoria: "calcoes",
+    genero: "homem",
+    marca: "Outras marcas",
+    cores: [{"nome": "Amarelo", "hex": "#EBDD6B", "imagem": "images/Fashion/Calcoes/calcoes-treino-cor-amarelo.webp"}, {"nome": "Preto", "hex": "#18181A", "imagem": "images/Fashion/Calcoes/calcoes-treino-cor-preto.webp"}, {"nome": "Azul-claro", "hex": "#A9CFEA", "imagem": "images/Fashion/Calcoes/calcoes-treino-cor-azul-claro.webp"}, {"nome": "Branco", "hex": "#F1F0EC", "imagem": "images/Fashion/Calcoes/calcoes-treino-cor-branco.webp"}, {"nome": "Roxo", "hex": "#8C6BD6", "imagem": "images/Fashion/Calcoes/calcoes-treino-cor-roxo.webp"}]
+  },
+  {
+    nome: "Calções de Praia Estampados (vários padrões)",
+    preco: "1.150 MT",
+    descricao: "Calções de praia leves e de secagem rápida, com cordão e estampados variados: folhas, flores e padrões tropicais. Cores sortidas.\n\nTamanhos disponíveis: S até 2XL (mistos).",
+    imagem: "images/Fashion/Calcoes/calcoes-praia-1.webp",
+    categoria: "calcoes",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Calcoes/calcoes-praia-2.webp", "images/Fashion/Calcoes/calcoes-praia-3.webp", "images/Fashion/Calcoes/calcoes-praia-4.webp", "images/Fashion/Calcoes/calcoes-praia-5.webp", "images/Fashion/Calcoes/calcoes-praia-6.webp"]
+  },
+  {
+    nome: "Boné Aba Curva com Bordado Pequeno (várias cores)",
+    preco: "999 MT",
+    descricao: "Boné de aba curva em algodão, com pequeno bordado no frontal e fecho ajustável atrás. Confortável e fácil de combinar.\n\nTamanho único (ajustável).",
+    imagem: "images/Fashion/Bones/bone-bordado-pequeno-1.webp",
+    categoria: "acessorios",
+    genero: "unissexo",
+    marca: "Outras marcas",
+    cores: [{"nome": "Vermelho", "hex": "#C4161C", "imagem": "images/Fashion/Bones/bone-bordado-pequeno-cor-vermelho.webp"}, {"nome": "Verde", "hex": "#6F7F4A", "imagem": "images/Fashion/Bones/bone-bordado-pequeno-cor-verde.webp"}, {"nome": "Bege", "hex": "#CDB48C", "imagem": "images/Fashion/Bones/bone-bordado-pequeno-cor-bege.webp"}, {"nome": "Preto", "hex": "#1C1C20", "imagem": "images/Fashion/Bones/bone-bordado-pequeno-cor-preto.webp"}]
+  },
+  {
+    nome: "Boné com Letras Bordadas (várias cores)",
+    preco: "999 MT",
+    descricao: "Boné de aba curva em tecido texturado, com letras bordadas em relevo no frontal. Várias cores suaves.\n\nTamanho único (ajustável).",
+    imagem: "images/Fashion/Bones/bone-letras-1.webp",
+    categoria: "acessorios",
+    genero: "unissexo",
+    marca: "Outras marcas",
+    cores: [{"nome": "Bege", "hex": "#D9C8A3", "imagem": "images/Fashion/Bones/bone-letras-cor-bege.webp"}, {"nome": "Rosa", "hex": "#E3B2AB", "imagem": "images/Fashion/Bones/bone-letras-cor-rosa.webp"}, {"nome": "Branco", "hex": "#EFECE5", "imagem": "images/Fashion/Bones/bone-letras-cor-branco.webp"}, {"nome": "Camel", "hex": "#B9803F", "imagem": "images/Fashion/Bones/bone-letras-cor-camel.webp"}]
+  },
+  {
+    nome: "Sapatilhas Cano Baixo Bicolor (3 cores)",
+    preco: "8.870 MT",
+    descricao: "Sapatilhas de cano baixo em couro bicolor, de estilo clássico de basquetebol, com sola de borracha. Embaladas em caixa.\n\nDiga-nos o seu número no WhatsApp.",
+    imagem: "images/Fashion/Tenis/sapatilha-bicolor-1.webp",
+    categoria: "tenis",
+    genero: "unissexo",
+    marca: "Outras marcas",
+    cores: [{"nome": "Castanho e mostarda", "hex": "#B8691F", "imagem": "images/Fashion/Tenis/sapatilha-bicolor-cor-castanho-e-mostarda.webp"}, {"nome": "Rosa e cinza", "hex": "#D9B3B5", "imagem": "images/Fashion/Tenis/sapatilha-bicolor-cor-rosa-e-cinza.webp"}, {"nome": "Verde-oliva", "hex": "#6B7348", "imagem": "images/Fashion/Tenis/sapatilha-bicolor-cor-verde-oliva.webp"}]
+  },
+  {
+    nome: "T-shirt Lisa com Bordado Pequeno (várias cores)",
+    preco: "1.950 MT",
+    descricao: "T-shirt de algodão liso, corte largo, com pequeno bordado no peito. Muitas cores à escolha: veja as fotos.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-lisa-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Camisetas/tee-lisa-2.webp", "images/Fashion/Camisetas/tee-lisa-3.webp", "images/Fashion/Camisetas/tee-lisa-4.webp", "images/Fashion/Camisetas/tee-lisa-5.webp", "images/Fashion/Camisetas/tee-lisa-6.webp", "images/Fashion/Camisetas/tee-lisa-7.webp", "images/Fashion/Camisetas/tee-lisa-8.webp", "images/Fashion/Camisetas/tee-lisa-9.webp", "images/Fashion/Camisetas/tee-lisa-10.webp", "images/Fashion/Camisetas/tee-lisa-11.webp", "images/Fashion/Camisetas/tee-lisa-12.webp"]
+  },
+  {
+    nome: "Pólo com Bordado no Peito (várias cores)",
+    preco: "1.950 MT",
+    descricao: "Pólo de algodão com colarinho e pequeno bordado no peito. Várias cores à escolha.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/polo-bordado-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Pequenos Autocolantes",
+    preco: "1.950 MT",
+    descricao: "T-shirt branca com estampado de pequenos rótulos nas costas ou peito. Corte largo, algodão macio.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-rotulos-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Linhas Coloridas",
+    preco: "1.950 MT",
+    descricao: "T-shirt em tom creme com estampado geométrico colorido. Corte largo, algodão macio.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-linhas-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Grande Risca",
+    preco: "1.950 MT",
+    descricao: "T-shirt com grande desenho gráfico em traço contínuo e texto pequeno. Disponível em branco, preto e outras cores.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-risca-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Basquetebol",
+    preco: "1.950 MT",
+    descricao: "T-shirt com ilustração de jogador de basquetebol e letras em estilo manuscrito. Várias cores.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-basquetebol-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Sapatilhas",
+    preco: "1.950 MT",
+    descricao: "T-shirt em tom creme com estampado de caixas de sapatilhas, e versões lisas em branco e preto.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-sapatilhas-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Cidades",
+    preco: "1.950 MT",
+    descricao: "T-shirt com nomes de cidades do mundo em letras suaves. Disponível em preto e branco.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-cidades-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Colorida",
+    preco: "1.950 MT",
+    descricao: "T-shirt branca com grande estampado colorido no peito. Também em preto.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-colorida-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt com Letras Grandes",
+    preco: "1.950 MT",
+    descricao: "T-shirt branca com letras grandes no peito e tiras gráficas nas mangas. Também em preto e cinza.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-letras-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Verde com Letras Brilhantes",
+    preco: "1.950 MT",
+    descricao: "T-shirt verde-menta com letras em tom fluorescente no peito. Também em preto, branco e outras cores.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-verde-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Contorno",
+    preco: "1.950 MT",
+    descricao: "T-shirt em tom creme com desenho em contorno e letras no peito. Também em branco e preto.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-contorno-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
+  },
+  {
+    nome: "T-shirt Estampada Arco-íris",
+    preco: "1.950 MT",
+    descricao: "T-shirt em tom creme com estampado colorido de impressão digital. Também em preto e branco.\n\nTamanhos disponíveis: S até 2XL.",
+    imagem: "images/Fashion/Camisetas/tee-impressao-1.webp",
+    categoria: "camisetas",
+    genero: "homem",
+    marca: "Outras marcas"
   }
   // >>> NOVOS PRODUTOS INTER FASHION: acrescente aqui (vírgula no bloco de cima!)
 ];

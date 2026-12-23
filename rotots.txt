@@ -4,4 +4,4 @@ User-agent: *
 Allow: /
 
 # O Google lê aqui a lista das páginas:
-Sitemap: https://landing-page-intergroup.vercel.app/sitemap.xml
+Sitemap: https://intergroup-mz.vercel.app/sitemap.xml
