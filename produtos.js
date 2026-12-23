@@ -1713,6 +1713,56 @@ const produtosFashion = [
     categoria: "camisetas",
     genero: "homem",
     marca: "Outras marcas"
+  },
+  {
+    nome: "Colares Dourados com Pendente (vários modelos)",
+    preco: "",
+    descricao: "Colares finos com pendentes delicados e brilhantes: coração, asa, flor e fecho de strass. Acabamento dourado, comprimento ajustável. Veja as fotos e diga-nos qual lhe agrada.",
+    imagem: "images/Fashion/Acessorios/colar-1.webp",
+    categoria: "acessorios",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/colar-2.webp", "images/Fashion/Acessorios/colar-3.webp", "images/Fashion/Acessorios/colar-4.webp", "images/Fashion/Acessorios/colar-5.webp"]
+  },
+  {
+    nome: "Pulseiras Douradas com Pingentes (vários modelos)",
+    preco: "",
+    descricao: "Pulseiras douradas de corrente com pingentes: corações, estrelas, flores e pérolas. Vários modelos, embaladas. Fale connosco para escolher o seu.",
+    imagem: "images/Fashion/Acessorios/pulseira-pingentes-1.webp",
+    categoria: "acessorios",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/pulseira-pingentes-2.webp", "images/Fashion/Acessorios/pulseira-pingentes-3.webp", "images/Fashion/Acessorios/pulseira-pingentes-4.webp"]
+  },
+  {
+    nome: "Broches Elegantes (vários modelos)",
+    preco: "",
+    descricao: "Broches delicados com flores, pérolas e strass, para dar um toque de elegância a casacos, blazers e camisas. Vários modelos.",
+    imagem: "images/Fashion/Acessorios/broche-1.webp",
+    categoria: "acessorios",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/broche-2.webp", "images/Fashion/Acessorios/broche-3.webp", "images/Fashion/Acessorios/broche-4.webp"]
+  },
+  {
+    nome: "Brincos e Conjuntos Dourados (vários modelos)",
+    preco: "",
+    descricao: "Brincos e conjuntos de festa em dourado: argolas, pérolas, strass e peças trabalhadas. Vários modelos à escolha.",
+    imagem: "images/Fashion/Acessorios/brincos-conjuntos-1.webp",
+    categoria: "acessorios",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/brincos-conjuntos-2.webp", "images/Fashion/Acessorios/brincos-conjuntos-3.webp"]
+  },
+  {
+    nome: "Correntes de Braço Douradas (vários modelos)",
+    preco: "",
+    descricao: "Correntes de braço em aço inoxidável com acabamento dourado, com moedas, estrelas, flores e pérolas. Um acessório ousado para festas e ocasiões especiais.",
+    imagem: "images/Fashion/Acessorios/corrente-braco-1.webp",
+    categoria: "acessorios",
+    genero: "mulher",
+    marca: "Outras marcas",
+    fotos: ["images/Fashion/Acessorios/corrente-braco-2.webp", "images/Fashion/Acessorios/corrente-braco-3.webp", "images/Fashion/Acessorios/corrente-braco-4.webp"]
   }
   // >>> NOVOS PRODUTOS INTER FASHION: acrescente aqui (vírgula no bloco de cima!)
 ];
@@ -2714,6 +2764,86 @@ const produtosTech = [
     imagem: "images/Tech/Smartwatch/smartwatch-preto-silicone.webp",
     categoria: "smartwatch",
     marca: "Outras marcas"
+  },
+  {
+    nome: "Impressora HP LaserJet M111w",
+    preco: "",
+    descricao: "Impressora laser monocromática compacta com Wi-Fi, ideal para casa e pequeno escritório.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Impressoras/hp-laserjet-m111w-1.webp",
+    categoria: "impressoras",
+    marca: "HP"
+  },
+  {
+    nome: "Impressora HP Laser 107a",
+    preco: "",
+    descricao: "Impressora laser monocromática simples e económica, para impressão de documentos a preto e branco.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Impressoras/hp-laser-107a-1.webp",
+    categoria: "impressoras",
+    marca: "HP"
+  },
+  {
+    nome: "Impressora HP LaserJet Pro 4003dn",
+    preco: "",
+    descricao: "Impressora laser monocromática profissional, com impressão frente e verso automática e ligação de rede. Para escritórios e empresas.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Impressoras/hp-laserjet-pro-4003dn-1.webp",
+    categoria: "impressoras",
+    marca: "HP"
+  },
+  {
+    nome: "Impressora HP Color LaserJet Pro MFP M479fdw",
+    preco: "",
+    descricao: "Multifuncional laser a cores (imprime, copia, digitaliza e fax), com Wi-Fi, ecrã táctil e digitalização frente e verso numa só passagem. Para escritórios exigentes.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Impressoras/hp-color-laserjet-pro-m479fdw-1.webp",
+    categoria: "impressoras",
+    marca: "HP"
+  },
+  {
+    nome: "Impressora HP LaserJet MFP M141w",
+    preco: "",
+    descricao: "Multifuncional laser monocromática compacta (imprime, copia e digitaliza), com Wi-Fi. Boa para casa e escritório pequeno.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Impressoras/hp-laserjet-mfp-m141w-1.webp",
+    categoria: "impressoras",
+    marca: "HP"
+  },
+  {
+    nome: "Coluna JBL PartyBox Encore 2 (com 2 microfones)",
+    preco: "",
+    descricao: "Coluna de festa portátil com efeitos de luz e dois microfones sem fios incluídos, ideal para karaoke.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Audio/jbl-partybox-encore-2-1.webp",
+    categoria: "audio",
+    marca: "JBL"
+  },
+  {
+    nome: "Coluna JBL PartyBox On-The-Go 2",
+    preco: "",
+    descricao: "Coluna de festa portátil com alça, luzes e Bluetooth. Versão Plus com microfones. Leve-a para onde for.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Audio/jbl-partybox-on-the-go-2-1.webp",
+    categoria: "audio",
+    marca: "JBL"
+  },
+  {
+    nome: "Coluna JBL PartyBox 720",
+    preco: "",
+    descricao: "Coluna de festa de grande potência, com luzes em movimento, rodas e Bluetooth 5.4. Para eventos e festas.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Audio/jbl-partybox-720-1.webp",
+    categoria: "audio",
+    marca: "JBL"
+  },
+  {
+    nome: "Coluna JBL PartyBox Ultimate",
+    preco: "",
+    descricao: "Coluna de festa topo de gama da JBL, com som potente e efeitos de luz. Para eventos grandes.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Audio/jbl-partybox-ultimate-1.webp",
+    categoria: "audio",
+    marca: "JBL"
+  },
+  {
+    nome: "Fones JBL Tune 720BT",
+    preco: "",
+    descricao: "Fones de cabeça Bluetooth sem fios, com som JBL Pure Bass, chamadas mãos-livres e bateria de longa duração. Disponíveis em branco.\n\nProduto selado, na caixa. Contacte-nos para saber o preço e a disponibilidade.",
+    imagem: "images/Tech/Audio/jbl-tune-720bt-1.webp",
+    categoria: "audio",
+    marca: "JBL"
   }
   // >>> NOVOS PRODUTOS INTER TECH: acrescente aqui (vírgula no bloco de cima!)
 ];
