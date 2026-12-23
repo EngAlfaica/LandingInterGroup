@@ -668,6 +668,45 @@ const carrinhoEnviar = document.getElementById('carrinho-enviar');
 const carrinhoLimpar = document.getElementById('carrinho-limpar');
 const carrinhoFechar = document.getElementById('carrinho-fechar');
 
+// ---------- Código do pedido (rastreio automático) ----------
+// Sem I, L, O, 0 e 1 para não se confundirem quando o cliente os escreve.
+function gerarCodigoPedido() {
+  const letras = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(6);
+  (window.crypto || window.msCrypto).getRandomValues(bytes);
+  let codigo = 'IN-';
+  for (let i = 0; i < bytes.length; i++) codigo += letras.charAt(bytes[i] % letras.length);
+  return codigo;
+}
+
+// Envia o código à folha de rastreio. Nunca bloqueia nem estraga o pedido se falhar.
+function registarPedido(codigo) {
+  try {
+    const nLojas = {};
+    carrinho.forEach(function (item) { nLojas[item.loja] = true; });
+    const nota = 'Site · ' + Object.keys(nLojas).join(' + ') + ' · ' + carrinho.length + (carrinho.length === 1 ? ' item' : ' itens');
+    const corpo = new URLSearchParams({ chave: window.PEDIDOS_CHAVE || '', codigo: codigo, nota: nota }).toString();
+    if (navigator.sendBeacon && navigator.sendBeacon(window.PEDIDOS_URL, new Blob([corpo], { type: 'application/x-www-form-urlencoded' }))) return;
+    fetch(window.PEDIDOS_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: corpo }).catch(function () {});
+  } catch (e) { /* o pedido segue para o WhatsApp mesmo assim */ }
+}
+
+// Ao tocar em "Enviar pedido": cria o código, regista-o e põe-no na mensagem
+if (carrinhoEnviar) {
+  carrinhoEnviar.addEventListener('click', function () {
+    if (carrinho.length === 0 || !window.PEDIDOS_URL) return; // sem endereço configurado: comportamento antigo
+    const codigo = gerarCodigoPedido();
+    registarPedido(codigo);
+    const linkRastreio = new URL('rastreio.html?codigo=' + codigo, location.href).href;
+    carrinhoEnviar.href = linkWhatsApp(
+      montarMensagemCarrinho().replace(/\n\nObrigado!$/, '') +
+      '\n\nCódigo do pedido: ' + codigo +
+      '\nAcompanhe aqui: ' + linkRastreio +
+      '\n\nObrigado!'
+    );
+  });
+}
+
 function criarLinhaCarrinho(item) {
   return `
     <div class="carrinho-item">
